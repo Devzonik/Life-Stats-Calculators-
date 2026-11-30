@@ -3,6 +3,7 @@ import { motion } from 'motion/react';
 import { Clock, ArrowLeft, BookOpen, ShieldCheck, BarChart3, Users, Mail, ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { BLOG_POSTS } from '../blogData';
+import Breadcrumbs from './Breadcrumbs';
 
 export default function AboutPage() {
   useEffect(() => {
@@ -51,7 +52,8 @@ export default function AboutPage() {
   return (
     <div className="min-h-screen bg-gray-50/50 py-12 md:py-20">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="mb-8">
+        <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
+          <Breadcrumbs items={[{ label: 'Home', to: '/' }, { label: 'About Us' }]} />
           <Link
             to="/"
             className="inline-flex items-center space-x-2 text-sm font-bold text-gray-500 hover:text-indigo-600 transition-colors"

@@ -8,12 +8,74 @@
           "value": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
         }
       ]
+    },
+    {
+      "source": "/404.html",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
     }
   ],
-  "rewrites": [
+  "redirects": [
     {
-      "source": "/(.*)",
-      "destination": "/index.html"
+      "source": "/average-lifespan-of-american-male",
+      "destination": "/blog/average-lifespan-of-american-male",
+      "permanent": true
+    },
+    {
+      "source": "/life-stats",
+      "destination": "/blog/life-stats",
+      "permanent": true
+    },
+    {
+      "source": "/us-life-expectancy",
+      "destination": "/blog/us-life-expectancy",
+      "permanent": true
+    },
+    {
+      "source": "/life-stats-life-statistics",
+      "destination": "/blog/life-stats-life-statistics",
+      "permanent": true
+    },
+    {
+      "source": "/cookie-policy",
+      "destination": "/cookies",
+      "permanent": true
+    },
+    {
+      "source": "/about-us",
+      "destination": "/about",
+      "permanent": true
+    },
+    {
+      "source": "/contact-us",
+      "destination": "/contact",
+      "permanent": true
+    },
+    {
+      "source": "/blog/cuantos-dias-he-vivido-calculadora-estadisticas-vida",
+      "destination": "/blog/how-many-days-have-i-lived-complete-guide-life-stats",
+      "permanent": true
+    },
+    {
+      "source": "/blog/edad-biologica-vs-cronologica-como-calcularla-salud",
+      "destination": "/blog/biological-age-vs-chronological-age-how-to-calculate-longevity",
+      "permanent": true
+    },
+    {
+      "source": "/blog/cuantos-latidos-da-el-corazon-en-una-vida-humana",
+      "destination": "/blog/how-many-heartbeats-in-a-human-lifetime-numbers",
+      "permanent": true
+    },
+    {
+      "source": "/blog/calcular-edad-en-segundos-minutos-horas-tiempo-vida",
+      "destination": "/blog/age-in-seconds-minutes-hours-calculator-guide",
+      "permanent": true
     }
-  ]
+  ],
+  "cleanUrls": true,
+  "trailingSlash": false
 }

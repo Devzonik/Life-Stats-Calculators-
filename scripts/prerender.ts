@@ -1,0 +1,193 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import { pathToFileURL } from 'node:url';
+import type { RouteSeoMetadata } from '../src/seoHelpers';
+
+const rootDir = path.resolve(import.meta.dirname, '..');
+const distDir = path.join(rootDir, 'dist');
+const publicDir = path.join(rootDir, 'public');
+const serverEntryPath = path.join(distDir, 'server', 'entry-server.js');
+const templatePath = path.join(distDir, 'index.html');
+
+const SITE_URL = 'https://lifestats.online';
+const TODAY_ISO = new Date().toISOString().slice(0, 10);
+
+function escapeAttr(value: string): string {
+  return value
+    .replace(/&/g, '&amp;')
+    .replace(/"/g, '&quot;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;');
+}
+
+function escapeText(value: string): string {
+  return value
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;');
+}
+
+function formatLastMod(dateStr?: string): string {
+  if (!dateStr) return TODAY_ISO;
+  const parsed = new Date(dateStr);
+  if (Number.isNaN(parsed.getTime())) return TODAY_ISO;
+  return parsed.toISOString().slice(0, 10);
+}
+
+function injectRouteDocument(template: string, appHtml: string, meta: RouteSeoMetadata): string {
+  let doc = template;
+
+  doc = doc.replace(/<title>[\s\S]*?<\/title>/, () => `<title>${escapeText(meta.title)}</title>`);
+
+  doc = doc.replace(
+    /<meta name="description" content="[^"]*"\s*\/?>/,
+    () => `<meta name="description" content="${escapeAttr(meta.description)}" />`
+  );
+  doc = doc.replace(
+    /<meta name="keywords" content="[^"]*"\s*\/?>/,
+    () => `<meta name="keywords" content="${escapeAttr(meta.keywords)}" />`
+  );
+  doc = doc.replace(
+    /<meta name="robots" content="[^"]*"\s*\/?>/,
+    () => `<meta name="robots" content="${escapeAttr(meta.robots)}" />`
+  );
+
+  if (meta.canonicalUrl) {
+    doc = doc.replace(
+      /<link rel="canonical" href="[^"]*"\s*\/?>/,
+      () => `<link rel="canonical" href="${escapeAttr(meta.canonicalUrl!)}" />`
+    );
+  } else {
+    doc = doc.replace(/\s*<link rel="canonical" href="[^"]*"\s*\/?>/, '');
+  }
+
+  doc = doc.replace(
+    /<meta property="og:type" content="[^"]*"\s*\/?>/,
+    () => `<meta property="og:type" content="${escapeAttr(meta.ogType)}" />`
+  );
+  doc = doc.replace(
+    /<meta property="og:url" content="[^"]*"\s*\/?>/,
+    () => `<meta property="og:url" content="${escapeAttr(meta.canonicalUrl || SITE_URL)}" />`
+  );
+  doc = doc.replace(
+    /<meta property="og:title" content="[^"]*"\s*\/?>/,
+    () => `<meta property="og:title" content="${escapeAttr(meta.title)}" />`
+  );
+  doc = doc.replace(
+    /<meta property="og:description" content="[^"]*"\s*\/?>/,
+    () => `<meta property="og:description" content="${escapeAttr(meta.description)}" />`
+  );
+  doc = doc.replace(
+    /<meta property="og:image" content="[^"]*"\s*\/?>/,
+    () => `<meta property="og:image" content="${escapeAttr(meta.ogImage)}" />`
+  );
+
+  doc = doc.replace(
+    /<meta property="twitter:url" content="[^"]*"\s*\/?>/,
+    () => `<meta property="twitter:url" content="${escapeAttr(meta.canonicalUrl || SITE_URL)}" />`
+  );
+  doc = doc.replace(
+    /<meta property="twitter:title" content="[^"]*"\s*\/?>/,
+    () => `<meta property="twitter:title" content="${escapeAttr(meta.title)}" />`
+  );
+  doc = doc.replace(
+    /<meta property="twitter:description" content="[^"]*"\s*\/?>/,
+    () => `<meta property="twitter:description" content="${escapeAttr(meta.description)}" />`
+  );
+  doc = doc.replace(
+    /<meta property="twitter:image" content="[^"]*"\s*\/?>/,
+    () => `<meta property="twitter:image" content="${escapeAttr(meta.ogImage)}" />`
+  );
+
+  const safeJsonLd = JSON.stringify(meta.jsonLd).replace(/<\/script/gi, '<\\/script');
+  doc = doc.replace(
+    /<script id="route-json-ld" type="application\/ld\+json">[\s\S]*?<\/script>/,
+    () => `<script id="route-json-ld" type="application/ld+json">${safeJsonLd}</script>`
+  );
+
+  doc = doc.replace('<div id="root"></div>', () => `<div id="root">${appHtml}</div>`);
+  return doc;
+}
+
+async function run() {
+  if (!fs.existsSync(templatePath)) {
+    throw new Error(`Missing built client template at ${templatePath}`);
+  }
+  if (!fs.existsSync(serverEntryPath)) {
+    throw new Error(`Missing built SSR bundle at ${serverEntryPath}`);
+  }
+
+  const template = fs.readFileSync(templatePath, 'utf-8');
+  const { render, BLOG_POSTS } = await import(pathToFileURL(serverEntryPath).href);
+
+  const staticRoutes: Array<{ path: string; changefreq: string; priority: string; lastmod?: string }> = [
+    { path: '/', changefreq: 'daily', priority: '1.0', lastmod: TODAY_ISO },
+    { path: '/blog', changefreq: 'daily', priority: '0.9', lastmod: TODAY_ISO },
+    { path: '/about', changefreq: 'monthly', priority: '0.8', lastmod: TODAY_ISO },
+    { path: '/contact', changefreq: 'monthly', priority: '0.7', lastmod: TODAY_ISO },
+    { path: '/privacy', changefreq: 'yearly', priority: '0.6', lastmod: TODAY_ISO },
+    { path: '/cookies', changefreq: 'yearly', priority: '0.6', lastmod: TODAY_ISO },
+    { path: '/disclaimer', changefreq: 'yearly', priority: '0.6', lastmod: TODAY_ISO },
+    { path: '/terms', changefreq: 'yearly', priority: '0.6', lastmod: TODAY_ISO },
+  ];
+
+  const blogRoutes = (BLOG_POSTS as Array<{ slug: string; date?: string }>).map((post) => ({
+    path: `/blog/${post.slug}`,
+    changefreq: 'weekly',
+    priority: post.date?.includes('2026') ? '0.9' : '0.8',
+    lastmod: formatLastMod(post.date),
+  }));
+
+  const indexableRoutes = [...staticRoutes, ...blogRoutes];
+
+  const sitemapEntries = indexableRoutes
+    .map(
+      (route) => `  <url>
+    <loc>${SITE_URL}${route.path}</loc>
+    <lastmod>${route.lastmod || TODAY_ISO}</lastmod>
+    <changefreq>${route.changefreq}</changefreq>
+    <priority>${route.priority}</priority>
+  </url>`
+    )
+    .join('\n');
+
+  const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${sitemapEntries}
+</urlset>
+`;
+
+  fs.writeFileSync(path.join(publicDir, 'sitemap.xml'), sitemapXml, 'utf-8');
+  fs.writeFileSync(path.join(distDir, 'sitemap.xml'), sitemapXml, 'utf-8');
+
+  let renderedCount = 0;
+  for (const route of indexableRoutes) {
+    const { html, metadata } = render(route.path);
+    const fullHtml = injectRouteDocument(template, html, metadata);
+    const outputFile =
+      route.path === '/'
+        ? path.join(distDir, 'index.html')
+        : path.join(distDir, route.path.slice(1), 'index.html');
+
+    fs.mkdirSync(path.dirname(outputFile), { recursive: true });
+    fs.writeFileSync(outputFile, fullHtml, 'utf-8');
+    renderedCount += 1;
+  }
+
+  // Generate true 404 page with noindex, nofollow
+  const notFound = render('/404-not-found');
+  const notFoundHtml = injectRouteDocument(template, notFound.html, notFound.metadata);
+  fs.writeFileSync(path.join(distDir, '404.html'), notFoundHtml, 'utf-8');
+
+  // Remove temporary SSR bundle directory before deployment
+  fs.rmSync(path.join(distDir, 'server'), { recursive: true, force: true });
+
+  console.log(
+    `[prerender] Generated sitemap.xml (${indexableRoutes.length} URLs), pre-rendered ${renderedCount} indexable HTML pages + 404.html.`
+  );
+}
+
+run().catch((err) => {
+  console.error('[prerender] Failed:', err);
+  process.exit(1);
+});

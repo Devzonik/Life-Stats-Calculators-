@@ -7,12 +7,36 @@ import { defineConfig } from 'vite';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-export default defineConfig({
+export default defineConfig(({ isSsrBuild }) => ({
   plugins: [react(), tailwindcss()],
   resolve: {
     alias: {
       '@': path.resolve(__dirname, '.'),
     },
+  },
+  build: {
+    rollupOptions: isSsrBuild
+      ? undefined
+      : {
+          output: {
+            manualChunks(id) {
+              if (id.includes('node_modules')) {
+                if (id.includes('react-router') || id.includes('/react/') || id.includes('/react-dom/')) {
+                  return 'react-vendor';
+                }
+                if (id.includes('recharts') || id.includes('d3-')) {
+                  return 'charts-vendor';
+                }
+                if (id.includes('react-markdown') || id.includes('remark-') || id.includes('unified') || id.includes('micromark') || id.includes('mdast')) {
+                  return 'markdown-vendor';
+                }
+                if (id.includes('lucide-react') || id.includes('motion')) {
+                  return 'ui-vendor';
+                }
+              }
+            },
+          },
+        },
   },
   server: {
     headers: {
@@ -27,4 +51,4 @@ export default defineConfig({
       'X-Robots-Tag': 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1',
     },
   },
-});
+}));

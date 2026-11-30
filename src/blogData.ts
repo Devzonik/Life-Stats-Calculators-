@@ -30,7 +30,7 @@ Have you ever stopped to think about the sheer magnitude of your existence? Whil
 ## The Power of Small Units
 Every second is a heartbeat, a thought, or a breath. When you use an **age in seconds calculator**, you realize that a 30-year-old has lived for nearly 1 billion seconds. This perspective shifts our focus from the "big picture" to the present moment.
 
-![Time passing](https://picsum.photos/seed/time/800/400?blur=2)
+![Time passing](/images/covers/time.webp)
 
 ### What Happens in Just One Second?
 To appreciate the value of a second, consider what occurs in your body and the world around you in that tiny window:
@@ -72,7 +72,7 @@ Time is the only currency you can't earn back. By understanding the granularity 
 
 Your heart is the most hardworking muscle in your body. From the moment you are born until your final breath, it never takes a break. It is a tireless engine, pumping life-sustaining blood to every corner of your being.
 
-![Human Heart](https://picsum.photos/seed/heart/800/400)
+![Human Heart](/images/covers/health.webp)
 
 ## The Math of the Heart
 On average, a human heart beats about 100,000 times a day. Over a year, that's 36.5 million beats. If you live to be 80, your heart will have beaten nearly 3 billion times.
@@ -113,7 +113,7 @@ Our **life stats calculator** helps you estimate your total heartbeats based on 
 
 The number 29,220 might seem large, but when it represents the total number of days in an 80-year life, it feels surprisingly finite. Each day is a 24-hour block of opportunity.
 
-![Calendar Days](https://picsum.photos/seed/calendar/800/400?grayscale)
+![Calendar Days](/images/covers/time.webp)
 
 ## Breaking Down the Days
 Where does all that time go? Statistics show a fascinating (and sometimes sobering) breakdown of how an average person spends their 29,220 days:
@@ -148,7 +148,7 @@ Using a **days alive calculator** isn't about counting down; it's about making t
 
 Sleep is not just "down time." It is a vital biological process where your brain processes memories, your body repairs tissues, and your immune system strengthens itself.
 
-![Sleeping person](https://picsum.photos/seed/sleep/800/400)
+![Sleeping person](/images/covers/lifestyle.webp)
 
 ## The 33% Rule
 If you sleep the recommended 8 hours a night, you will spend exactly 33.3% of your life asleep. For an 80-year-old, that's over 26 years of slumber. 
@@ -187,7 +187,7 @@ Consistent, high-quality sleep is one of the strongest predictors of a long, hea
 
 In the modern age, our smartphones are extensions of ourselves. They provide connection, information, and entertainment. But have you ever calculated the total time you've spent staring at that glowing rectangle?
 
-![Smartphone usage](https://picsum.photos/seed/phone/800/400)
+![Smartphone usage](/images/covers/digital.webp)
 
 ## The 4-Hour Average
 Spending 4 hours a day on your phone might not feel like much in the moment. However, when we look at the cumulative impact, the numbers are staggering:
@@ -223,7 +223,7 @@ Our **life stats calculator** includes a phone usage slider so you can see your 
 
 While we celebrate our birth date every year, there are other, more unique milestones that happen only a few times in a lifetime. These "math birthdays" offer a fresh perspective on our journey through time.
 
-![Milestones](https://picsum.photos/seed/milestone/800/400)
+![Milestones](/images/covers/time.webp)
 
 ## 10,000 Days Alive
 Reaching 10,000 days is a significant event that occurs when you are approximately 27.4 years old. It's a perfect time to reflect on your first decade of adulthood and set intentions for the next 10,000 days.
@@ -263,7 +263,7 @@ This milestone happens at age 31.7. It's a staggering number that reminds us of 
 
 Breathing is so automatic that we rarely think about it. Yet, it is the most consistent rhythm in our lives, a constant exchange of energy with the world around us.
 
-![Breathing](https://picsum.photos/seed/breath/800/400)
+![Breathing](/images/covers/health.webp)
 
 ## 12 Breaths Per Minute
 The average adult takes about 12 to 16 breaths per minute while resting. That's over 17,000 breaths a day and 6.3 million breaths a year. By the time you reach 80, you will have taken over 500 million breaths.
@@ -299,7 +299,7 @@ Deep breathing techniques (like Box Breathing or 4-7-8) can lower your heart rat
 
 If our **life stats calculator** has shown you anything, it's that time is finite. It is the only resource we cannot replenish. Here is how to make the most of every second.
 
-![Time Management](https://picsum.photos/seed/productivity/800/400)
+![Time Management](/images/covers/digital.webp)
 
 ## 1. The 80/20 Rule (Pareto Principle)
 Focus on the 20% of activities that produce 80% of your results and happiness. Identify the "high-leverage" moments in your day and protect them fiercely.
@@ -338,7 +338,7 @@ Intentional living isn't about doing more; it's about doing what matters. Use th
 
 When we think of life in years, it feels long. When we think of it in days, it feels busy. But when we think of it in weeks, the perspective shifts dramatically. It becomes a manageable, yet finite, number.
 
-![Weeks](https://picsum.photos/seed/weeks/800/400)
+![Weeks](/images/covers/time.webp)
 
 ## The 4,000 Weeks Reality
 An 80-year life consists of approximately 4,160 weeks. This number is small enough to visualize on a single sheet of paper. Many people find this "4,000 weeks" perspective to be a powerful wake-up call for intentional living.
@@ -370,7 +370,7 @@ Our **life stats calculator** breaks down your age into weeks so you can see exa
 
 Food is the fuel for our journey. It is also a source of pleasure, culture, and connection. But have you ever considered the sheer volume of meals you'll consume over eight decades?
 
-![Food and Meals](https://picsum.photos/seed/food/800/400)
+![Food and Meals](/images/covers/lifestyle.webp)
 
 ## The 87,000 Meal Journey
 If you eat three meals a day for 80 years, you will consume roughly 87,600 meals. This doesn't even include snacks, midnight treats, or celebratory feasts!
@@ -405,7 +405,7 @@ Use our **meals eaten calculator** to see your personal progress and reflect on 
 
 Every step you take is a small contribution to a massive lifetime total. Whether you're walking to the kitchen or hiking a mountain, the cumulative distance is staggering.
 
-![Walking Journey](https://picsum.photos/seed/walking/800/400)
+![Walking Journey](/images/covers/lifestyle.webp)
 
 ## The 200 Million Step Milestone
 The average person takes about 5,000 to 7,500 steps per day. Over an 80-year life, that adds up to roughly **216 million steps**.
@@ -450,7 +450,7 @@ Our **steps walked calculator** estimates your total distance based on your age 
 
 Blinking is a reflex we rarely notice, yet it happens thousands of times every day. It's one of the most consistent biological rhythms we have, essential for maintaining the health of our most vital sensory organs.
 
-![Eyes and Vision](https://picsum.photos/seed/eyes/800/400)
+![Eyes and Vision](/images/covers/health.webp)
 
 ## 400 Million Blinks
 On average, a person blinks about 15 to 20 times per minute. Over an 80-year life, that adds up to roughly **420 million blinks**.
@@ -491,7 +491,7 @@ Our **blinks calculator** helps you visualize this invisible rhythm of your life
 
 Where you live matters. Life expectancy is a powerful indicator of a nation's health, quality of life, and social stability. But the numbers vary wildly depending on where you are on the map.
 
-![Global Map](https://picsum.photos/seed/world/800/400)
+![Global Map](/images/covers/global.webp)
 
 ## The Global Gap
 While the global average life expectancy is around 73 years, the difference between the highest and lowest ranking countries is nearly 30 years.
@@ -533,7 +533,7 @@ Our **death clock calculator** uses a global average of 80 years, but your perso
 
 Your heart is a marvel of biological engineering. While it's only about the size of your fist, its power is immense, circulating life-sustaining fluid through a network of vessels that could wrap around the Earth twice.
 
-![Human Heart](https://picsum.photos/seed/heartbeat/800/400)
+![Human Heart](/images/covers/health.webp)
 
 ## The Daily Circulation
 On average, a healthy heart pumps about 5 liters of blood every minute. This means your entire blood volume is circulated through your body every 60 seconds.
@@ -574,7 +574,7 @@ Our **heart stats calculator** helps you visualize this incredible volume of lif
 
 Human beings are social creatures, and communication is at the heart of our experience. From your first "mama" to your final sentence, the sheer volume of your speech is a testament to our need for connection.
 
-![Communication](https://picsum.photos/seed/speaking/800/400)
+![Communication](/images/covers/digital.webp)
 
 ## The Daily Word Count
 Studies suggest that the average person speaks between 7,000 and 20,000 words per day. This varies based on personality, profession, and social environment.
@@ -614,7 +614,7 @@ Use our **words spoken calculator** to estimate your personal total and reflect 
 
 Laughter is a universal human language. It reduces stress, boosts the immune system, and connects us with others in a way that words alone cannot.
 
-![Laughter and Joy](https://picsum.photos/seed/laughter/800/400)
+![Laughter and Joy](/images/covers/lifestyle.webp)
 
 ## Children vs. Adults: The Laughter Gap
 Did you know that children laugh about 300 to 400 times a day, while the average adult only laughs about 15 to 20 times? As we grow older, we often lose our sense of play and spontaneity.
@@ -655,7 +655,7 @@ Our **laughter calculator** encourages you to find more reasons to smile every d
 
 Every person you meet is a new world of experiences, stories, and potential connections. From fleeting encounters to lifelong friendships, the sheer number of people you'll cross paths with is a fascinating statistic.
 
-![Crowd of People](https://picsum.photos/seed/people/800/400)
+![Crowd of People](/images/covers/global.webp)
 
 ## The Dunbar Number
 Anthropologist Robin Dunbar suggested that humans can only maintain about **150 stable social relationships**. This is the cognitive limit to the number of people with whom we can maintain social contact.
@@ -696,7 +696,7 @@ Our **social stats calculator** helps you visualize the vast web of human connec
 
 Whether it's at the grocery store, the DMV, or for the latest tech gadget, waiting in line is a universal human experience. While it often feels like a waste of time, the cumulative total is a staggering part of our lives.
 
-![Waiting in Line](https://picsum.photos/seed/waiting/800/400)
+![Waiting in Line](/images/covers/time.webp)
 
 ## The 6-Month Wait
 Studies suggest that the average person spends about **6 months** of their life waiting in line. That's roughly **4,300 hours** of standing, waiting, and often, checking our phones.
@@ -737,7 +737,7 @@ Use our **time spent waiting calculator** to see your personal impact and find w
 
 Water is the most essential nutrient for the human body. We are made of it, and we cannot survive without it. From the first glass of the morning to the last sip at night, your lifetime hydration is a massive volume.
 
-![Water and Hydration](https://picsum.photos/seed/water/800/400)
+![Water and Hydration](/images/covers/health.webp)
 
 ## The Daily 2 Liters
 If you follow the common advice to drink 2 liters of water a day, you will consume 730 liters a year.
@@ -779,7 +779,7 @@ Our **hydration calculator** shows you exactly how much of this life-giving flui
 
 While you might only see a few inches of growth between haircuts, your body is a hair-growing machine, working tirelessly 24/7. When you add up every single strand, the numbers are truly astronomical.
 
-![Hair and Beauty](https://picsum.photos/seed/hair/800/400)
+![Hair and Beauty](/images/covers/health.webp)
 
 ## The 6-Inch Average
 On average, human hair grows about 0.5 inches per month, or 6 inches per year. This varies by genetics, age, and overall health.
@@ -820,7 +820,7 @@ Our **biology stats calculator** includes a fun look at your cumulative hair gro
 
 A sneeze is a powerful biological reflex designed to clear your nasal cavity of irritants. It's fast, loud, and happens to everyone, often at the most inconvenient times.
 
-![Sneeze and Health](https://picsum.photos/seed/sneeze/800/400)
+![Sneeze and Health](/images/covers/health.webp)
 
 ## The Occasional Sneeze
 Most people sneeze about 1 to 3 times a day on average. However, this frequency can skyrocket during allergy season, when you have a cold, or if you're sensitive to strong smells or bright lights (a phenomenon known as the photic sneeze reflex).
@@ -861,7 +861,7 @@ Use our **reflex calculator** to see your personal sneeze estimate and learn mor
 
 Crying is a complex human behavior that serves both biological and emotional purposes. It's how we express grief, joy, frustration, and even physical pain. While often seen as a sign of weakness, crying is actually a vital self-soothing mechanism.
 
-![Crying and Emotions](https://picsum.photos/seed/crying/800/400)
+![Crying and Emotions](/images/covers/health.webp)
 
 ## The Volume of Tears
 On average, a person produces about 15 to 30 gallons of tears each year. Most of these are "basal tears" that keep our eyes moist and healthy without us even noticing.
@@ -900,7 +900,7 @@ Our **emotional stats calculator** provides a sensitive look at this vital human
 
 For many of us, the commute is a daily ritual—a transition between our personal lives and our professional responsibilities. Whether by car, train, bus, or bike, the time spent traveling to work has a massive cumulative impact on our lives.
 
-![Commuting and Traffic](https://picsum.photos/seed/commute/800/400)
+![Commuting and Traffic](/images/covers/lifestyle.webp)
 
 ## The 1-Hour Average
 The average daily commute is about 54 minutes round-trip. While it might seem like a small part of your day, over a 40-year career, that adds up to over **9,000 hours**—or more than a full year of your life spent in transit.
@@ -940,7 +940,7 @@ Our **commute calculator** helps you visualize your personal travel time and fin
 
 Yawning is one of the most mysterious and common human reflexes. Whether you're tired, bored, or just saw someone else do it, yawning is a universal experience. But have you ever calculated the total number of yawns in a lifetime?
 
-![Yawning and Sleep](https://picsum.photos/seed/yawn/800/400)
+![Yawning and Sleep](/images/covers/health.webp)
 
 ## Why Do We Yawn? The Science Behind the Sigh
 Scientists have several theories about why we yawn, and it's likely a combination of factors:
@@ -981,7 +981,7 @@ Our **life statistics calculator** helps you explore these small but significant
 
 Every night, while your body rests and recovers, your brain enters a world of vivid narratives, abstract imagery, and emotional processing. But how many dreams do you actually experience in a single night?
 
-![Dreams and Sleep](https://picsum.photos/seed/dreams/800/400)
+![Dreams and Sleep](/images/covers/lifestyle.webp)
 
 ## The REM Cycle: The Engine of Dreams
 Most dreaming occurs during REM (Rapid Eye Movement) sleep. A typical adult enters REM sleep about every 90 minutes. As the night progresses, REM periods get longer, meaning your most intense dreaming often happens right before you wake up.
@@ -1023,7 +1023,7 @@ Check out our **sleep science blog** to see how much of your life is spent in th
 
 Swallowing is a complex, mostly involuntary reflex that involves over 30 pairs of muscles and multiple nerves. We do it to eat, drink, and even just to clear saliva while we're resting. But have you ever thought about the cumulative total?
 
-![Swallowing and Health](https://picsum.photos/seed/swallow/800/400)
+![Swallowing and Health](/images/covers/health.webp)
 
 ## The Daily Reflex: A Constant Rhythm
 On average, a healthy adult swallows about **600 to 900 times a day**. This rhythm continues even when we aren't eating or drinking.
@@ -1369,7 +1369,7 @@ Yes! You can use our [Life Stats Calculator](/) for free to see your exact age i
 
 We often live for the weekend. It’s the time we reclaim for ourselves, our families, and our passions. But have you ever stopped to calculate exactly **how many weekends in a lifetime** you actually get? When you look at the numbers, the scarcity of Saturdays becomes a powerful motivator to live more intentionally.
 
-![A peaceful weekend morning with coffee and a book](https://picsum.photos/seed/weekend/800/400)
+![A peaceful weekend morning with coffee and a book](/images/covers/lifestyle.webp)
 
 ## The Mathematical Breakdown
 If we assume an average lifespan of 80 years, the math is straightforward but eye-opening:
@@ -1412,7 +1412,7 @@ Our [online tool](/) provides real-time updates on your days, weeks, and even se
 
 For many of us, the car is a second home. Whether it's the daily commute, school runs, or epic road trips, we spend a significant portion of our lives on the move. But have you ever wondered, "**how many miles do you drive in a lifetime**?" The total distance might surprise you—it's often enough to go to the moon and back!
 
-![A car driving on a scenic highway at sunset](https://picsum.photos/seed/driving/800/400)
+![A car driving on a scenic highway at sunset](/images/covers/lifestyle.webp)
 
 ## The Average Driver's Journey
 According to the Department of Transportation, the average American drives about 13,500 miles per year. Over a 60-year driving career (from age 16 to 76), this adds up to:
@@ -1456,7 +1456,7 @@ Yes! Use our [Life Stats Calculator](/) to see how your daily habits add up over
 
 The world is full of incredible stories and knowledge, but our time is limited. Every book we choose to read means another book we won't have time for. If you've ever asked, "**how many books can you read in a lifetime**?", the answer is a sobering reminder to choose your reading list wisely.
 
-![A cozy library with floor-to-ceiling bookshelves](https://picsum.photos/seed/books/800/400)
+![A cozy library with floor-to-ceiling bookshelves](/images/covers/lifestyle.webp)
 
 ## The Reading Rate Reality
 Let's look at the math for different types of readers over a 60-year adult life:
@@ -1499,7 +1499,7 @@ You can use our [Life Stats Calculator](/) to see how much time you've spent on 
 
 Television has been the dominant form of entertainment for decades, and now with streaming, it's more accessible than ever. But when you aggregate the daily hours, the total is staggering. If you've ever wondered, "**how many hours of tv in a lifetime**" the average person consumes, get ready for a reality check.
 
-![A modern living room with a large TV screen glowing in the dark](https://picsum.photos/seed/television/800/400)
+![A modern living room with a large TV screen glowing in the dark](/images/covers/digital.webp)
 
 ## The Staggering Totals
 Average daily TV viewing varies by age and country, but a common global average is around 3 hours per day. Over a 75-year life:
@@ -1548,7 +1548,7 @@ Our [free online calculator](/) provides a detailed breakdown of your life in da
 
 For most adults, work is the single largest consumer of our waking hours. We spend decades building careers, earning a living, and contributing to society. But have you ever calculated, "**how many hours do you spend working in a lifetime**?" When you see the career clock in its entirety, it puts the importance of work-life balance into sharp focus.
 
-![A modern office space with people working at desks](https://picsum.photos/seed/office/800/400)
+![A modern office space with people working at desks](/images/covers/digital.webp)
 
 ## The Standard Career Calculation
 If we assume a standard 40-year career (from age 25 to 65) with a 40-hour work week and 2 weeks of vacation:
@@ -1775,7 +1775,7 @@ Have you ever typed into a search engine, "**how many days since I was born**"? 
 
 While we celebrate our birthdays annually, our **age in days** provides a much more granular look at our journey. For example, if you are 27 years old, you have lived for nearly **10,000 days**. Reaching your 10,000th day is a milestone that many people find more significant than a traditional birthday.
 
-![Sunrise over mountains](https://picsum.photos/seed/sunrise/800/400)
+![Sunrise over mountains](/images/covers/lifestyle.webp)
 
 ### The Granularity of Time
 
@@ -1826,7 +1826,7 @@ We all have two ages. Your **chronological age** is the number of years that hav
 
 Biological age (also known as physiological age) is determined by various factors, including genetics, lifestyle, diet, and environment. If you've ever met someone who looks and acts 10 years younger than they actually are, you're seeing a low **biological age** in action.
 
-![Healthy lifestyle](https://picsum.photos/seed/longevity/800/400)
+![Healthy lifestyle](/images/covers/health.webp)
 
 ### Why Biological Age Matters More
 

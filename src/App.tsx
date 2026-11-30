@@ -45,7 +45,9 @@ import {
   Instagram,
   Plus,
   History,
-  Award
+  Award,
+  Search,
+  Check
 } from 'lucide-react';
 import { 
   BarChart, 
@@ -63,7 +65,6 @@ import {
   LineChart,
   Line
 } from 'recharts';
-import { GoogleGenAI } from "@google/genai";
 import { clsx, type ClassValue } from 'clsx';
 import { twMerge } from 'tailwind-merge';
 import Markdown from 'react-markdown';
@@ -77,6 +78,9 @@ import AboutPage from './components/AboutPage';
 import ContactPage from './components/ContactPage';
 import DisclaimerPage from './components/DisclaimerPage';
 import CookieConsentBanner, { openCookieSettingsModal } from './components/CookieConsentBanner';
+import Breadcrumbs from './components/Breadcrumbs';
+import AuthorBio from './components/AuthorBio';
+import { buildRouteMetadata, getCoverImageForPost, HOME_FAQS } from './seoHelpers';
 
 // --- Utils ---
 function cn(...inputs: ClassValue[]) {
@@ -544,35 +548,12 @@ const ShareButton = ({ stats }: { stats: any }) => {
 };
 
 const FAQSection = () => {
-  const faqs = [
-    {
-      question: "How accurate is the Life Stats Calculator?",
-      answer: "Our calculator uses standard biological and lifestyle averages (like heart rate, sleep patterns, and life expectancy) to provide estimates. While highly personalized based on your birth date, these are statistical projections meant for mindfulness and reflection."
-    },
-    {
-      question: "What is the '10,000 Days Milestone'?",
-      answer: "The 10,000-day milestone occurs when you are approximately 27.4 years old. It's a significant numerical milestone in your life journey that many people use as a moment for deep reflection."
-    },
-    {
-      question: "How do you calculate life expectancy?",
-      answer: "By default, we use a global average of 80 years. However, life expectancy varies by region, lifestyle, and genetics. You can use our tool to visualize how your time is allocated regardless of the total duration."
-    },
-    {
-      question: "Is my data private?",
-      answer: "Absolutely. All calculations are performed locally in your browser. We do not store your birth date or any personal statistics on our servers."
-    },
-    {
-      question: "Can I share my results?",
-      answer: "Yes! Use the 'Share Stats' button on your dashboard to share your unique life journey with friends and family on social media."
-    }
-  ];
-
   return (
     <section className="py-24 bg-white">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         <h2 className="text-4xl font-black text-gray-900 mb-12 text-center">Frequently Asked Questions</h2>
         <div className="grid grid-cols-1 gap-6">
-          {faqs.map((faq, i) => (
+          {HOME_FAQS.map((faq, i) => (
             <div key={i} className="p-8 bg-gray-50 rounded-[2rem] border border-gray-100 hover:border-indigo-100 transition-colors">
               <h3 className="text-xl font-black text-gray-900 mb-4">{faq.question}</h3>
               <p className="text-gray-600 font-medium leading-relaxed">{faq.answer}</p>
@@ -591,21 +572,24 @@ const SEOContent = () => {
         <div className="prose prose-indigo prose-lg max-w-none text-gray-600 font-medium">
           <h2 className="text-3xl font-black text-gray-900 mb-8">Why Track Your Life Statistics?</h2>
           <p className="mb-6">
-            Understanding <strong>how many days you have lived</strong> is more than just a curiosity—it's a powerful tool for perspective. Our <strong>Life Stats Calculator</strong> provides a granular look at your existence, from total heartbeats to the number of times you've orbited the sun.
+            Understanding <strong>how many days you have lived</strong> is more than just a curiosity—it&apos;s a powerful tool for perspective. Our <strong>Life Stats Calculator</strong> provides a granular look at your existence, from total heartbeats to the number of times you&apos;ve orbited the sun.
           </p>
           <p className="mb-6">
-            By using a <strong>life expectancy calculator</strong>, you can visualize your journey and make more intentional decisions about your future. Whether you're looking for your <strong>age in days</strong>, <strong>seconds alive</strong>, or a deep dive into your <strong>daily life progress</strong>, our tool offers the most comprehensive analytics available.
+            By using a <strong>life expectancy calculator</strong>, you can visualize your journey and make more intentional decisions about your future. Whether you&apos;re looking for your <strong>age in days</strong>, <strong>seconds alive</strong>, or a deep dive into your <strong>daily life progress</strong>, our tool offers comprehensive chronological and longevity analytics.
           </p>
           <h3 className="text-2xl font-black text-gray-900 mb-6">Key Features of our Life Calculator:</h3>
           <ul className="list-disc pl-6 mb-8 space-y-3">
-            <li><strong>Total Days Lived:</strong> See exactly how many sunrises you've witnessed.</li>
-            <li><strong>Biological Stats:</strong> Estimated heartbeats, breaths, and blinks.</li>
-            <li><strong>Digital Footprint:</strong> Understand your screen time and scrolling habits.</li>
+            <li><strong>Total Days Lived:</strong> See exactly how many sunrises you&apos;ve witnessed.</li>
+            <li><strong>Biological Stats:</strong> Estimated heartbeats, breaths, and blinks based on physiological averages.</li>
+            <li><strong>Digital Footprint:</strong> Understand your cumulative screen time and scrolling habits.</li>
             <li><strong>Milestone Countdown:</strong> Track your progress toward your next 10,000-day milestone.</li>
-            <li><strong>AI Life Insights:</strong> Get philosophical perspectives powered by advanced AI.</li>
+            <li><strong>Data-Backed Life Summary:</strong> Translate sleep, screen time, and daily routines into clear long-term trends.</li>
           </ul>
           <p>
-            Start tracking your <strong>life statistics</strong> today and join thousands of users who are using data to live more mindful, purposeful lives.
+            Start tracking your <strong>life statistics</strong> today and explore our{' '}
+            <Link to="/blog" className="text-indigo-600 font-bold underline">research-backed guides</Link>{' '}
+            or read about our{' '}
+            <Link to="/about" className="text-indigo-600 font-bold underline">data methodology</Link>.
           </p>
         </div>
       </div>
@@ -614,9 +598,10 @@ const SEOContent = () => {
 };
 
 const RealTimeClock = () => {
-  const [time, setTime] = useState(new Date());
+  const [time, setTime] = useState<Date | null>(null);
 
   useEffect(() => {
+    setTime(new Date());
     const timer = setInterval(() => setTime(new Date()), 1000);
     return () => clearInterval(timer);
   }, []);
@@ -625,7 +610,7 @@ const RealTimeClock = () => {
     <div className="flex items-center space-x-3 bg-indigo-50 px-4 py-2 rounded-full border border-indigo-100 shadow-sm">
       <div className="w-2 h-2 bg-indigo-600 rounded-full animate-pulse" />
       <span className="text-indigo-900 font-mono font-medium">
-        {time.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' })}
+        {time ? time.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' }) : '--:--:--'}
       </span>
     </div>
   );
@@ -641,10 +626,16 @@ interface GiantsComparisonProps {
 
 const GiantsComparison = ({ stats, birthDate, currentTime }: GiantsComparisonProps) => {
   const [selectedFigureId, setSelectedFigureId] = useState('einstein');
-  const [customFigures, setCustomFigures] = useState<any[]>(() => {
-    const saved = localStorage.getItem('life_stats_custom_giants');
-    return saved ? JSON.parse(saved) : [];
-  });
+  const [customFigures, setCustomFigures] = useState<any[]>([]);
+
+  useEffect(() => {
+    try {
+      const saved = localStorage.getItem('life_stats_custom_giants');
+      if (saved) setCustomFigures(JSON.parse(saved));
+    } catch {
+      // Ignore storage errors
+    }
+  }, []);
 
   // Toggle state for custom figure form
   const [isAdding, setIsAdding] = useState(false);
@@ -655,15 +646,12 @@ const GiantsComparison = ({ stats, birthDate, currentTime }: GiantsComparisonPro
   const [customDesc, setCustomDesc] = useState('');
   const [formError, setFormError] = useState<string | null>(null);
 
-  // AI Comparison states
+  // Chronological Comparison state
   const [aiCompareText, setAiCompareText] = useState<string | null>(null);
-  const [isGenerating, setIsGenerating] = useState(false);
-  const [aiError, setAiError] = useState<string | null>(null);
 
-  // Clear AI text when selection changes
+  // Clear comparison text when selection changes
   useEffect(() => {
     setAiCompareText(null);
-    setAiError(null);
   }, [selectedFigureId]);
 
   // Combined list of figures
@@ -789,33 +777,15 @@ const GiantsComparison = ({ stats, birthDate, currentTime }: GiantsComparisonPro
     };
   }, [figure, birthDate, stats.totalDays, currentTime]);
 
-  const generateAiCompare = async () => {
-    setIsGenerating(true);
-    setAiError(null);
-    try {
-      const apiKey = import.meta.env.VITE_GEMINI_API_KEY || (typeof process !== 'undefined' ? process.env.GEMINI_API_KEY : undefined);
-      if (!apiKey) {
-        throw new Error("GEMINI_API_KEY is not defined. Please set your VITE_GEMINI_API_KEY environment variable.");
-      }
-      const ai = new GoogleGenAI({ apiKey });
-      const prompt = `Based on these metrics:
-      - The user is ${stats.years} years old and has lived ${stats.totalDays.toLocaleString()} days.
-      - The selected figure is ${figure.name} (Type: ${figure.type}, known as: "${figure.description}").
-      - ${figure.name} lived for ${Math.round(calculations.figTotalYears)} years (${calculations.figTotalDays.toLocaleString()} days).
-      - The user shared ${calculations.overlapDays.toLocaleString()} days on Earth with them.
-      Generate a fun, inspirational, and deeply philosophical 2-sentence perspective comparing the user's current progress with this figure. Focus on the concept of time, unique destiny, and encouragement. Keep it friendly and punchy.`;
-
-      const response = await ai.models.generateContent({
-        model: "gemini-3-flash-preview",
-        contents: prompt
-      });
-      setAiCompareText(response.text || "Your time is unique. No giant lived your life, and you are destined for your own milestones.");
-    } catch (err: any) {
-      console.error(err);
-      setAiError(err?.message || "Could not generate AI comparison.");
-    } finally {
-      setIsGenerating(false);
-    }
+  const generateAiCompare = () => {
+    const figYears = Math.round(calculations.figTotalYears);
+    const overlapLine =
+      calculations.overlapDays > 0
+        ? `You and ${figure.name} shared ${calculations.overlapDays.toLocaleString()} days on Earth during the same era.`
+        : `You and ${figure.name} lived in separate eras, yet at ${stats.years} years old you have already completed ${calculations.lifeCompletionPct.toFixed(1)}% of their ${figYears}-year timeline.`;
+    setAiCompareText(
+      `At ${stats.totalDays.toLocaleString()} days lived, you have experienced roughly ${Math.round(stats.heartbeats / 1e6).toLocaleString()} million heartbeats compared with ${figure.name}'s estimated ${Math.round(calculations.figHeartbeats / 1e6).toLocaleString()} million. ${overlapLine}`
+    );
   };
 
   // Helper to render appropriate icon
@@ -1132,47 +1102,33 @@ const GiantsComparison = ({ stats, birthDate, currentTime }: GiantsComparisonPro
               </div>
             </div>
 
-            {/* AI Dynamic Bio section */}
+            {/* Chronological Perspective section */}
             <div className="mt-8 pt-8 border-t border-gray-50 relative z-10">
               <div className="bg-indigo-50/40 border border-indigo-100/50 p-6 rounded-3xl">
                 <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-4">
                   <div className="flex items-center space-x-2.5">
-                    <Sparkles className="w-5 h-5 text-indigo-600 animate-pulse" />
+                    <History className="w-5 h-5 text-indigo-600" />
                     <div>
-                      <h5 className="font-black text-gray-900 text-sm">Dynamic AI Chrono-Perspective</h5>
-                      <p className="text-[10px] text-gray-400 font-bold">Powered by Gemini AI Studio</p>
+                      <h5 className="font-black text-gray-900 text-sm">Chronological Timeline Perspective</h5>
+                      <p className="text-[10px] text-gray-400 font-bold">Deterministic Historical Comparison</p>
                     </div>
                   </div>
                   <button
                     onClick={generateAiCompare}
-                    disabled={isGenerating}
-                    className="bg-indigo-600 hover:bg-indigo-700 disabled:bg-indigo-400 text-white px-5 py-2.5 rounded-full text-xs font-bold transition-all shadow-md flex items-center gap-1.5 shrink-0"
+                    className="bg-indigo-600 hover:bg-indigo-700 text-white px-5 py-2.5 rounded-full text-xs font-bold transition-all shadow-md flex items-center gap-1.5 shrink-0"
                   >
-                    {isGenerating ? (
-                      <>
-                        <Clock className="w-3.5 h-3.5 animate-spin" />
-                        <span>Analyzing Timeline...</span>
-                      </>
-                    ) : (
-                      <>
-                        <Sparkles className="w-3.5 h-3.5" />
-                        <span>Generate Comparative Bio</span>
-                      </>
-                    )}
+                    <TrendingUp className="w-3.5 h-3.5" />
+                    <span>Compute Timeline Summary</span>
                   </button>
                 </div>
 
                 {aiCompareText ? (
                   <div className="text-gray-700 text-sm font-medium leading-relaxed bg-white p-4 rounded-2xl border border-indigo-50">
-                    <Markdown>{aiCompareText}</Markdown>
-                  </div>
-                ) : aiError ? (
-                  <div className="text-red-500 text-xs font-bold p-3 bg-red-50 rounded-xl border border-red-100">
-                    {aiError}
+                    <p>{aiCompareText}</p>
                   </div>
                 ) : (
                   <p className="text-xs text-indigo-900/60 font-bold italic leading-relaxed">
-                    "At {stats.years} years of age, you are {calculations.lifeCompletionPct.toFixed(1)}% through {figure.name}'s legendary lifetime. Click the button to get a personalized AI perspective mapping your current growth against their path!"
+                    "At {stats.years} years of age, you are {calculations.lifeCompletionPct.toFixed(1)}% through {figure.name}'s timeline. Click above to summarize your shared era and physiological pace."
                   </p>
                 )}
               </div>
@@ -1244,7 +1200,6 @@ const HomePage = () => {
   const [activeTab, setActiveTab] = useState('overview');
   const [error, setError] = useState<string | null>(null);
   const [aiInsight, setAiInsight] = useState<string | null>(null);
-  const [isGeneratingInsight, setIsGeneratingInsight] = useState(false);
 
   // --- Side-by-Side Comparison States ---
   const [isCompareMode, setIsCompareMode] = useState<boolean>(false);
@@ -1254,7 +1209,6 @@ const HomePage = () => {
   const [personName2, setPersonName2] = useState<string>('Person B');
   const [stats2, setStats2] = useState<LifeStats | null>(null);
   const [aiCompareInsight, setAiCompareInsight] = useState<string | null>(null);
-  const [isGeneratingCompareInsight, setIsGeneratingCompareInsight] = useState(false);
 
   // --- Historical Time Travel States ---
   const [timeTravelDays, setTimeTravelDays] = useState<number | null>(null);
@@ -1275,28 +1229,32 @@ const HomePage = () => {
   }, [birthDate, timeTravelDays]);
 
   // --- Personal Milestones & Saved Snapshots States ---
-  const [currentTime, setCurrentTime] = useState(new Date());
-  const [customMilestones, setCustomMilestones] = useState<any[]>(() => {
-    const saved = localStorage.getItem('life_stats_custom_milestones');
-    return saved ? JSON.parse(saved) : [
-      { id: '100th', name: '100th Birthday (Century)', isDefault: true, yearsOffset: 100 },
-      { id: 'retirement', name: 'Retirement (Age 65)', isDefault: true, yearsOffset: 65 },
-      { id: 'next_decade', name: 'Next Decade Birthday', isDefault: true, isNextDecade: true },
-    ];
-  });
+  const [currentTime, setCurrentTime] = useState(() => new Date('2026-11-29T12:00:00Z'));
+  const defaultMilestones = [
+    { id: '100th', name: '100th Birthday (Century)', isDefault: true, yearsOffset: 100 },
+    { id: 'retirement', name: 'Retirement (Age 65)', isDefault: true, yearsOffset: 65 },
+    { id: 'next_decade', name: 'Next Decade Birthday', isDefault: true, isNextDecade: true },
+  ];
+  const [customMilestones, setCustomMilestones] = useState<any[]>(defaultMilestones);
   const [newMilestoneName, setNewMilestoneName] = useState('');
   const [newMilestoneDate, setNewMilestoneDate] = useState('');
   const [milestoneError, setMilestoneError] = useState<string | null>(null);
 
-  const [snapshots, setSnapshots] = useState<any[]>(() => {
-    const saved = localStorage.getItem('life_stats_snapshots');
-    return saved ? JSON.parse(saved) : [];
-  });
+  const [snapshots, setSnapshots] = useState<any[]>([]);
   const [activeCompareId, setActiveCompareId] = useState<string | null>(null);
   const [saveSuccessMessage, setSaveSuccessMessage] = useState<string | null>(null);
   const [snapshotMetric, setSnapshotMetric] = useState<string>('Days Lived');
 
   useEffect(() => {
+    try {
+      const savedMilestones = localStorage.getItem('life_stats_custom_milestones');
+      if (savedMilestones) setCustomMilestones(JSON.parse(savedMilestones));
+      const savedSnapshots = localStorage.getItem('life_stats_snapshots');
+      if (savedSnapshots) setSnapshots(JSON.parse(savedSnapshots));
+    } catch {
+      // Ignore storage errors
+    }
+    setCurrentTime(new Date());
     const timer = setInterval(() => setCurrentTime(new Date()), 1000);
     return () => clearInterval(timer);
   }, []);
@@ -1670,56 +1628,30 @@ const HomePage = () => {
     return () => clearInterval(interval);
   }, [birthDate, error, birthDate2, error2, isCompareMode, timeTravelDays]);
 
-  const generateAIInsight = async () => {
+  const generateAIInsight = () => {
     if (!stats) return;
-    setIsGeneratingInsight(true);
-    try {
-      const apiKey = import.meta.env.VITE_GEMINI_API_KEY || (typeof process !== 'undefined' ? process.env.GEMINI_API_KEY : undefined);
-      if (!apiKey) {
-        throw new Error("GEMINI_API_KEY is not defined. Please set VITE_GEMINI_API_KEY in your environment.");
-      }
-      const ai = new GoogleGenAI({ apiKey });
-      const response = await ai.models.generateContent({
-        model: "gemini-3-flash-preview",
-        contents: `Based on these life stats for a ${stats.years} year old: 
-        - Total Days: ${stats.totalDays}
-        - Phone Time: ${Math.round(stats.phoneTimeHours)} hours
-        - Sleep: ${Math.round(stats.sleepHours)} hours
-        - Percent of life completed: ${Math.round(stats.percentCompleted)}%
-        Provide 3 short, punchy, and slightly philosophical life insights or suggestions. Keep it under 100 words.`,
-      });
-      setAiInsight(response.text || "Time is the only currency you can't earn back. Spend it wisely.");
-    } catch (err) {
-      console.error(err);
-      setAiInsight("Time is the only currency you can't earn back. Spend it wisely.");
-    } finally {
-      setIsGeneratingInsight(false);
-    }
+    const sleepYears = (stats.sleepHours / 8760).toFixed(1);
+    const phoneDays = Math.round(stats.phoneTimeHours / 24).toLocaleString();
+    const daysTo10k = stats.milestone10kDays;
+    const milestoneNote =
+      daysTo10k > 0
+        ? `You are ${daysTo10k.toLocaleString()} days away from your 10,000-day milestone.`
+        : `You have surpassed 10,000 days alive by ${Math.abs(daysTo10k).toLocaleString()} days.`;
+    setAiInsight(
+      `Across ${stats.totalDays.toLocaleString()} days (${Math.round(stats.percentCompleted)}% of an 80-year benchmark), you have spent roughly ${sleepYears} years resting and an estimated ${phoneDays} full days on screens. ${milestoneNote} Reclaiming even 30 minutes of daily screen time saves over 182 hours each year.`
+    );
   };
 
-  const generateComparativeAIInsight = async () => {
+  const generateComparativeAIInsight = () => {
     if (!stats || !stats2) return;
-    setIsGeneratingCompareInsight(true);
-    try {
-      const apiKey = import.meta.env.VITE_GEMINI_API_KEY || (typeof process !== 'undefined' ? process.env.GEMINI_API_KEY : undefined);
-      if (!apiKey) {
-        throw new Error("GEMINI_API_KEY is not defined. Please set VITE_GEMINI_API_KEY in your environment.");
-      }
-      const ai = new GoogleGenAI({ apiKey });
-      const response = await ai.models.generateContent({
-        model: "gemini-3-flash-preview",
-        contents: `Based on these comparative life stats between ${personName1} (${stats.years} years old, ${stats.totalDays} days lived) and ${personName2} (${stats2.years} years old, ${stats2.totalDays} days lived):
-        - ${personName1}'s sleep: ${Math.round(stats.sleepHours)} hrs, screen time: ${Math.round(stats.phoneTimeHours)} hrs, percent completed: ${Math.round(stats.percentCompleted)}%
-        - ${personName2}'s sleep: ${Math.round(stats2.sleepHours)} hrs, screen time: ${Math.round(stats2.phoneTimeHours)} hrs, percent completed: ${Math.round(stats2.percentCompleted)}%
-        Provide 3 short, punchy, slightly humorous or philosophical comparative insights or advice. Keep it under 100 words. Use their names.`,
-      });
-      setAiCompareInsight(response.text || "Both paths are unique and beautiful. Cherish every heartbeat.");
-    } catch (err) {
-      console.error(err);
-      setAiCompareInsight("Both paths are unique and beautiful. Cherish every heartbeat.");
-    } finally {
-      setIsGeneratingCompareInsight(false);
-    }
+    const dayDiff = Math.abs(stats.totalDays - stats2.totalDays).toLocaleString();
+    const olderName = stats.totalDays >= stats2.totalDays ? personName1 : personName2;
+    const youngerName = stats.totalDays >= stats2.totalDays ? personName2 : personName1;
+    const sharedHeartbeatMillions = Math.round(Math.min(stats.heartbeats, stats2.heartbeats) / 1e6).toLocaleString();
+    setAiCompareInsight(
+      `${olderName} leads by ${dayDiff} days lived compared with ${youngerName}, while both timelines share at least ${sharedHeartbeatMillions} million estimated heartbeats of life experience.\n\n` +
+      `${personName1} has logged ~${Math.round(stats.sleepHours / 24).toLocaleString()} days sleeping (${Math.round(stats.percentCompleted)}% of an 80-year benchmark), and ${personName2} has logged ~${Math.round(stats2.sleepHours / 24).toLocaleString()} days sleeping (${Math.round(stats2.percentCompleted)}%).`
+    );
   };
 
   const chartData = useMemo(() => {
@@ -1948,30 +1880,29 @@ const HomePage = () => {
                   <ShareButton stats={stats} />
                   <button 
                     onClick={generateAIInsight}
-                    disabled={isGeneratingInsight}
-                    className="flex items-center space-x-2 bg-indigo-600 text-white px-6 py-3 rounded-full font-bold hover:bg-indigo-700 transition-all shadow-lg shadow-indigo-200 disabled:opacity-50"
+                    className="flex items-center space-x-2 bg-indigo-600 text-white px-6 py-3 rounded-full font-bold hover:bg-indigo-700 transition-all shadow-lg shadow-indigo-200"
                   >
-                    <Brain className={cn("w-5 h-5", isGeneratingInsight && "animate-spin")} />
-                    <span>{isGeneratingInsight ? 'Analyzing...' : 'Get AI Insights'}</span>
+                    <TrendingUp className="w-5 h-5" />
+                    <span>Personal Life Summary</span>
                   </button>
                 </div>
               </div>
 
-              {/* AI Insight Box */}
+              {/* Data Summary Insight Box */}
               {aiInsight && (
                 <motion.div 
                   initial={{ opacity: 0, scale: 0.95 }}
                   animate={{ opacity: 1, scale: 1 }}
                   className="mb-12 bg-gradient-to-r from-indigo-600 to-violet-600 p-8 rounded-[2rem] text-white shadow-xl relative overflow-hidden"
                 >
-                  <Sparkles className="absolute top-4 right-4 w-12 h-12 opacity-20" />
+                  <TrendingUp className="absolute top-4 right-4 w-12 h-12 opacity-20" />
                   <div className="flex items-start space-x-6 relative z-10">
                     <div className="w-12 h-12 bg-white/20 rounded-2xl flex items-center justify-center shrink-0">
-                      <Brain className="w-6 h-6" />
+                      <TrendingUp className="w-6 h-6" />
                     </div>
                     <div>
-                      <h3 className="text-xl font-bold mb-2">Gemini Life Insights</h3>
-                      <p className="text-indigo-50 leading-relaxed italic">"{aiInsight}"</p>
+                      <h3 className="text-xl font-bold mb-2">Personal Life Summary</h3>
+                      <p className="text-indigo-50 leading-relaxed">{aiInsight}</p>
                     </div>
                   </div>
                 </motion.div>
@@ -2806,25 +2737,24 @@ const HomePage = () => {
                 </div>
               </div>
 
-              {/* Comparative AI Insights */}
+              {/* Comparative Timeline Analysis */}
               <div className="bg-indigo-50/50 rounded-[3rem] p-10 border border-indigo-100/60 mb-12">
                 <div className="flex flex-col md:flex-row items-start md:items-center justify-between mb-8 gap-4">
                   <div>
                     <h3 className="text-2xl font-black text-indigo-900 flex items-center gap-2">
-                      <Sparkles className="w-6 h-6 text-indigo-600 animate-pulse" />
-                      Comparative AI Analysis
+                      <TrendingUp className="w-6 h-6 text-indigo-600" />
+                      Comparative Timeline Analysis
                     </h3>
                     <p className="text-sm text-indigo-600/80 font-bold mt-1">
-                      Let Gemini analyze your comparative paths and generate shared insights.
+                      Summarize how your chronological and daily-routine figures compare side-by-side.
                     </p>
                   </div>
                   <button
                     onClick={generateComparativeAIInsight}
-                    disabled={isGeneratingCompareInsight}
-                    className="flex items-center space-x-2 bg-indigo-600 text-white px-6 py-3 rounded-full font-bold hover:bg-indigo-700 transition-all shadow-lg shadow-indigo-100 disabled:opacity-50"
+                    className="flex items-center space-x-2 bg-indigo-600 text-white px-6 py-3 rounded-full font-bold hover:bg-indigo-700 transition-all shadow-lg shadow-indigo-100"
                   >
-                    <Brain className="w-4 h-4" />
-                    <span>{isGeneratingCompareInsight ? "Analyzing..." : "Generate AI Insight"}</span>
+                    <History className="w-4 h-4" />
+                    <span>Summarize Comparison</span>
                   </button>
                 </div>
 
@@ -2838,7 +2768,7 @@ const HomePage = () => {
                   </motion.div>
                 ) : (
                   <div className="text-center py-6 text-indigo-400 font-bold text-sm">
-                    Click the button above to receive a personalized AI overview of your combined statistics!
+                    Click above to generate an instant comparative summary of your combined statistics.
                   </div>
                 )}
               </div>
@@ -3126,12 +3056,15 @@ const HomePage = () => {
                 transition={{ delay: idx * 0.1 }}
                 className="bg-white rounded-[2.5rem] overflow-hidden border border-gray-100 shadow-sm hover:shadow-2xl transition-all group"
               >
-                <div className="h-56 bg-gray-200 relative overflow-hidden">
+                <div className="aspect-[16/9] bg-gray-100 relative overflow-hidden">
                   <img 
-                    src={`https://picsum.photos/seed/${post.slug}/800/600`} 
+                    src={getCoverImageForPost(post)} 
                     alt={post.title}
-                    className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
-                    referrerPolicy="no-referrer"
+                    width={1200}
+                    height={675}
+                    loading="lazy"
+                    decoding="async"
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                   />
                   <div className="absolute top-6 left-6">
                     <span className="bg-white/90 backdrop-blur px-4 py-1.5 rounded-full text-xs font-black text-indigo-600 shadow-sm">
@@ -3229,43 +3162,116 @@ const HomePage = () => {
 };
 
 const BlogListPage = () => {
+  const [searchQuery, setSearchQuery] = useState('');
+  const [selectedTag, setSelectedTag] = useState<string>('All');
+
+  const allTags = useMemo(() => {
+    const counts = new Map<string, number>();
+    BLOG_POSTS.forEach((p) => {
+      p.tags.forEach((t) => counts.set(t, (counts.get(t) || 0) + 1));
+    });
+    return [
+      'All',
+      ...Array.from(counts.entries())
+        .sort((a, b) => b[1] - a[1])
+        .slice(0, 8)
+        .map(([tag]) => tag),
+    ];
+  }, []);
+
+  const filteredPosts = useMemo(() => {
+    const q = searchQuery.trim().toLowerCase();
+    return BLOG_POSTS.filter((post) => {
+      const matchesTag = selectedTag === 'All' || post.tags.includes(selectedTag);
+      if (!matchesTag) return false;
+      if (!q) return true;
+      return (
+        post.title.toLowerCase().includes(q) ||
+        post.excerpt.toLowerCase().includes(q) ||
+        post.tags.some((t) => t.toLowerCase().includes(q))
+      );
+    });
+  }, [searchQuery, selectedTag]);
+
   return (
-    <div className="py-20 bg-gray-50 min-h-screen">
+    <div className="py-16 sm:py-20 bg-gray-50 min-h-screen">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="mb-20 text-center">
-          <h1 className="text-5xl font-black text-gray-900 mb-6">Insights & Stories</h1>
-          <p className="text-xl text-gray-600 max-w-2xl mx-auto font-medium">
-            Deep dives into the science of longevity, the philosophy of time, and the data that defines our lives.
+        <Breadcrumbs
+          items={[
+            { label: 'Home', to: '/' },
+            { label: 'Blog' },
+          ]}
+          className="mb-10"
+        />
+
+        <div className="mb-14 text-center">
+          <h1 className="text-4xl sm:text-5xl font-black text-gray-900 mb-6">Insights &amp; Stories</h1>
+          <p className="text-lg sm:text-xl text-gray-600 max-w-2xl mx-auto font-medium">
+            Deep dives into the science of longevity, CDC &amp; WHO vital statistics, and the data that defines human time.
           </p>
         </div>
 
+        <div className="mb-12 flex flex-col gap-5 items-center">
+          <div className="relative w-full max-w-xl">
+            <Search className="w-5 h-5 text-gray-400 absolute left-5 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true" />
+            <input
+              type="search"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder={`Search ${BLOG_POSTS.length} longevity & life stats guides...`}
+              aria-label="Search blog articles"
+              className="w-full pl-13 pr-5 py-4 bg-white border border-gray-200 rounded-2xl text-sm font-semibold text-gray-900 shadow-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+            />
+          </div>
+          <div className="flex flex-wrap justify-center gap-2">
+            {allTags.map((tag) => (
+              <button
+                key={tag}
+                type="button"
+                onClick={() => setSelectedTag(tag)}
+                className={cn(
+                  'px-4 py-2 rounded-full text-xs font-black uppercase tracking-wider transition-all border',
+                  selectedTag === tag
+                    ? 'bg-indigo-600 text-white border-indigo-600 shadow-md'
+                    : 'bg-white text-gray-600 border-gray-200 hover:border-indigo-300 hover:text-indigo-600'
+                )}
+              >
+                {tag}
+              </button>
+            ))}
+          </div>
+        </div>
+
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
-          {BLOG_POSTS.map((post) => (
-            <Link 
-              key={post.slug} 
+          {filteredPosts.map((post, index) => (
+            <Link
+              key={post.slug}
               to={`/blog/${post.slug}`}
-              className="bg-white rounded-[2.5rem] overflow-hidden border border-gray-100 shadow-sm hover:shadow-2xl transition-all group"
+              className="bg-white rounded-[2.5rem] overflow-hidden border border-gray-100 shadow-sm hover:shadow-2xl transition-all group flex flex-col"
             >
-              <div className="h-64 bg-gray-200 relative overflow-hidden">
-                <img 
-                  src={`https://picsum.photos/seed/${post.slug}/800/600`} 
-                  alt={post.title}
-                  className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
-                  referrerPolicy="no-referrer"
+              <div className="aspect-[16/9] bg-indigo-50 relative overflow-hidden">
+                <img
+                  src={getCoverImageForPost(post)}
+                  alt={`${post.title} cover illustration`}
+                  width={1200}
+                  height={675}
+                  loading={index < 3 ? 'eager' : 'lazy'}
+                  decoding="async"
+                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                 />
               </div>
-              <div className="p-10">
-                <div className="flex flex-wrap gap-2 mb-6">
-                  {post.tags.map(tag => (
+              <div className="p-8 sm:p-10 flex-grow flex flex-col">
+                <div className="flex flex-wrap gap-2 mb-5">
+                  {post.tags.slice(0, 3).map((tag) => (
                     <span key={tag} className="text-[10px] uppercase tracking-widest font-black text-indigo-600 bg-indigo-50 px-3 py-1 rounded-full">
                       {tag}
                     </span>
                   ))}
                 </div>
-                <h3 className="text-2xl font-black text-gray-900 mb-4 group-hover:text-indigo-600 transition-colors leading-tight">
+                <h2 className="text-xl sm:text-2xl font-black text-gray-900 mb-4 group-hover:text-indigo-600 transition-colors leading-tight">
                   {post.title}
-                </h3>
-                <p className="text-gray-500 text-sm line-clamp-3 leading-relaxed font-medium">
+                </h2>
+                <p className="text-gray-500 text-sm line-clamp-3 leading-relaxed font-medium mt-auto">
                   {post.excerpt}
                 </p>
               </div>
@@ -3273,6 +3279,21 @@ const BlogListPage = () => {
           ))}
         </div>
 
+        {filteredPosts.length === 0 && (
+          <div className="text-center py-16 bg-white rounded-[2.5rem] border border-gray-100">
+            <p className="text-lg font-bold text-gray-700 mb-4">No articles matched &ldquo;{searchQuery}&rdquo;.</p>
+            <button
+              type="button"
+              onClick={() => {
+                setSearchQuery('');
+                setSelectedTag('All');
+              }}
+              className="bg-indigo-600 text-white px-6 py-3 rounded-full text-sm font-bold hover:bg-indigo-700 transition-colors"
+            >
+              Reset Filters
+            </button>
+          </div>
+        )}
       </div>
     </div>
   );
@@ -3285,192 +3306,116 @@ const LEGACY_SLUG_REDIRECTS: Record<string, string> = {
   'calcular-edad-en-segundos-minutos-horas-tiempo-vida': 'age-in-seconds-minutes-hours-calculator-guide'
 };
 
+const NotFoundPage = () => {
+  return (
+    <div className="py-20 bg-gray-50 min-h-[75vh] flex items-center">
+      <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <Breadcrumbs
+          items={[
+            { label: 'Home', to: '/' },
+            { label: '404 Not Found' },
+          ]}
+          className="justify-center mb-8"
+        />
+        <div className="bg-white p-10 sm:p-14 rounded-[2.5rem] border border-gray-100 shadow-sm">
+          <span className="inline-block text-xs font-black uppercase tracking-widest text-indigo-600 bg-indigo-50 px-4 py-1.5 rounded-full mb-5">
+            404 Error
+          </span>
+          <h1 className="text-4xl sm:text-5xl font-black text-gray-900 mb-4">Page Not Found</h1>
+          <p className="text-gray-600 text-base sm:text-lg leading-relaxed mb-10 max-w-xl mx-auto">
+            The page you requested may have moved or no longer exists. Use the links below to jump directly to the calculator or explore our longevity library.
+          </p>
+          <div className="flex flex-wrap justify-center gap-4">
+            <Link
+              to="/"
+              className="bg-indigo-600 text-white px-8 py-4 rounded-full font-bold text-sm hover:bg-indigo-700 transition-colors shadow-lg shadow-indigo-100 inline-flex items-center space-x-2"
+            >
+              <Clock className="w-4 h-4" />
+              <span>Open Life Calculator</span>
+            </Link>
+            <Link
+              to="/blog"
+              className="bg-gray-100 text-gray-900 px-8 py-4 rounded-full font-bold text-sm hover:bg-gray-200 transition-colors inline-flex items-center space-x-2"
+            >
+              <BookOpen className="w-4 h-4" />
+              <span>Browse {BLOG_POSTS.length} Articles</span>
+            </Link>
+          </div>
+          <div className="mt-10 pt-8 border-t border-gray-100 flex flex-wrap justify-center gap-6 text-xs font-bold text-gray-500">
+            <Link to="/about" className="hover:text-indigo-600 transition-colors">About Us</Link>
+            <Link to="/contact" className="hover:text-indigo-600 transition-colors">Contact</Link>
+            <Link to="/privacy" className="hover:text-indigo-600 transition-colors">Privacy Policy</Link>
+            <Link to="/cookies" className="hover:text-indigo-600 transition-colors">Cookie Policy</Link>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
 const BlogPostPage = () => {
   const { slug } = useParams();
   const redirectSlug = slug ? LEGACY_SLUG_REDIRECTS[slug] : undefined;
-  const post = BLOG_POSTS.find(p => p.slug === slug);
+  const post = BLOG_POSTS.find((p) => p.slug === slug);
+  const [copiedLink, setCopiedLink] = useState(false);
 
   const relatedPosts = useMemo(() => {
     if (!post) return [];
+    const postIdx = BLOG_POSTS.findIndex((p) => p.slug === post.slug);
     return BLOG_POSTS
-      .filter(p => p.slug !== post.slug)
-      .slice(0, 3);
+      .filter((p) => p.slug !== post.slug)
+      .slice(Math.max(0, postIdx - 1), Math.max(0, postIdx - 1) + 3);
   }, [post?.slug]);
 
-  useEffect(() => {
-    if (post) {
-      const resolvedTitle = post.seoTitle || `${post.title} | Life Stats Calculator`;
-      const resolvedDescription = post.metaDescription || post.excerpt;
-
-      document.title = resolvedTitle;
-      
-      // Update meta description
-      const metaDesc = document.querySelector('meta[name="description"]');
-      if (metaDesc) {
-        metaDesc.setAttribute('content', resolvedDescription);
+  const handleShareArticle = async () => {
+    if (!post || typeof window === 'undefined') return;
+    const shareUrl = `https://lifestats.online/blog/${post.slug}`;
+    if (navigator.share) {
+      try {
+        await navigator.share({ title: post.title, text: post.excerpt, url: shareUrl });
+        return;
+      } catch {
+        // Fallback to clipboard
       }
-
-      // Update OpenGraph & Twitter titles/descriptions
-      const ogTitle = document.querySelector('meta[property="og:title"]');
-      if (ogTitle) ogTitle.setAttribute('content', resolvedTitle);
-      const ogDesc = document.querySelector('meta[property="og:description"]');
-      if (ogDesc) ogDesc.setAttribute('content', resolvedDescription);
-      const twitterTitle = document.querySelector('meta[property="twitter:title"]');
-      if (twitterTitle) twitterTitle.setAttribute('content', resolvedTitle);
-      const twitterDesc = document.querySelector('meta[property="twitter:description"]');
-      if (twitterDesc) twitterDesc.setAttribute('content', resolvedDescription);
-
-      // Update meta keywords
-      let metaKeywords = document.querySelector('meta[name="keywords"]');
-      if (!metaKeywords) {
-        metaKeywords = document.createElement('meta');
-        metaKeywords.setAttribute('name', 'keywords');
-        document.head.appendChild(metaKeywords);
-      }
-      metaKeywords.setAttribute('content', post.keywords.join(', '));
-
-      // Add JSON-LD Article / BlogPosting, BreadcrumbList, and optional FAQPage schema
-      const script = document.createElement('script');
-      script.type = 'application/ld+json';
-      script.id = 'blog-json-ld';
-      const canonicalArticleUrl = `https://lifestats.online/blog/${post.slug}`;
-      const graphNodes: Record<string, unknown>[] = [
-        {
-          "@type": post.schemaType || "BlogPosting",
-          "@id": `${canonicalArticleUrl}#article`,
-          "isPartOf": {
-            "@type": "WebPage",
-            "@id": canonicalArticleUrl
-          },
-          "headline": post.title,
-          "description": resolvedDescription,
-          "datePublished": new Date(post.date).toISOString(),
-          "dateModified": new Date(post.date).toISOString(),
-          "mainEntityOfPage": canonicalArticleUrl,
-          "author": {
-            "@type": "Organization",
-            "name": "LifeStats Editorial",
-            "url": "https://lifestats.online"
-          },
-          "publisher": {
-            "@type": "Organization",
-            "name": "Life Stats Calculator",
-            "url": "https://lifestats.online",
-            "logo": {
-              "@type": "ImageObject",
-              "url": "https://picsum.photos/seed/life-stats/200/200"
-            }
-          },
-          "image": `https://picsum.photos/seed/${post.slug}/1200/800`,
-          "keywords": post.keywords.join(', ')
-        },
-        {
-          "@type": "BreadcrumbList",
-          "@id": `${canonicalArticleUrl}#breadcrumb`,
-          "itemListElement": [
-            {
-              "@type": "ListItem",
-              "position": 1,
-              "name": "Home",
-              "item": "https://lifestats.online/"
-            },
-            {
-              "@type": "ListItem",
-              "position": 2,
-              "name": "Blog",
-              "item": "https://lifestats.online/blog"
-            },
-            {
-              "@type": "ListItem",
-              "position": 3,
-              "name": post.title,
-              "item": canonicalArticleUrl
-            }
-          ]
-        }
-      ];
-
-      if (post.faqSchema && post.faqSchema.length > 0) {
-        graphNodes.push({
-          "@type": "FAQPage",
-          "@id": `${canonicalArticleUrl}#faq`,
-          "mainEntity": post.faqSchema.map(item => ({
-            "@type": "Question",
-            "name": item.question,
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": item.answer
-            }
-          }))
-        });
-      }
-
-      const schema = {
-        "@context": "https://schema.org",
-        "@graph": graphNodes
-      };
-      script.text = JSON.stringify(schema);
-      document.head.appendChild(script);
     }
-
-    return () => {
-      const defaultTitle = "Life Stats Calculator: How Long Have I Been Alive? | Days Alive & Biological Age";
-      const defaultDesc = "Calculate your life statistics with our Life Stats Calculator. Discover exactly how many days, seconds, and hours you've been alive. Learn about biological age, longevity, and life milestones.";
-
-      document.title = defaultTitle;
-      
-      const metaDesc = document.querySelector('meta[name="description"]');
-      if (metaDesc) {
-        metaDesc.setAttribute('content', defaultDesc);
-      }
-
-      const ogTitle = document.querySelector('meta[property="og:title"]');
-      if (ogTitle) ogTitle.setAttribute('content', "Life Stats Calculator: How Long Have I Been Alive?");
-      const ogDesc = document.querySelector('meta[property="og:description"]');
-      if (ogDesc) ogDesc.setAttribute('content', "Discover your life in numbers: days, seconds, heartbeats, and more with our advanced Life Stats Calculator.");
-      const twitterTitle = document.querySelector('meta[property="twitter:title"]');
-      if (twitterTitle) twitterTitle.setAttribute('content', "Life Stats Calculator: How Long Have I Been Alive?");
-      const twitterDesc = document.querySelector('meta[property="twitter:description"]');
-      if (twitterDesc) twitterDesc.setAttribute('content', "Discover your life in numbers: days, seconds, heartbeats, and more with our advanced Life Stats Calculator.");
-
-      const metaKeywords = document.querySelector('meta[name="keywords"]');
-      if (metaKeywords) {
-        metaKeywords.setAttribute('content', "Life stats, Life calculator, life stats calculator, my life calculator, human life calculator, human life stats, days alive calculator, seconds alive calculator, how long have I been alive, age in seconds calculator, days since birth, biological age calculator, longevity stats");
-      }
-
-      const script = document.getElementById('blog-json-ld');
-      if (script) {
-        script.remove();
-      }
-    };
-  }, [post]);
+    try {
+      await navigator.clipboard.writeText(shareUrl);
+      setCopiedLink(true);
+      setTimeout(() => setCopiedLink(false), 2500);
+    } catch {
+      // Ignore clipboard permission errors
+    }
+  };
 
   if (redirectSlug) {
     return <Navigate to={`/blog/${redirectSlug}`} replace />;
   }
 
   if (!post) {
-    return (
-      <div className="min-h-[60vh] flex flex-col items-center justify-center px-4">
-        <h1 className="text-4xl font-black mb-6">Post Not Found</h1>
-        <Link to="/blog" className="bg-indigo-600 text-white px-8 py-4 rounded-full font-bold flex items-center space-x-2 shadow-lg shadow-indigo-100">
-          <ArrowLeft className="w-5 h-5" />
-          <span>Back to Blog</span>
-        </Link>
-      </div>
-    );
+    return <NotFoundPage />;
   }
 
+  const coverImage = getCoverImageForPost(post);
+
   return (
-    <article className="py-20 bg-white min-h-screen">
+    <article className="py-16 sm:py-20 bg-white min-h-screen">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-        <Link to="/blog" className="inline-flex items-center space-x-2 text-sm font-black text-indigo-600 mb-16 hover:-translate-x-2 transition-transform">
+        <Breadcrumbs
+          items={[
+            { label: 'Home', to: '/' },
+            { label: 'Blog', to: '/blog' },
+            { label: post.title },
+          ]}
+          className="mb-8"
+        />
+
+        <Link to="/blog" className="inline-flex items-center space-x-2 text-sm font-black text-indigo-600 mb-10 hover:-translate-x-1 transition-transform">
           <ArrowLeft className="w-5 h-5" />
           <span>Back to all articles</span>
         </Link>
 
         <header className="mb-12">
-          <div className="flex items-center space-x-4 text-sm text-gray-400 mb-6 font-bold uppercase tracking-widest">
+          <div className="flex flex-wrap items-center gap-3 text-sm text-gray-500 mb-6 font-bold uppercase tracking-widest">
             <span>{post.date}</span>
             <span className="w-1.5 h-1.5 bg-gray-200 rounded-full" />
             <span className="text-indigo-600">{post.tags.join(', ')}</span>
@@ -3478,23 +3423,32 @@ const BlogPostPage = () => {
           <h1 className="text-4xl lg:text-6xl font-black text-gray-900 mb-8 leading-[1.15]">
             {post.title}
           </h1>
-          <div className="flex items-center space-x-5 p-6 bg-gray-50 rounded-3xl border border-gray-100">
-            <div className="w-14 h-14 bg-indigo-600 rounded-2xl flex items-center justify-center shadow-lg shadow-indigo-100">
-              <Clock className="text-white w-7 h-7" />
-            </div>
+          <div className="flex items-center space-x-4 p-5 bg-gray-50 rounded-3xl border border-gray-100">
+            <img
+              src="/images/logo-lifestats.webp"
+              alt="LifeStats Editorial Team"
+              width={56}
+              height={56}
+              loading="eager"
+              decoding="async"
+              className="w-14 h-14 rounded-2xl shadow-md object-cover shrink-0"
+            />
             <div>
-              <p className="text-lg font-black text-gray-900">LifeStats Editorial</p>
-              <p className="text-sm text-gray-500 font-bold uppercase tracking-wider">Data & Science Desk</p>
+              <p className="text-lg font-black text-gray-900">LifeStats Editorial Team</p>
+              <p className="text-xs text-gray-500 font-bold uppercase tracking-wider">Data &amp; Longevity Research Desk</p>
             </div>
           </div>
         </header>
 
-        <div className="aspect-[16/9] rounded-[3rem] overflow-hidden mb-12 shadow-2xl">
-          <img 
-            src={`https://picsum.photos/seed/${post.slug}/1200/800`} 
+        <div className="aspect-[16/9] rounded-[2.5rem] sm:rounded-[3rem] overflow-hidden mb-12 shadow-2xl bg-indigo-50">
+          <img
+            src={coverImage}
             alt={post.title}
+            width={1200}
+            height={675}
+            loading="eager"
+            decoding="async"
             className="w-full h-full object-cover"
-            referrerPolicy="no-referrer"
           />
         </div>
 
@@ -3502,7 +3456,8 @@ const BlogPostPage = () => {
           <Markdown
             remarkPlugins={[remarkGfm]}
             components={{
-              h1: ({ children }) => <h1 className="text-4xl font-black text-gray-900 mt-16 mb-8 leading-tight">{children}</h1>,
+              // Demote any embedded Markdown H1 to H2 so every article has strictly one H1
+              h1: ({ children }) => <h2 className="text-3xl font-black text-gray-900 mt-14 mb-6 leading-tight">{children}</h2>,
               h2: ({ children }) => <h2 className="text-3xl font-black text-gray-900 mt-14 mb-6 leading-tight">{children}</h2>,
               h3: ({ children }) => <h3 className="text-2xl font-black text-gray-900 mt-12 mb-5 leading-tight">{children}</h3>,
               p: ({ children }) => <p className="mb-8">{children}</p>,
@@ -3516,31 +3471,43 @@ const BlogPostPage = () => {
                 }
                 return <a href={href} target="_blank" rel="noopener noreferrer" className="text-indigo-600 hover:text-indigo-800 underline font-black">{children}</a>;
               },
-              img: ({ src, alt }) => <img src={src} alt={alt} className="w-full h-auto rounded-3xl my-10 shadow-lg border border-gray-100 bg-white" referrerPolicy="no-referrer" />,
+              img: ({ src, alt }) => (
+                <img
+                  src={src}
+                  alt={alt || post.title}
+                  width={1200}
+                  height={675}
+                  loading="lazy"
+                  decoding="async"
+                  className="w-full h-auto aspect-[16/9] object-contain rounded-3xl my-10 shadow-lg border border-gray-100 bg-white"
+                />
+              ),
               table: ({ children }) => <div className="overflow-x-auto my-12 border border-gray-100 rounded-3xl shadow-sm"><table className="w-full text-left border-collapse">{children}</table></div>,
               thead: ({ children }) => <thead className="bg-gray-50 border-b border-gray-100">{children}</thead>,
               tbody: ({ children }) => <tbody>{children}</tbody>,
               tr: ({ children }) => <tr className="border-b border-gray-50 last:border-b-0 hover:bg-gray-50/50 transition-colors">{children}</tr>,
               th: ({ children }) => <th className="p-4 text-xs font-black text-gray-400 uppercase tracking-wider">{children}</th>,
               td: ({ children }) => <td className="p-4 text-sm font-bold text-gray-700">{children}</td>,
-              strong: ({ children }) => <strong className="font-black text-gray-900">{children}</strong>
+              strong: ({ children }) => <strong className="font-black text-gray-900">{children}</strong>,
             }}
           >
             {post.content}
           </Markdown>
         </div>
 
+        <AuthorBio date={post.date} />
+
         {/* Try your Life Stats CTA */}
-        <div className="mt-16 p-12 bg-indigo-600 rounded-[3rem] text-white text-center shadow-2xl shadow-indigo-200 relative overflow-hidden group">
+        <div className="mt-14 p-10 sm:p-12 bg-indigo-600 rounded-[3rem] text-white text-center shadow-2xl shadow-indigo-200 relative overflow-hidden group">
           <div className="absolute top-0 right-0 -mt-10 -mr-10 w-40 h-40 bg-white/10 rounded-full blur-3xl group-hover:scale-150 transition-transform duration-700" />
           <div className="absolute bottom-0 left-0 -mb-10 -ml-10 w-40 h-40 bg-indigo-400/20 rounded-full blur-3xl group-hover:scale-150 transition-transform duration-700" />
-          
+
           <h2 className="text-3xl lg:text-4xl font-black mb-6 relative z-10">Ready to see your own numbers?</h2>
           <p className="text-indigo-100 text-lg mb-10 max-w-xl mx-auto font-medium relative z-10">
-            Calculate your heartbeats, breaths, and time left in seconds. It only takes a moment to get your full life report.
+            Calculate your heartbeats, breaths, and time milestones in seconds. It only takes a moment to get your full life report.
           </p>
-          <Link 
-            to="/" 
+          <Link
+            to="/"
             className="inline-flex items-center space-x-3 bg-white text-indigo-600 px-10 py-5 rounded-full font-black text-xl hover:bg-indigo-50 transition-all shadow-xl hover:scale-105 active:scale-95 relative z-10"
           >
             <span>Try your Life Stats</span>
@@ -3550,13 +3517,17 @@ const BlogPostPage = () => {
 
         <div className="mt-16 pt-12 border-t border-gray-100 flex flex-col sm:flex-row justify-between items-center gap-8">
           <div className="flex items-center space-x-6">
-            <button className="flex items-center space-x-3 bg-gray-900 text-white px-8 py-4 rounded-full font-black hover:bg-indigo-600 transition-all shadow-xl shadow-gray-200">
-              <Share2 className="w-5 h-5" />
-              <span>Share Article</span>
+            <button
+              type="button"
+              onClick={handleShareArticle}
+              className="flex items-center space-x-3 bg-gray-900 text-white px-8 py-4 rounded-full font-black hover:bg-indigo-600 transition-all shadow-xl shadow-gray-200"
+            >
+              {copiedLink ? <Check className="w-5 h-5" /> : <Share2 className="w-5 h-5" />}
+              <span>{copiedLink ? 'Link Copied' : 'Share Article'}</span>
             </button>
           </div>
           <div className="flex flex-wrap gap-4">
-            {post.tags.map(tag => (
+            {post.tags.map((tag) => (
               <span key={tag} className="text-xs font-black text-gray-400 uppercase tracking-widest">#{tag.toLowerCase()}</span>
             ))}
           </div>
@@ -3573,7 +3544,7 @@ const BlogPostPage = () => {
               </Link>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              {relatedPosts.map(rel => (
+              {relatedPosts.map((rel) => (
                 <Link
                   key={rel.slug}
                   to={`/blog/${rel.slug}`}
@@ -3602,9 +3573,19 @@ const BlogPostPage = () => {
       </div>
     </article>
   );
-}
+};
 
 // --- Main App ---
+
+function upsertHeadMeta(attr: 'name' | 'property', key: string, content: string) {
+  let el = document.querySelector(`meta[${attr}="${key}"]`);
+  if (!el) {
+    el = document.createElement('meta');
+    el.setAttribute(attr, key);
+    document.head.appendChild(el);
+  }
+  el.setAttribute('content', content);
+}
 
 export default function App() {
   const { pathname } = useLocation();
@@ -3612,24 +3593,42 @@ export default function App() {
   useEffect(() => {
     window.scrollTo(0, 0);
 
-    // Dynamic canonical tag management matching lifestats.online
-    const cleanPath = pathname === '/' ? '/' : pathname.replace(/\/$/, '');
-    const canonicalUrl = `https://lifestats.online${cleanPath}`;
+    const meta = buildRouteMetadata(pathname);
+    document.title = meta.title;
+
+    upsertHeadMeta('name', 'description', meta.description);
+    upsertHeadMeta('name', 'keywords', meta.keywords);
+    upsertHeadMeta('name', 'robots', meta.robots);
+    upsertHeadMeta('property', 'og:type', meta.ogType);
+    upsertHeadMeta('property', 'og:title', meta.title);
+    upsertHeadMeta('property', 'og:description', meta.description);
+    upsertHeadMeta('property', 'og:image', meta.ogImage);
+    upsertHeadMeta('property', 'twitter:title', meta.title);
+    upsertHeadMeta('property', 'twitter:description', meta.description);
+    upsertHeadMeta('property', 'twitter:image', meta.ogImage);
 
     let canonicalLink = document.querySelector('link[rel="canonical"]');
-    if (!canonicalLink) {
-      canonicalLink = document.createElement('link');
-      canonicalLink.setAttribute('rel', 'canonical');
-      document.head.appendChild(canonicalLink);
+    if (meta.canonicalUrl) {
+      if (!canonicalLink) {
+        canonicalLink = document.createElement('link');
+        canonicalLink.setAttribute('rel', 'canonical');
+        document.head.appendChild(canonicalLink);
+      }
+      canonicalLink.setAttribute('href', meta.canonicalUrl);
+      upsertHeadMeta('property', 'og:url', meta.canonicalUrl);
+      upsertHeadMeta('property', 'twitter:url', meta.canonicalUrl);
+    } else if (canonicalLink) {
+      canonicalLink.remove();
     }
-    canonicalLink.setAttribute('href', canonicalUrl);
 
-    // Update og:url and twitter:url
-    const ogUrl = document.querySelector('meta[property="og:url"]');
-    if (ogUrl) ogUrl.setAttribute('content', canonicalUrl);
-    
-    const twitterUrl = document.querySelector('meta[property="twitter:url"]');
-    if (twitterUrl) twitterUrl.setAttribute('content', canonicalUrl);
+    let ldScript = document.getElementById('route-json-ld') as HTMLScriptElement | null;
+    if (!ldScript) {
+      ldScript = document.createElement('script');
+      ldScript.id = 'route-json-ld';
+      ldScript.type = 'application/ld+json';
+      document.head.appendChild(ldScript);
+    }
+    ldScript.text = JSON.stringify(meta.jsonLd);
   }, [pathname]);
 
   return (
@@ -3653,6 +3652,7 @@ export default function App() {
           <Route path="/about-us" element={<Navigate to="/about" replace />} />
           <Route path="/contact" element={<ContactPage />} />
           <Route path="/contact-us" element={<Navigate to="/contact" replace />} />
+          <Route path="*" element={<NotFoundPage />} />
         </Routes>
       </main>
       <Footer />

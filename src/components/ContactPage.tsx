@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { motion } from 'motion/react';
 import { Mail, ArrowLeft, Send, CheckCircle2, Clock, Instagram, ShieldCheck, AlertCircle } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import Breadcrumbs from './Breadcrumbs';
 
 export default function ContactPage() {
   const [name, setName] = useState('');
@@ -61,7 +62,8 @@ export default function ContactPage() {
   return (
     <div className="min-h-screen bg-gray-50/50 py-12 md:py-20">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="mb-8">
+        <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
+          <Breadcrumbs items={[{ label: 'Home', to: '/' }, { label: 'Contact Us' }]} />
           <Link
             to="/"
             className="inline-flex items-center space-x-2 text-sm font-bold text-gray-500 hover:text-indigo-600 transition-colors"

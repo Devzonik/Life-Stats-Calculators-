@@ -4,6 +4,7 @@ import { Shield, Eye, Lock, FileText, ArrowLeft, CheckCircle2, Info } from 'luci
 import { Link } from 'react-router-dom';
 
 import { openCookieSettingsModal } from './CookieConsentBanner';
+import Breadcrumbs from './Breadcrumbs';
 
 export default function PrivacyPage() {
   useEffect(() => {
@@ -43,7 +44,8 @@ export default function PrivacyPage() {
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Back navigation */}
-        <div className="mb-8">
+        <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
+          <Breadcrumbs items={[{ label: 'Home', to: '/' }, { label: 'Privacy Policy' }]} />
           <Link 
             to="/" 
             className="inline-flex items-center space-x-2 text-sm font-bold text-gray-500 hover:text-indigo-600 transition-colors"

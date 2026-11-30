@@ -16,6 +16,7 @@ export const OPEN_COOKIE_SETTINGS_EVENT = 'lifestats:open-cookie-settings';
 export const COOKIE_CONSENT_UPDATED_EVENT = 'lifestats:cookie-consent-updated';
 
 export function getStoredCookiePreferences(): CookiePreferences | null {
+  if (typeof window === 'undefined') return null;
   try {
     const raw = localStorage.getItem(COOKIE_CONSENT_KEY);
     if (!raw) return null;
