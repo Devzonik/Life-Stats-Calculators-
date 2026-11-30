@@ -348,10 +348,10 @@ export function buildRouteMetadata(pathname: string): RouteSeoMetadata {
       breadcrumbName: 'Disclaimer',
     },
     '/terms': {
-      title: 'Terms & Conditions - LifeStats Calculator (lifestats.online)',
+      title: 'Terms of Service - LifeStats Calculator (lifestats.online)',
       description:
-        'Read the Terms and Conditions for LifeStats Calculator (lifestats.online). Understand acceptable use, intellectual property, and simulation disclaimers.',
-      breadcrumbName: 'Terms & Conditions',
+        'Read the Terms of Service for LifeStats Calculator (lifestats.online). Understand data usage, cookies, third-party Google AdSense ads, and user rights.',
+      breadcrumbName: 'Terms of Service',
     },
   };
 

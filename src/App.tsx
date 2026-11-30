@@ -71,9 +71,9 @@ import Markdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import { BLOG_POSTS } from './blogData';
 import { CustomEarningsCalculator } from './components/CustomEarningsCalculator';
-import PrivacyPage from './components/PrivacyPage';
-import TermsPage from './components/TermsPage';
-import CookiesPage from './components/CookiesPage';
+import PrivacyPolicy from './components/PrivacyPolicy';
+import TermsOfService from './components/TermsOfService';
+import CookiePolicy from './components/CookiePolicy';
 import AboutPage from './components/AboutPage';
 import ContactPage from './components/ContactPage';
 import DisclaimerPage from './components/DisclaimerPage';
@@ -3643,10 +3643,12 @@ export default function App() {
           <Route path="/average-lifespan-of-american-male" element={<Navigate to="/blog/average-lifespan-of-american-male" replace />} />
           <Route path="/life-stats" element={<Navigate to="/blog/life-stats" replace />} />
           <Route path="/us-life-expectancy" element={<Navigate to="/blog/us-life-expectancy" replace />} />
-          <Route path="/privacy" element={<PrivacyPage />} />
-          <Route path="/cookies" element={<CookiesPage />} />
+          <Route path="/privacy" element={<PrivacyPolicy />} />
+          <Route path="/privacy-policy" element={<Navigate to="/privacy" replace />} />
+          <Route path="/cookies" element={<CookiePolicy />} />
           <Route path="/cookie-policy" element={<Navigate to="/cookies" replace />} />
-          <Route path="/terms" element={<TermsPage />} />
+          <Route path="/terms" element={<TermsOfService />} />
+          <Route path="/terms-of-service" element={<Navigate to="/terms" replace />} />
           <Route path="/disclaimer" element={<DisclaimerPage />} />
           <Route path="/about" element={<AboutPage />} />
           <Route path="/about-us" element={<Navigate to="/about" replace />} />

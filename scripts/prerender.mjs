@@ -1,9 +1,10 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import { pathToFileURL } from 'node:url';
-import type { RouteSeoMetadata } from '../src/seoHelpers';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 
-const rootDir = path.resolve(import.meta.dirname, '..');
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+const rootDir = path.resolve(__dirname, '..');
 const distDir = path.join(rootDir, 'dist');
 const publicDir = path.join(rootDir, 'public');
 const serverEntryPath = path.join(distDir, 'server', 'entry-server.js');
@@ -12,29 +13,29 @@ const templatePath = path.join(distDir, 'index.html');
 const SITE_URL = 'https://lifestats.online';
 const TODAY_ISO = new Date().toISOString().slice(0, 10);
 
-function escapeAttr(value: string): string {
-  return value
+function escapeAttr(value) {
+  return String(value)
     .replace(/&/g, '&amp;')
     .replace(/"/g, '&quot;')
     .replace(/</g, '&lt;')
     .replace(/>/g, '&gt;');
 }
 
-function escapeText(value: string): string {
-  return value
+function escapeText(value) {
+  return String(value)
     .replace(/&/g, '&amp;')
     .replace(/</g, '&lt;')
     .replace(/>/g, '&gt;');
 }
 
-function formatLastMod(dateStr?: string): string {
+function formatLastMod(dateStr) {
   if (!dateStr) return TODAY_ISO;
   const parsed = new Date(dateStr);
   if (Number.isNaN(parsed.getTime())) return TODAY_ISO;
   return parsed.toISOString().slice(0, 10);
 }
 
-function injectRouteDocument(template: string, appHtml: string, meta: RouteSeoMetadata): string {
+function injectRouteDocument(template, appHtml, meta) {
   let doc = template;
 
   doc = doc.replace(/<title>[\s\S]*?<\/title>/, () => `<title>${escapeText(meta.title)}</title>`);
@@ -55,7 +56,7 @@ function injectRouteDocument(template: string, appHtml: string, meta: RouteSeoMe
   if (meta.canonicalUrl) {
     doc = doc.replace(
       /<link rel="canonical" href="[^"]*"\s*\/?>/,
-      () => `<link rel="canonical" href="${escapeAttr(meta.canonicalUrl!)}" />`
+      () => `<link rel="canonical" href="${escapeAttr(meta.canonicalUrl)}" />`
     );
   } else {
     doc = doc.replace(/\s*<link rel="canonical" href="[^"]*"\s*\/?>/, '');
@@ -120,7 +121,7 @@ async function run() {
   const template = fs.readFileSync(templatePath, 'utf-8');
   const { render, BLOG_POSTS } = await import(pathToFileURL(serverEntryPath).href);
 
-  const staticRoutes: Array<{ path: string; changefreq: string; priority: string; lastmod?: string }> = [
+  const staticRoutes = [
     { path: '/', changefreq: 'daily', priority: '1.0', lastmod: TODAY_ISO },
     { path: '/blog', changefreq: 'daily', priority: '0.9', lastmod: TODAY_ISO },
     { path: '/about', changefreq: 'monthly', priority: '0.8', lastmod: TODAY_ISO },
@@ -131,7 +132,7 @@ async function run() {
     { path: '/terms', changefreq: 'yearly', priority: '0.6', lastmod: TODAY_ISO },
   ];
 
-  const blogRoutes = (BLOG_POSTS as Array<{ slug: string; date?: string }>).map((post) => ({
+  const blogRoutes = BLOG_POSTS.map((post) => ({
     path: `/blog/${post.slug}`,
     changefreq: 'weekly',
     priority: post.date?.includes('2026') ? '0.9' : '0.8',
@@ -164,10 +165,11 @@ ${sitemapEntries}
   for (const route of indexableRoutes) {
     const { html, metadata } = render(route.path);
     const fullHtml = injectRouteDocument(template, html, metadata);
+    // Flat cleanUrls-compatible HTML files avoid trailing-slash folder conflicts on Vercel
     const outputFile =
       route.path === '/'
         ? path.join(distDir, 'index.html')
-        : path.join(distDir, route.path.slice(1), 'index.html');
+        : path.join(distDir, `${route.path.slice(1)}.html`);
 
     fs.mkdirSync(path.dirname(outputFile), { recursive: true });
     fs.writeFileSync(outputFile, fullHtml, 'utf-8');
