@@ -570,25 +570,29 @@ const SEOContent = () => {
     <section className="py-24 bg-gray-50 border-t border-gray-100">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="prose prose-indigo prose-lg max-w-none text-gray-600 font-medium">
-          <h2 className="text-3xl font-black text-gray-900 mb-8">Why Track Your Life Statistics?</h2>
+          <h2 className="text-3xl font-black text-gray-900 mb-8">Why Track Your Life Stats &amp; Life Expectancy?</h2>
           <p className="mb-6">
-            Understanding <strong>how many days you have lived</strong> is more than just a curiosity—it&apos;s a powerful tool for perspective. Our <strong>Life Stats Calculator</strong> provides a granular look at your existence, from total heartbeats to the number of times you&apos;ve orbited the sun.
+            Understanding <strong>how many days you have lived</strong> turns abstract calendar years into tangible perspective. Our free{' '}
+            <strong>Life Stats Calculator</strong> tracks your complete timeline in real time—counting total days alive, seconds lived, estimated heartbeats, breaths, sleep hours, and orbital revolutions around the sun.
           </p>
           <p className="mb-6">
-            By using a <strong>life expectancy calculator</strong>, you can visualize your journey and make more intentional decisions about your future. Whether you&apos;re looking for your <strong>age in days</strong>, <strong>seconds alive</strong>, or a deep dive into your <strong>daily life progress</strong>, our tool offers comprehensive chronological and longevity analytics.
+            Paired with our built-in <strong>life expectancy calculator</strong>, you can compare your elapsed timeline against global and US benchmarks. Explore verified demographic research in our{' '}
+            <Link to="/blog/life-stats" className="text-indigo-600 font-bold underline">2026 Life Stats &amp; Lifetime Statistics guide</Link>, review{' '}
+            <Link to="/blog/us-life-expectancy" className="text-indigo-600 font-bold underline">US Life Expectancy trends from the CDC</Link>, or examine the{' '}
+            <Link to="/blog/average-lifespan-of-american-male" className="text-indigo-600 font-bold underline">average lifespan by age and demographics</Link>.
           </p>
-          <h3 className="text-2xl font-black text-gray-900 mb-6">Key Features of our Life Calculator:</h3>
+          <h3 className="text-2xl font-black text-gray-900 mb-6">Key Features of our Life Stats &amp; Expectancy Calculator:</h3>
           <ul className="list-disc pl-6 mb-8 space-y-3">
-            <li><strong>Total Days Lived:</strong> See exactly how many sunrises you&apos;ve witnessed.</li>
-            <li><strong>Biological Stats:</strong> Estimated heartbeats, breaths, and blinks based on physiological averages.</li>
-            <li><strong>Digital Footprint:</strong> Understand your cumulative screen time and scrolling habits.</li>
-            <li><strong>Milestone Countdown:</strong> Track your progress toward your next 10,000-day milestone.</li>
-            <li><strong>Data-Backed Life Summary:</strong> Translate sleep, screen time, and daily routines into clear long-term trends.</li>
+            <li><strong>Days Alive &amp; Age in Seconds:</strong> Live real-time counters down to the exact second since birth.</li>
+            <li><strong>Biological &amp; Longevity Metrics:</strong> Estimated lifetime heartbeats, breaths, blinks, and biological age indicators.</li>
+            <li><strong>Life Expectancy Visualization:</strong> Compare lived days against an 80-year reference lifespan and track remaining weekends.</li>
+            <li><strong>Milestone Countdown:</strong> Measure exact days until your 10,000-day milestone and future calendar benchmarks.</li>
+            <li><strong>Digital Footprint &amp; Habit Impact:</strong> Translate daily screen time, walking steps, and sleep averages into multi-decade totals.</li>
           </ul>
           <p>
-            Start tracking your <strong>life statistics</strong> today and explore our{' '}
-            <Link to="/blog" className="text-indigo-600 font-bold underline">research-backed guides</Link>{' '}
-            or read about our{' '}
+            Explore all{' '}
+            <Link to="/blog/life-stats-life-statistics" className="text-indigo-600 font-bold underline">key life statistics</Link>, browse our{' '}
+            <Link to="/blog" className="text-indigo-600 font-bold underline">full research library</Link>, or read about our{' '}
             <Link to="/about" className="text-indigo-600 font-bold underline">data methodology</Link>.
           </p>
         </div>
@@ -1697,19 +1701,23 @@ const HomePage = () => {
           <motion.div
             initial={{ opacity: 0, scale: 0.9 }}
             animate={{ opacity: 1, scale: 1 }}
-            className="inline-flex items-center space-x-2 bg-indigo-50 text-indigo-700 px-4 py-2 rounded-full text-sm font-bold mb-8"
+            className="inline-flex items-center space-x-2 bg-indigo-50 text-indigo-700 px-4 py-2 rounded-full text-sm font-bold mb-6"
           >
             <Sparkles className="w-4 h-4" />
-            <span>Advanced Life Analytics v2.0</span>
+            <span>Free Online Life Analytics</span>
           </motion.div>
           
           <motion.h1 
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            className="text-5xl lg:text-7xl font-black tracking-tight text-gray-900 mb-8 leading-tight"
+            className="text-4xl sm:text-5xl lg:text-7xl font-black tracking-tight text-gray-900 mb-5 leading-[1.1]"
           >
-            Your Life in <span className="text-indigo-600">Numbers</span>
+            Life Stats &amp; <span className="text-indigo-600">Life Expectancy</span> Calculator
           </motion.h1>
+
+          <p className="text-base sm:text-lg text-gray-600 font-medium max-w-2xl mx-auto mb-9 leading-relaxed">
+            Enter your birth date to measure exact days alive, age in seconds, lifetime heartbeats, biological age, and your personal life expectancy timeline.
+          </p>
 
           {/* Mode Switcher */}
           <div className="flex justify-center mb-10 relative z-20">
@@ -3607,6 +3615,21 @@ export default function App() {
     upsertHeadMeta('property', 'twitter:description', meta.description);
     upsertHeadMeta('property', 'twitter:image', meta.ogImage);
 
+    const upsertAlternate = (hreflang: string, href: string | null) => {
+      let altLink = document.querySelector(`link[rel="alternate"][hreflang="${hreflang}"]`);
+      if (href) {
+        if (!altLink) {
+          altLink = document.createElement('link');
+          altLink.setAttribute('rel', 'alternate');
+          altLink.setAttribute('hreflang', hreflang);
+          document.head.appendChild(altLink);
+        }
+        altLink.setAttribute('href', href);
+      } else if (altLink) {
+        altLink.remove();
+      }
+    };
+
     let canonicalLink = document.querySelector('link[rel="canonical"]');
     if (meta.canonicalUrl) {
       if (!canonicalLink) {
@@ -3615,10 +3638,14 @@ export default function App() {
         document.head.appendChild(canonicalLink);
       }
       canonicalLink.setAttribute('href', meta.canonicalUrl);
+      upsertAlternate('en', meta.canonicalUrl);
+      upsertAlternate('x-default', meta.canonicalUrl);
       upsertHeadMeta('property', 'og:url', meta.canonicalUrl);
       upsertHeadMeta('property', 'twitter:url', meta.canonicalUrl);
-    } else if (canonicalLink) {
-      canonicalLink.remove();
+    } else {
+      if (canonicalLink) canonicalLink.remove();
+      upsertAlternate('en', null);
+      upsertAlternate('x-default', null);
     }
 
     let ldScript = document.getElementById('route-json-ld') as HTMLScriptElement | null;

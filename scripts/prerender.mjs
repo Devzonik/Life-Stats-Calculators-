@@ -58,8 +58,18 @@ function injectRouteDocument(template, appHtml, meta) {
       /<link rel="canonical" href="[^"]*"\s*\/?>/,
       () => `<link rel="canonical" href="${escapeAttr(meta.canonicalUrl)}" />`
     );
+    doc = doc.replace(
+      /<link rel="alternate" hreflang="en" href="[^"]*"\s*\/?>/,
+      () => `<link rel="alternate" hreflang="en" href="${escapeAttr(meta.canonicalUrl)}" />`
+    );
+    doc = doc.replace(
+      /<link rel="alternate" hreflang="x-default" href="[^"]*"\s*\/?>/,
+      () => `<link rel="alternate" hreflang="x-default" href="${escapeAttr(meta.canonicalUrl)}" />`
+    );
   } else {
     doc = doc.replace(/\s*<link rel="canonical" href="[^"]*"\s*\/?>/, '');
+    doc = doc.replace(/\s*<link rel="alternate" hreflang="en" href="[^"]*"\s*\/?>/, '');
+    doc = doc.replace(/\s*<link rel="alternate" hreflang="x-default" href="[^"]*"\s*\/?>/, '');
   }
 
   doc = doc.replace(

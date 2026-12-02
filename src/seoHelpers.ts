@@ -5,13 +5,13 @@ export const DEFAULT_OG_IMAGE = `${SITE_URL}/images/og-lifestats.webp`;
 export const PUBLISHER_LOGO = `${SITE_URL}/images/logo-lifestats.webp`;
 
 export const DEFAULT_KEYWORDS =
-  'Life stats, Life calculator, life stats calculator, my life calculator, human life calculator, human life stats, days alive calculator, seconds alive calculator, how long have I been alive, age in seconds calculator, days since birth, biological age calculator, longevity stats';
+  'life stats, life expectancy, life expectancy calculator, life stats calculator, average life expectancy, US life expectancy, human lifespan calculator, my life calculator, days alive calculator, seconds alive calculator, how long have I been alive, age in seconds calculator, biological age calculator, longevity stats';
 
 export const HOME_FAQS = [
   {
     question: 'How accurate is the Life Stats Calculator?',
     answer:
-      'Our calculator uses standard biological and lifestyle averages (like heart rate, sleep patterns, and life expectancy) to provide estimates. While highly personalized based on your birth date, these are statistical projections meant for mindfulness and reflection.',
+      'Our life stats calculator uses standard biological and demographic averages (such as resting heart rate, respiratory rate, sleep hours, and life expectancy baselines) to generate real-time estimates based on your exact date of birth.',
   },
   {
     question: "What is the '10,000 Days Milestone'?",
@@ -21,7 +21,7 @@ export const HOME_FAQS = [
   {
     question: 'How do you calculate life expectancy?',
     answer:
-      'By default, we use a global average of 80 years. However, life expectancy varies by region, lifestyle, and genetics. You can use our tool to visualize how your time is allocated regardless of the total duration.',
+      'By default, our life expectancy calculator benchmarks against an 80-year lifespan alongside published CDC US life expectancy (79.0 years) and WHO global averages (73.3 years) so you can visualize elapsed time and remaining weeks.',
   },
   {
     question: 'Is my data private?',
@@ -167,9 +167,9 @@ export function buildRouteMetadata(pathname: string): RouteSeoMetadata {
 
   if (cleanPath === '/') {
     return {
-      title: 'Life Stats Calculator: How Long Have I Been Alive? | Days Alive & Biological Age',
+      title: 'Life Stats & Life Expectancy Calculator | Days Alive & Age',
       description:
-        'Calculate your exact life statistics with LifeStats. Discover how many days, seconds, and hours you have lived, heartbeats, biological age, and life milestones.',
+        'Calculate your personal life stats and life expectancy in seconds. See exact days alive, heartbeats, breaths, biological age, and global lifespan milestones.',
       keywords: DEFAULT_KEYWORDS,
       canonicalUrl: `${SITE_URL}/`,
       ogImage: DEFAULT_OG_IMAGE,
@@ -181,9 +181,11 @@ export function buildRouteMetadata(pathname: string): RouteSeoMetadata {
           {
             '@type': 'WebSite',
             '@id': `${SITE_URL}/#website`,
+            inLanguage: 'en-US',
             url: `${SITE_URL}/`,
-            name: 'Life Stats Calculator',
-            description: 'Advanced tool to calculate your life in days, seconds, heartbeats, and biological age.',
+            name: 'Life Stats & Life Expectancy Calculator',
+            description:
+              'Free online life stats and life expectancy calculator to measure days alive, seconds lived, heartbeats, biological age, and lifespan milestones.',
             publisher: {
               '@type': 'Organization',
               name: 'LifeStats',
@@ -193,7 +195,8 @@ export function buildRouteMetadata(pathname: string): RouteSeoMetadata {
           },
           {
             '@type': 'SoftwareApplication',
-            name: 'Life Stats Calculator',
+            inLanguage: 'en-US',
+            name: 'Life Stats & Life Expectancy Calculator',
             url: `${SITE_URL}/`,
             operatingSystem: 'Any',
             applicationCategory: 'UtilityApplication',
@@ -202,6 +205,7 @@ export function buildRouteMetadata(pathname: string): RouteSeoMetadata {
           {
             '@type': 'FAQPage',
             '@id': `${SITE_URL}/#faq`,
+            inLanguage: 'en-US',
             mainEntity: HOME_FAQS.map((item) => ({
               '@type': 'Question',
               name: item.question,
@@ -215,10 +219,11 @@ export function buildRouteMetadata(pathname: string): RouteSeoMetadata {
 
   if (cleanPath === '/blog') {
     return {
-      title: 'LifeStats Insights & Longevity Guides | Data, Health & Time Articles',
+      title: 'Life Stats & Life Expectancy Guides | Longevity Data & Tools',
       description:
-        `Explore ${BLOG_POSTS.length} research-backed articles on life expectancy, CDC vital statistics, biological age, heartbeats, and making every day count.`,
-      keywords: 'life stats blog, life expectancy data, longevity guides, CDC life statistics, biological age articles',
+        `Explore ${BLOG_POSTS.length} English research guides on life stats, US & global life expectancy, biological age, heartbeats, and making every day count.`,
+      keywords:
+        'life stats, life expectancy, life expectancy by country, US life expectancy, life statistics, longevity guides, biological age articles',
       canonicalUrl: `${SITE_URL}/blog`,
       ogImage: `${SITE_URL}/images/covers/global.webp`,
       ogType: 'website',
@@ -229,9 +234,10 @@ export function buildRouteMetadata(pathname: string): RouteSeoMetadata {
           {
             '@type': 'CollectionPage',
             '@id': `${SITE_URL}/blog#webpage`,
+            inLanguage: 'en-US',
             url: `${SITE_URL}/blog`,
-            name: 'LifeStats Insights & Longevity Guides',
-            description: `Explore ${BLOG_POSTS.length} data-backed articles on life expectancy, longevity, and personal time analytics.`,
+            name: 'Life Stats & Life Expectancy Guides',
+            description: `Explore ${BLOG_POSTS.length} data-backed English articles on life stats, life expectancy, longevity, and personal time analytics.`,
           },
           {
             '@type': 'BreadcrumbList',
@@ -259,6 +265,7 @@ export function buildRouteMetadata(pathname: string): RouteSeoMetadata {
         {
           '@type': post.schemaType || 'Article',
           '@id': `${fullUrl}#article`,
+          inLanguage: 'en-US',
           isPartOf: { '@type': 'WebPage', '@id': fullUrl },
           headline: post.title,
           description: resolvedDescription,
@@ -295,6 +302,7 @@ export function buildRouteMetadata(pathname: string): RouteSeoMetadata {
         graphNodes.push({
           '@type': 'FAQPage',
           '@id': `${fullUrl}#faq`,
+          inLanguage: 'en-US',
           mainEntity: faqs.map((item) => ({
             '@type': 'Question',
             name: item.question,
@@ -371,6 +379,7 @@ export function buildRouteMetadata(pathname: string): RouteSeoMetadata {
           {
             '@type': 'WebPage',
             '@id': `${fullUrl}#webpage`,
+            inLanguage: 'en-US',
             url: fullUrl,
             name: staticMeta.title,
             description: staticMeta.description,
