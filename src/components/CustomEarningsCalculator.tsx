@@ -97,8 +97,11 @@ export function CustomEarningsCalculator() {
 
   // Hydrate preferences from query params or localStorage
   useEffect(() => {
-    // 1. Try URL parameters
-    const params = new URLSearchParams(window.location.search);
+    // 1. Try URL hash fragment or legacy query parameters
+    const rawHash = window.location.hash.startsWith('#') ? window.location.hash.slice(1) : '';
+    const params = rawHash.includes('ec_v=')
+      ? new URLSearchParams(rawHash)
+      : new URLSearchParams(window.location.search);
     const ecVal = params.get('ec_v');
     const ecType = params.get('ec_t');
     const ecH = params.get('ec_h');
@@ -322,12 +325,12 @@ Calculated on My Life Calculator (Custom Income Tool)
     setTimeout(() => setCopiedAll(false), 2000);
   };
 
-  // Share calculation (URL copy)
+  // Share calculation (URL fragment copy to avoid duplicate query URLs)
   const handleShare = () => {
     const baseUrl = window.location.origin + window.location.pathname;
-    const query = `?ec_v=${baseValue}&ec_t=${baseType}&ec_h=${hoursPerDay}&ec_d=${daysPerWeek}&ec_w=${weeksPerYear}&ec_c=${currency.code}`;
-    const shareUrl = `${baseUrl}${query}`;
-    
+    const fragment = `#ec_v=${baseValue}&ec_t=${baseType}&ec_h=${hoursPerDay}&ec_d=${daysPerWeek}&ec_w=${weeksPerYear}&ec_c=${currency.code}`;
+    const shareUrl = `${baseUrl}${fragment}`;
+
     navigator.clipboard.writeText(shareUrl);
     setShared(true);
     setTimeout(() => setShared(false), 2000);

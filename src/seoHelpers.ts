@@ -162,7 +162,8 @@ export interface RouteSeoMetadata {
 }
 
 export function buildRouteMetadata(pathname: string): RouteSeoMetadata {
-  const cleanPath = pathname === '/' ? '/' : pathname.replace(/\/+$/, '');
+  const normalized = pathname.toLowerCase();
+  const cleanPath = normalized === '/' ? '/' : normalized.replace(/\/+$/, '');
   const fullUrl = `${SITE_URL}${cleanPath}`;
 
   if (cleanPath === '/') {
@@ -255,7 +256,9 @@ export function buildRouteMetadata(pathname: string): RouteSeoMetadata {
     const slug = cleanPath.slice('/blog/'.length);
     const post = BLOG_POSTS.find((p) => p.slug === slug);
     if (post) {
-      const resolvedTitle = post.seoTitle || `${post.title} | Life Stats Calculator`;
+      const resolvedTitle =
+        post.seoTitle ||
+        (post.title.length > 52 ? `${post.title} | LifeStats` : `${post.title} | Life Stats Calculator`);
       const resolvedDescription = (post.metaDescription || post.excerpt).slice(0, 160);
       const coverPath = getCoverImageForPost(post);
       const coverUrl = `${SITE_URL}${coverPath}`;

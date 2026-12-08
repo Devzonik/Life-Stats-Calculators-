@@ -63,6 +63,22 @@
   ],
   "redirects": [
     {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.lifestats.online"
+        }
+      ],
+      "destination": "https://lifestats.online/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/index.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
       "source": "/average-lifespan-of-american-male",
       "destination": "/blog/average-lifespan-of-american-male",
       "permanent": true

@@ -3666,6 +3666,7 @@ export default function App() {
       <main className="flex-grow">
         <Routes>
           <Route path="/" element={<HomePage />} />
+          <Route path="/index.html" element={<Navigate to="/" replace />} />
           <Route path="/blog" element={<BlogListPage />} />
           <Route path="/blog/:slug" element={<BlogPostPage />} />
           <Route path="/life-stats-life-statistics" element={<Navigate to="/blog/life-stats-life-statistics" replace />} />
