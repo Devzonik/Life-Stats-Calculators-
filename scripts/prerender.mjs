@@ -135,6 +135,7 @@ async function run() {
     { path: '/', changefreq: 'daily', priority: '1.0', lastmod: TODAY_ISO },
     { path: '/blog', changefreq: 'daily', priority: '0.9', lastmod: TODAY_ISO },
     { path: '/about', changefreq: 'monthly', priority: '0.8', lastmod: TODAY_ISO },
+    { path: '/brands-and-mentions', changefreq: 'monthly', priority: '0.7', lastmod: TODAY_ISO },
     { path: '/contact', changefreq: 'monthly', priority: '0.7', lastmod: TODAY_ISO },
     { path: '/privacy', changefreq: 'yearly', priority: '0.6', lastmod: TODAY_ISO },
     { path: '/cookies', changefreq: 'yearly', priority: '0.6', lastmod: TODAY_ISO },

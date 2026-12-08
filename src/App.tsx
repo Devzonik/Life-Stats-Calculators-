@@ -77,6 +77,7 @@ import CookiePolicy from './components/CookiePolicy';
 import AboutPage from './components/AboutPage';
 import ContactPage from './components/ContactPage';
 import DisclaimerPage from './components/DisclaimerPage';
+import BrandsMentionsPage from './components/BrandsMentionsPage';
 import CookieConsentBanner, { openCookieSettingsModal } from './components/CookieConsentBanner';
 import Breadcrumbs from './components/Breadcrumbs';
 import AuthorBio from './components/AuthorBio';
@@ -369,6 +370,7 @@ const Footer = () => (
             <li><Link to="/" className="hover:text-indigo-600 transition-colors font-medium">Life Stats Calculator</Link></li>
             <li><Link to="/blog" className="hover:text-indigo-600 transition-colors font-medium">All Guides &amp; Articles ({BLOG_POSTS.length})</Link></li>
             <li><Link to="/about" className="hover:text-indigo-600 transition-colors font-medium">About Us &amp; Methodology</Link></li>
+            <li><Link to="/brands-and-mentions" className="hover:text-indigo-600 transition-colors font-medium">Brands &amp; Mentions</Link></li>
             <li><Link to="/contact" className="hover:text-indigo-600 transition-colors font-medium">Contact Us</Link></li>
           </ul>
         </div>
@@ -3679,6 +3681,7 @@ export default function App() {
           <Route path="/disclaimer" element={<DisclaimerPage />} />
           <Route path="/about" element={<AboutPage />} />
           <Route path="/about-us" element={<Navigate to="/about" replace />} />
+          <Route path="/brands-and-mentions" element={<BrandsMentionsPage />} />
           <Route path="/contact" element={<ContactPage />} />
           <Route path="/contact-us" element={<Navigate to="/contact" replace />} />
           <Route path="*" element={<NotFoundPage />} />

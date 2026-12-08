@@ -331,6 +331,12 @@ export function buildRouteMetadata(pathname: string): RouteSeoMetadata {
         'Learn about LifeStats (lifestats.online), our chronological and biological life-statistics engine, public CDC and UN data methodology, and privacy-first architecture.',
       breadcrumbName: 'About Us',
     },
+    '/brands-and-mentions': {
+      title: 'Brands & Mentions - LifeStats Calculator (lifestats.online)',
+      description:
+        'Explore official publications, software directories, browser extensions, design showcases, and community mentions featuring LifeStats Calculator.',
+      breadcrumbName: 'Brands & Mentions',
+    },
     '/contact': {
       title: 'Contact Us - LifeStats Calculator (lifestats.online)',
       description:
