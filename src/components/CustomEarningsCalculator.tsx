@@ -373,20 +373,17 @@ Calculated on My Life Calculator (Custom Income Tool)
   };
 
   return (
-    <motion.div 
-      initial={{ opacity: 0, y: 30 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.5 }}
-      className="bg-white rounded-[2.5rem] border border-gray-100 shadow-xl p-8 md:p-12 mt-12 w-full text-left"
+    <div 
+      className="bg-white rounded-[1.75rem] sm:rounded-[2.5rem] border border-gray-100 shadow-xl p-5 sm:p-8 md:p-12 mt-8 sm:mt-12 w-full text-left"
       id="custom-earnings-calculator"
     >
-      <div className="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-6 mb-10 border-b border-gray-50 pb-8">
+      <div className="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-6 mb-8 sm:mb-10 border-b border-gray-50 pb-6 sm:pb-8">
         <div>
-          <div className="flex items-center gap-2 text-indigo-600 font-bold text-sm uppercase tracking-wider mb-2">
+          <div className="flex items-center gap-2 text-indigo-600 font-bold text-xs sm:text-sm uppercase tracking-wider mb-2">
             <Sparkles className="w-4 h-4 animate-pulse" />
-            <span>SEO Optimized Custom Tool</span>
+            <span>Custom Income Tool</span>
           </div>
-          <h2 className="text-3xl md:text-4xl font-black text-gray-900 tracking-tight leading-tight">
+          <h2 className="text-2xl sm:text-3xl md:text-4xl font-black text-gray-900 tracking-tight leading-tight">
             Custom Earnings Calculator
           </h2>
           <p className="text-gray-500 font-medium mt-1 text-sm md:text-base max-w-2xl">
@@ -630,18 +627,19 @@ Calculated on My Life Calculator (Custom Income Tool)
                       </label>
                       <span className="text-[10px] text-gray-400 font-bold">{desc}</span>
                     </div>
-                    <div className="relative rounded-xl shadow-sm max-w-[12rem] sm:max-w-[14rem]">
-                      <div className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5">
+                    <div className="relative rounded-xl shadow-sm w-36 sm:w-48 shrink-0">
+                      <div className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3">
                         <span className="text-gray-400 font-bold text-sm">{currency.symbol}</span>
                       </div>
                       <input
                         type="text"
+                        inputMode="decimal"
                         name={`income-${type}`}
                         id={`income-${type}`}
                         value={rawInputs[type] || ''}
                         onChange={(e) => handleIncomeChange(type, e.target.value)}
                         placeholder="0.00"
-                        className="block w-full rounded-xl border-gray-200 pl-8 pr-3 py-2.5 text-right font-black text-gray-900 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 bg-gray-50/20"
+                        className="block w-full rounded-xl border-gray-200 pl-8 pr-3 py-2.5 text-right font-black text-gray-900 text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 bg-gray-50/20"
                       />
                     </div>
                   </div>
@@ -757,11 +755,11 @@ Calculated on My Life Calculator (Custom Income Tool)
             </div>
 
             <div className="text-[11px] text-gray-400 font-bold leading-relaxed text-center">
-              All calculations run client-side in real-time. Shared links contain the state parameters directly in the query parameters so no data is transferred to any external server.
+              All calculations run client-side in real-time. Shared links store state parameters directly in the URL fragment so no personal data is sent to any external server.
             </div>
           </div>
         </div>
       </div>
-    </motion.div>
+    </div>
   );
 }

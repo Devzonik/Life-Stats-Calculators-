@@ -1,5 +1,4 @@
 import React, { useEffect, useState } from 'react';
-import { motion } from 'motion/react';
 import { Mail, ArrowLeft, Send, CheckCircle2, Clock, Instagram, ShieldCheck, AlertCircle } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import Breadcrumbs from './Breadcrumbs';
@@ -60,9 +59,9 @@ export default function ContactPage() {
   const mailtoHref = `mailto:devzonik@gmail.com?subject=${encodeURIComponent(`[LifeStats - ${topic}] Inquiry from ${name || 'Visitor'}`)}&body=${encodeURIComponent(message)}`;
 
   return (
-    <div className="min-h-screen bg-gray-50/50 py-12 md:py-20">
+    <div className="min-h-screen bg-gray-50/50 py-8 sm:py-12 md:py-20">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
+        <div className="mb-6 sm:mb-8 flex flex-wrap items-center justify-between gap-4">
           <Breadcrumbs items={[{ label: 'Home', to: '/' }, { label: 'Contact Us' }]} />
           <Link
             to="/"
@@ -74,28 +73,24 @@ export default function ContactPage() {
         </div>
 
         {/* Hero */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          className="bg-white rounded-[2.5rem] p-8 md:p-12 border border-gray-100 shadow-sm mb-12 relative overflow-hidden"
-        >
+        <div className="bg-white rounded-[1.75rem] sm:rounded-[2.5rem] p-5 sm:p-8 md:p-12 border border-gray-100 shadow-sm mb-8 sm:mb-12 relative overflow-hidden">
           <div className="absolute top-0 right-0 w-64 h-64 bg-indigo-50/60 rounded-full -mr-20 -mt-20 -z-10" />
-          <div className="inline-flex items-center space-x-2 bg-indigo-50 text-indigo-700 px-4 py-1.5 rounded-full text-xs font-black uppercase tracking-wider mb-6">
+          <div className="inline-flex items-center space-x-2 bg-indigo-50 text-indigo-700 px-3.5 sm:px-4 py-1.5 rounded-full text-xs font-black uppercase tracking-wider mb-5 sm:mb-6">
             <Mail className="w-3.5 h-3.5" />
             <span>Get in Touch</span>
           </div>
-          <h1 className="text-4xl md:text-5xl font-black text-gray-900 tracking-tight mb-4">
+          <h1 className="text-3xl sm:text-4xl md:text-5xl font-black text-gray-900 tracking-tight mb-4">
             Contact Us
           </h1>
-          <p className="text-gray-500 font-medium max-w-2xl leading-relaxed">
+          <p className="text-gray-500 font-medium text-sm sm:text-base max-w-2xl leading-relaxed">
             Have a question about our life statistics formulas, want to report a data correction, submit a GDPR/CCPA privacy inquiry, or discuss partnerships? Reach our editorial and engineering desk directly.
           </p>
-        </motion.div>
+        </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 sm:gap-8">
           {/* Direct Channels Sidebar */}
           <div className="space-y-6">
-            <div className="bg-white rounded-3xl p-7 border border-gray-100 shadow-sm space-y-5">
+            <div className="bg-white rounded-3xl p-5 sm:p-7 border border-gray-100 shadow-sm space-y-5">
               <h2 className="text-lg font-black text-gray-900">Direct Contact Channels</h2>
 
               <a
@@ -105,9 +100,9 @@ export default function ContactPage() {
                 <div className="w-10 h-10 rounded-xl bg-indigo-600 text-white flex items-center justify-center shrink-0">
                   <Mail className="w-5 h-5" />
                 </div>
-                <div>
+                <div className="min-w-0">
                   <p className="text-xs font-black uppercase tracking-wider text-gray-400">Official Email</p>
-                  <p className="text-sm font-bold text-gray-900 group-hover:text-indigo-600">devzonik@gmail.com</p>
+                  <p className="text-sm font-bold text-gray-900 group-hover:text-indigo-600 break-all">devzonik@gmail.com</p>
                   <p className="text-xs text-gray-500 mt-0.5">Editorial, Support &amp; Privacy</p>
                 </div>
               </a>
@@ -155,7 +150,7 @@ export default function ContactPage() {
 
           {/* Interactive Contact Form */}
           <div className="lg:col-span-2">
-            <div className="bg-white rounded-[2.5rem] p-8 md:p-10 border border-gray-100 shadow-sm">
+            <div className="bg-white rounded-[1.75rem] sm:rounded-[2.5rem] p-5 sm:p-8 md:p-10 border border-gray-100 shadow-sm">
               {submitted ? (
                 <div className="py-10 text-center space-y-5">
                   <div className="w-16 h-16 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center mx-auto">
@@ -163,7 +158,7 @@ export default function ContactPage() {
                   </div>
                   <h2 className="text-2xl font-black text-gray-900">Message Prepared</h2>
                   <p className="text-gray-600 max-w-md mx-auto text-sm leading-relaxed">
-                    Thank you, <strong>{name}</strong>. Because LifeStats operates without storing personal form submissions on external tracking servers, click below to send your message directly via your email client, or write to <a href="mailto:devzonik@gmail.com" className="text-indigo-600 font-bold underline">devzonik@gmail.com</a>.
+                    Thank you, <strong>{name}</strong>. Because LifeStats operates without storing personal form submissions on external tracking servers, click below to send your message directly via your email client, or write to <a href="mailto:devzonik@gmail.com" className="text-indigo-600 font-bold underline break-all">devzonik@gmail.com</a>.
                   </p>
                   <div className="flex flex-wrap justify-center gap-3 pt-2">
                     <a
@@ -190,7 +185,7 @@ export default function ContactPage() {
               ) : (
                 <form onSubmit={handleSubmit} className="space-y-6" noValidate>
                   <div>
-                    <h2 className="text-2xl font-black text-gray-900 mb-1">Send Us a Message</h2>
+                    <h2 className="text-xl sm:text-2xl font-black text-gray-900 mb-1">Send Us a Message</h2>
                     <p className="text-sm text-gray-500">
                       Fill out the form below and our team will get back to you promptly.
                     </p>
@@ -214,7 +209,7 @@ export default function ContactPage() {
                         value={name}
                         onChange={(e) => setName(e.target.value)}
                         placeholder="Alex Morgan"
-                        className="w-full px-4 py-3 rounded-2xl border border-gray-200 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 outline-none text-sm font-medium text-gray-900"
+                        className="w-full px-4 py-3 rounded-2xl border border-gray-200 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 outline-none text-base sm:text-sm font-medium text-gray-900"
                         required
                       />
                     </div>
@@ -228,7 +223,7 @@ export default function ContactPage() {
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
                         placeholder="you@example.com"
-                        className="w-full px-4 py-3 rounded-2xl border border-gray-200 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 outline-none text-sm font-medium text-gray-900"
+                        className="w-full px-4 py-3 rounded-2xl border border-gray-200 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 outline-none text-base sm:text-sm font-medium text-gray-900"
                         required
                       />
                     </div>
@@ -242,7 +237,7 @@ export default function ContactPage() {
                       id="contact-topic"
                       value={topic}
                       onChange={(e) => setTopic(e.target.value)}
-                      className="w-full px-4 py-3 rounded-2xl border border-gray-200 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 outline-none text-sm font-medium text-gray-900 bg-white"
+                      className="w-full px-4 py-3 rounded-2xl border border-gray-200 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 outline-none text-base sm:text-sm font-medium text-gray-900 bg-white"
                     >
                       <option value="General Feedback">General Feedback &amp; Suggestions</option>
                       <option value="Data & Calculation Correction">Data &amp; Calculation Correction</option>
@@ -262,7 +257,7 @@ export default function ContactPage() {
                       value={message}
                       onChange={(e) => setMessage(e.target.value)}
                       placeholder="How can we help you?"
-                      className="w-full px-4 py-3 rounded-2xl border border-gray-200 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 outline-none text-sm font-medium text-gray-900 resize-y"
+                      className="w-full px-4 py-3 rounded-2xl border border-gray-200 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 outline-none text-base sm:text-sm font-medium text-gray-900 resize-y"
                       required
                     />
                   </div>

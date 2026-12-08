@@ -1,5 +1,4 @@
 import React, { useEffect } from 'react';
-import { motion } from 'motion/react';
 import { Clock, ArrowLeft, BookOpen, ShieldCheck, BarChart3, Users, Mail, ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { BLOG_POSTS } from '../blogData';
@@ -50,9 +49,9 @@ export default function AboutPage() {
   ];
 
   return (
-    <div className="min-h-screen bg-gray-50/50 py-12 md:py-20">
+    <div className="min-h-screen bg-gray-50/50 py-8 sm:py-12 md:py-20">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
+        <div className="mb-6 sm:mb-8 flex flex-wrap items-center justify-between gap-4">
           <Breadcrumbs items={[{ label: 'Home', to: '/' }, { label: 'About Us' }]} />
           <Link
             to="/"
@@ -64,28 +63,24 @@ export default function AboutPage() {
         </div>
 
         {/* Hero */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          className="bg-white rounded-[2.5rem] p-8 md:p-12 border border-gray-100 shadow-sm mb-12 relative overflow-hidden"
-        >
+        <div className="bg-white rounded-[1.75rem] sm:rounded-[2.5rem] p-5 sm:p-8 md:p-12 border border-gray-100 shadow-sm mb-8 sm:mb-12 relative overflow-hidden">
           <div className="absolute top-0 right-0 w-72 h-72 bg-indigo-50/60 rounded-full -mr-20 -mt-20 -z-10" />
-          <div className="inline-flex items-center space-x-2 bg-indigo-50 text-indigo-700 px-4 py-1.5 rounded-full text-xs font-black uppercase tracking-wider mb-6">
+          <div className="inline-flex items-center space-x-2 bg-indigo-50 text-indigo-700 px-3.5 sm:px-4 py-1.5 rounded-full text-xs font-black uppercase tracking-wider mb-5 sm:mb-6">
             <Clock className="w-3.5 h-3.5" />
             <span>About lifestats.online</span>
           </div>
-          <h1 className="text-4xl md:text-5xl font-black text-gray-900 tracking-tight mb-5 leading-tight">
+          <h1 className="text-3xl sm:text-4xl md:text-5xl font-black text-gray-900 tracking-tight mb-4 sm:mb-5 leading-tight">
             Turning Time Into Clear, Actionable Perspective
           </h1>
-          <p className="text-gray-600 text-lg font-medium max-w-3xl leading-relaxed">
+          <p className="text-gray-600 text-base sm:text-lg font-medium max-w-3xl leading-relaxed">
             LifeStats Calculator (<strong className="text-gray-900">lifestats.online</strong>) is an independent web utility and data-journalism publication dedicated to helping people visualize how long they have lived, understand demographic longevity trends, and make more intentional use of their time.
           </p>
-        </motion.div>
+        </div>
 
         {/* Three Pillars */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6 mb-8 sm:mb-12">
           {pillars.map((pillar) => (
-            <div key={pillar.title} className="bg-white rounded-3xl p-7 border border-gray-100 shadow-sm">
+            <div key={pillar.title} className="bg-white rounded-3xl p-6 sm:p-7 border border-gray-100 shadow-sm">
               <div className="w-12 h-12 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center mb-5">
                 <pillar.icon className="w-6 h-6" />
               </div>
@@ -96,9 +91,9 @@ export default function AboutPage() {
         </div>
 
         {/* Methodology & Ownership */}
-        <div className="bg-white rounded-[2.5rem] p-8 md:p-12 border border-gray-100 shadow-sm space-y-10 text-gray-700 leading-relaxed mb-12">
+        <div className="bg-white rounded-[1.75rem] sm:rounded-[2.5rem] p-5 sm:p-8 md:p-12 border border-gray-100 shadow-sm space-y-8 sm:space-y-10 text-gray-700 leading-relaxed mb-8 sm:mb-12">
           <section className="space-y-4">
-            <h2 className="text-2xl font-black text-gray-900">How Our Calculations Work</h2>
+            <h2 className="text-xl sm:text-2xl font-black text-gray-900">How Our Calculations Work</h2>
             <p>
               Our core calculator combines exact calendar arithmetic—accounting for leap years, varying month lengths, and real-time second counters—with well-established physiological and lifestyle baseline models:
             </p>
@@ -123,24 +118,24 @@ export default function AboutPage() {
           </section>
 
           <section className="space-y-4 pt-6 border-t border-gray-100">
-            <h2 className="text-2xl font-black text-gray-900 flex items-center gap-2">
-              <Users className="w-6 h-6 text-indigo-600" />
+            <h2 className="text-xl sm:text-2xl font-black text-gray-900 flex items-center gap-2">
+              <Users className="w-6 h-6 text-indigo-600 shrink-0" />
               <span>Who Operates LifeStats</span>
             </h2>
             <p>
               LifeStats is built and maintained by an independent digital product and data-editorial team (<strong className="text-gray-900">LifeStats Editorial — Data &amp; Science Desk</strong>). We independently write, verify, and update our tools and educational articles whenever major national and global demographic reports are published.
             </p>
-            <div className="bg-gray-50 rounded-2xl p-5 border border-gray-100 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-              <div className="flex items-center space-x-3">
+            <div className="bg-gray-50 rounded-2xl p-4 sm:p-5 border border-gray-100 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div className="flex items-center space-x-3 min-w-0">
                 <Mail className="w-5 h-5 text-indigo-600 shrink-0" />
-                <div className="text-sm">
+                <div className="text-sm min-w-0">
                   <p className="font-black text-gray-900">Publisher &amp; Editorial Contact</p>
-                  <p className="text-gray-600">Email: <a href="mailto:devzonik@gmail.com" className="text-indigo-600 font-bold underline">devzonik@gmail.com</a></p>
+                  <p className="text-gray-600 break-all">Email: <a href="mailto:devzonik@gmail.com" className="text-indigo-600 font-bold underline">devzonik@gmail.com</a></p>
                 </div>
               </div>
               <Link
                 to="/contact"
-                className="inline-flex items-center justify-center space-x-2 bg-indigo-600 hover:bg-indigo-700 text-white font-black px-5 py-2.5 rounded-full text-xs transition-colors shrink-0"
+                className="inline-flex items-center justify-center space-x-2 bg-indigo-600 hover:bg-indigo-700 text-white font-black px-5 py-2.5 rounded-full text-xs transition-colors shrink-0 w-full sm:w-auto"
               >
                 <span>Open Contact Form</span>
                 <ArrowRight className="w-4 h-4" />
@@ -150,23 +145,23 @@ export default function AboutPage() {
         </div>
 
         {/* Bottom CTA */}
-        <div className="bg-indigo-600 rounded-[2.5rem] p-8 md:p-10 text-white flex flex-col md:flex-row items-center justify-between gap-6 shadow-xl shadow-indigo-100">
+        <div className="bg-indigo-600 rounded-[1.75rem] sm:rounded-[2.5rem] p-6 sm:p-8 md:p-10 text-white flex flex-col md:flex-row md:items-center justify-between gap-6 shadow-xl shadow-indigo-100">
           <div>
-            <h3 className="text-2xl font-black mb-1">Explore Your Personal Life Numbers</h3>
+            <h3 className="text-xl sm:text-2xl font-black mb-1">Explore Your Personal Life Numbers</h3>
             <p className="text-indigo-100 text-sm font-medium">
               Try the calculator or browse our data-backed guides on longevity and time.
             </p>
           </div>
-          <div className="flex flex-wrap gap-3 shrink-0">
+          <div className="flex flex-col sm:flex-row flex-wrap gap-3 shrink-0 w-full md:w-auto">
             <Link
               to="/"
-              className="bg-white text-indigo-600 hover:bg-indigo-50 font-black px-6 py-3 rounded-full text-sm transition-colors"
+              className="bg-white text-indigo-600 hover:bg-indigo-50 font-black px-6 py-3 rounded-full text-sm transition-colors text-center"
             >
               Launch Calculator
             </Link>
             <Link
               to="/blog"
-              className="bg-indigo-500 text-white hover:bg-indigo-400 font-black px-6 py-3 rounded-full text-sm transition-colors"
+              className="bg-indigo-500 text-white hover:bg-indigo-400 font-black px-6 py-3 rounded-full text-sm transition-colors text-center"
             >
               Read Articles
             </Link>

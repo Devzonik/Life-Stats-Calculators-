@@ -15,6 +15,7 @@ export default defineConfig(({ isSsrBuild }) => ({
     },
   },
   build: {
+    target: 'es2020',
     rollupOptions: isSsrBuild
       ? undefined
       : {
@@ -33,6 +34,9 @@ export default defineConfig(({ isSsrBuild }) => ({
                 if (id.includes('lucide-react') || id.includes('motion')) {
                   return 'ui-vendor';
                 }
+              }
+              if (id.includes('blogData') || id.includes('additionalBlogPosts')) {
+                return 'blog-data';
               }
             },
           },

@@ -16,7 +16,7 @@ export default function Breadcrumbs({ items, className = '' }: { items: Breadcru
           <React.Fragment key={`${item.label}-${idx}`}>
             {idx > 0 && <ChevronRight className="w-3.5 h-3.5 text-gray-300 shrink-0" aria-hidden="true" />}
             {isLast || !item.to ? (
-              <span className="text-gray-900 font-bold truncate max-w-[260px] sm:max-w-md" aria-current="page">
+              <span className="text-gray-900 font-bold truncate max-w-[180px] sm:max-w-md" aria-current="page">
                 {item.label}
               </span>
             ) : (

@@ -1,5 +1,4 @@
 import React, { useEffect } from 'react';
-import { motion } from 'motion/react';
 import { FileText, ArrowLeft, ShieldAlert, Scale, HelpCircle, Lock, Cookie } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { openCookieSettingsModal } from './CookieConsentBanner';
@@ -21,9 +20,9 @@ export function TermsOfService() {
   ];
 
   return (
-    <div className="min-h-screen bg-gray-50/50 py-12 md:py-20">
+    <div className="min-h-screen bg-gray-50/50 py-8 sm:py-12 md:py-20">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
+        <div className="mb-6 sm:mb-8 flex flex-wrap items-center justify-between gap-4">
           <Breadcrumbs items={[{ label: 'Home', to: '/' }, { label: 'Terms of Service' }]} />
           <Link
             to="/"
@@ -35,30 +34,26 @@ export function TermsOfService() {
         </div>
 
         {/* Hero Header */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          className="bg-white rounded-[2.5rem] p-8 md:p-12 border border-gray-100 shadow-sm mb-12 relative overflow-hidden"
-        >
+        <div className="bg-white rounded-[1.75rem] sm:rounded-[2.5rem] p-5 sm:p-8 md:p-12 border border-gray-100 shadow-sm mb-8 sm:mb-12 relative overflow-hidden">
           <div className="absolute top-0 right-0 w-64 h-64 bg-violet-50/50 rounded-full -mr-20 -mt-20 -z-10" />
-          <div className="inline-flex items-center space-x-2 bg-violet-50 text-violet-700 px-4 py-1.5 rounded-full text-xs font-black uppercase tracking-wider mb-6">
+          <div className="inline-flex items-center space-x-2 bg-violet-50 text-violet-700 px-3.5 sm:px-4 py-1.5 rounded-full text-xs font-black uppercase tracking-wider mb-5 sm:mb-6">
             <FileText className="w-3.5 h-3.5" />
             <span>Service Agreement &amp; Publisher Compliance</span>
           </div>
-          <h1 className="text-4xl md:text-5xl font-black text-gray-900 tracking-tight mb-4">
+          <h1 className="text-3xl sm:text-4xl md:text-5xl font-black text-gray-900 tracking-tight mb-4">
             Terms of Service
           </h1>
-          <p className="text-gray-500 font-medium max-w-2xl leading-relaxed">
+          <p className="text-gray-500 font-medium text-sm sm:text-base max-w-2xl leading-relaxed">
             Please read these Terms of Service carefully before using LifeStats (<strong className="text-gray-800">https://lifestats.online</strong>). By accessing our calculators or guides, you agree to these terms covering acceptable use, data handling, cookies, third-party advertising, and user rights.
           </p>
-          <div className="mt-6 flex flex-wrap gap-4 text-xs font-bold text-gray-400">
+          <div className="mt-6 flex flex-wrap gap-3 sm:gap-4 text-xs font-bold text-gray-400">
             <span>Last Updated: November 29, 2026</span>
             <span>&bull;</span>
             <span>Google AdSense &amp; Publisher Compliant Utility Terms</span>
           </div>
-        </motion.div>
+        </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-4 gap-12">
+        <div className="grid grid-cols-1 lg:grid-cols-4 gap-8 lg:gap-12">
           <div className="hidden lg:block lg:col-span-1">
             <div className="sticky top-24 space-y-2">
               <h2 className="text-xs font-black text-gray-400 uppercase tracking-widest pl-3 mb-4">
@@ -76,8 +71,8 @@ export function TermsOfService() {
             </div>
           </div>
 
-          <div className="lg:col-span-3 space-y-10">
-            <div className="bg-amber-50 border border-amber-100 rounded-3xl p-6 flex items-start space-x-4">
+          <div className="lg:col-span-3 space-y-8 sm:space-y-10">
+            <div className="bg-amber-50 border border-amber-100 rounded-3xl p-5 sm:p-6 flex items-start space-x-3.5 sm:space-x-4">
               <ShieldAlert className="w-6 h-6 text-amber-600 shrink-0 mt-0.5" />
               <div>
                 <h2 className="font-bold text-amber-900 text-base mb-1">Educational &amp; Statistical Estimations</h2>
@@ -88,11 +83,11 @@ export function TermsOfService() {
               </div>
             </div>
 
-            <div className="bg-white rounded-[2.5rem] p-8 md:p-12 border border-gray-100 shadow-sm space-y-12 text-gray-700 leading-relaxed">
+            <div className="bg-white rounded-[1.75rem] sm:rounded-[2.5rem] p-5 sm:p-8 md:p-12 border border-gray-100 shadow-sm space-y-10 sm:space-y-12 text-gray-700 leading-relaxed">
               {/* 1. Acceptance */}
               <section id="acceptance" className="scroll-mt-24 space-y-4">
-                <h2 className="text-2xl font-black text-gray-900 flex items-center gap-2">
-                  <span className="w-2.5 h-2.5 bg-indigo-600 rounded-full" />
+                <h2 className="text-xl sm:text-2xl font-black text-gray-900 flex items-center gap-2">
+                  <span className="w-2.5 h-2.5 bg-indigo-600 rounded-full shrink-0" />
                   1. Acceptance of Terms
                 </h2>
                 <p>
@@ -211,7 +206,7 @@ export function TermsOfService() {
               </section>
             </div>
 
-            <div className="bg-white rounded-[2rem] p-8 border border-gray-100 shadow-sm flex flex-col md:flex-row items-center justify-between gap-6">
+            <div className="bg-white rounded-[1.75rem] sm:rounded-[2rem] p-5 sm:p-8 border border-gray-100 shadow-sm flex flex-col md:flex-row items-center justify-between gap-6">
               <div>
                 <h3 className="font-black text-gray-900 text-lg mb-1">Questions or Legal Inquiries?</h3>
                 <p className="text-sm text-gray-500 font-medium">Reach out via our Contact page or return to the LifeStats Calculator.</p>

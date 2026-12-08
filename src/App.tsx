@@ -1,4 +1,4 @@
-import { useState, useEffect, useMemo, useRef } from 'react';
+import { useState, useEffect, useMemo, lazy, Suspense } from 'react';
 import { Routes, Route, Link, useLocation, useParams, Navigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'motion/react';
 import { 
@@ -13,7 +13,6 @@ import {
   ArrowLeft, 
   Share2, 
   Info,
-  ExternalLink,
   Mail,
   Menu,
   X,
@@ -28,20 +27,17 @@ import {
   Smile,
   Globe,
   Zap,
-  Battery,
   AlertCircle,
   Sparkles,
   Brain,
   DollarSign,
   Monitor,
   Music,
-  MapPin,
   Home,
   Sun,
   MessageSquare,
   Handshake,
   Trash2,
-  Dumbbell,
   Instagram,
   Plus,
   History,
@@ -49,28 +45,27 @@ import {
   Search,
   Check
 } from 'lucide-react';
-import { 
-  BarChart, 
-  Bar, 
-  XAxis, 
-  YAxis, 
-  CartesianGrid, 
-  Tooltip, 
-  ResponsiveContainer, 
-  PieChart, 
-  Pie, 
-  Cell,
-  AreaChart,
-  Area,
-  LineChart,
-  Line
-} from 'recharts';
 import { clsx, type ClassValue } from 'clsx';
 import { twMerge } from 'tailwind-merge';
 import Markdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import { BLOG_POSTS } from './blogData';
-import { CustomEarningsCalculator } from './components/CustomEarningsCalculator';
+
+const CustomEarningsCalculator = lazy(() =>
+  import('./components/CustomEarningsCalculator').then((m) => ({ default: m.CustomEarningsCalculator }))
+);
+const LifeProgressPieChart = lazy(() =>
+  import('./components/LifeCharts').then((m) => ({ default: m.LifeProgressPieChart }))
+);
+const TimeAllocationBarChart = lazy(() =>
+  import('./components/LifeCharts').then((m) => ({ default: m.TimeAllocationBarChart }))
+);
+const SnapshotAreaChart = lazy(() =>
+  import('./components/LifeCharts').then((m) => ({ default: m.SnapshotAreaChart }))
+);
+const ComparisonBarChart = lazy(() =>
+  import('./components/LifeCharts').then((m) => ({ default: m.ComparisonBarChart }))
+);
 import PrivacyPolicy from './components/PrivacyPolicy';
 import TermsOfService from './components/TermsOfService';
 import CookiePolicy from './components/CookiePolicy';
@@ -290,15 +285,19 @@ const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
   const location = useLocation();
 
+  useEffect(() => {
+    setIsOpen(false);
+  }, [location.pathname]);
+
   return (
-    <nav className="sticky top-0 z-50 bg-white/80 backdrop-blur-md border-b border-gray-100">
+    <nav className="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-gray-100">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between h-16 items-center">
           <Link to="/" className="flex items-center space-x-2 group">
-            <div className="w-10 h-10 bg-indigo-600 rounded-xl flex items-center justify-center group-hover:rotate-12 transition-transform duration-300 shadow-lg shadow-indigo-200">
-              <Clock className="text-white w-6 h-6" />
+            <div className="w-9 h-9 sm:w-10 sm:h-10 bg-indigo-600 rounded-xl flex items-center justify-center group-hover:rotate-12 transition-transform duration-300 shadow-lg shadow-indigo-200">
+              <Clock className="text-white w-5 h-5 sm:w-6 sm:h-6" />
             </div>
-            <span className="text-xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-indigo-600 to-violet-600">
+            <span className="text-lg sm:text-xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-indigo-600 to-violet-600">
               LifeStats
             </span>
           </Link>
@@ -319,8 +318,14 @@ const Navbar = () => {
           </div>
 
           <div className="md:hidden">
-            <button onClick={() => setIsOpen(!isOpen)} aria-label="Toggle menu" className="p-2 text-gray-600">
-              {isOpen ? <X /> : <Menu />}
+            <button
+              type="button"
+              onClick={() => setIsOpen(!isOpen)}
+              aria-label="Toggle menu"
+              aria-expanded={isOpen}
+              className="w-11 h-11 flex items-center justify-center rounded-xl text-gray-700 hover:bg-gray-100 active:bg-gray-200 transition-colors"
+            >
+              {isOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
             </button>
           </div>
         </div>
@@ -332,13 +337,13 @@ const Navbar = () => {
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
-            className="md:hidden bg-white border-b border-gray-100 overflow-hidden"
+            className="md:hidden bg-white border-b border-gray-100 overflow-hidden shadow-lg"
           >
-            <div className="px-4 pt-2 pb-6 space-y-2">
-              <Link to="/" onClick={() => setIsOpen(false)} className="block px-3 py-2 rounded-lg text-base font-medium text-gray-700 hover:bg-gray-50">Calculator</Link>
-              <Link to="/blog" onClick={() => setIsOpen(false)} className="block px-3 py-2 rounded-lg text-base font-medium text-gray-700 hover:bg-gray-50">Blog</Link>
-              <Link to="/about" onClick={() => setIsOpen(false)} className="block px-3 py-2 rounded-lg text-base font-medium text-gray-700 hover:bg-gray-50">About</Link>
-              <Link to="/contact" onClick={() => setIsOpen(false)} className="block px-3 py-2 rounded-lg text-base font-medium text-gray-700 hover:bg-gray-50">Contact</Link>
+            <div className="px-4 pt-2 pb-5 space-y-1">
+              <Link to="/" onClick={() => setIsOpen(false)} className={cn("block px-4 py-3 rounded-xl text-base font-semibold transition-colors", location.pathname === '/' ? 'bg-indigo-50 text-indigo-700' : 'text-gray-700 hover:bg-gray-50')}>Calculator</Link>
+              <Link to="/blog" onClick={() => setIsOpen(false)} className={cn("block px-4 py-3 rounded-xl text-base font-semibold transition-colors", location.pathname.startsWith('/blog') ? 'bg-indigo-50 text-indigo-700' : 'text-gray-700 hover:bg-gray-50')}>Blog</Link>
+              <Link to="/about" onClick={() => setIsOpen(false)} className={cn("block px-4 py-3 rounded-xl text-base font-semibold transition-colors", location.pathname === '/about' ? 'bg-indigo-50 text-indigo-700' : 'text-gray-700 hover:bg-gray-50')}>About</Link>
+              <Link to="/contact" onClick={() => setIsOpen(false)} className={cn("block px-4 py-3 rounded-xl text-base font-semibold transition-colors", location.pathname === '/contact' ? 'bg-indigo-50 text-indigo-700' : 'text-gray-700 hover:bg-gray-50')}>Contact</Link>
             </div>
           </motion.div>
         )}
@@ -439,15 +444,15 @@ const Footer = () => (
 const StatCard = ({ icon: Icon, label, value, subValue, color, trend }: { icon: any, label: string, value: string | number, subValue?: string, color: string, trend?: string }) => (
   <motion.div
     whileHover={{ y: -4 }}
-    className="bg-white p-6 rounded-2xl border border-gray-100 shadow-sm hover:shadow-md transition-all relative overflow-hidden group"
+    className="bg-white p-5 sm:p-6 rounded-2xl border border-gray-100 shadow-sm hover:shadow-md transition-all relative overflow-hidden group"
   >
     <div className={cn("absolute top-0 right-0 w-24 h-24 -mr-8 -mt-8 rounded-full opacity-5 transition-transform group-hover:scale-110", color)} />
-    <div className={cn("w-12 h-12 rounded-xl flex items-center justify-center mb-4 shadow-sm", color)}>
-      <Icon className="text-white w-6 h-6" />
+    <div className={cn("w-11 h-11 sm:w-12 sm:h-12 rounded-xl flex items-center justify-center mb-3.5 sm:mb-4 shadow-sm", color)}>
+      <Icon className="text-white w-5 h-5 sm:w-6 sm:h-6" />
     </div>
-    <p className="text-sm font-medium text-gray-500 mb-1">{label}</p>
-    <div className="flex items-baseline space-x-2">
-      <p className="text-2xl font-bold text-gray-900 tabular-nums">{value}</p>
+    <p className="text-xs sm:text-sm font-medium text-gray-500 mb-1">{label}</p>
+    <div className="flex flex-wrap items-baseline gap-x-2">
+      <p className="text-xl sm:text-2xl font-bold text-gray-900 tabular-nums break-words">{value}</p>
       {trend && <span className="text-xs font-bold text-green-500">{trend}</span>}
     </div>
     {subValue && <p className="text-xs text-gray-400 mt-1">{subValue}</p>}
@@ -527,10 +532,11 @@ const ShareButton = ({ stats }: { stats: any }) => {
   return (
     <div className="relative">
       <button 
+        type="button"
         onClick={handleShare}
-        className="flex items-center space-x-2 bg-white text-gray-900 border border-gray-200 px-6 py-3 rounded-full font-bold hover:bg-gray-50 transition-all shadow-sm active:scale-95"
+        className="flex items-center space-x-2 bg-white text-gray-900 border border-gray-200 px-4 sm:px-6 py-2.5 sm:py-3 rounded-full text-sm sm:text-base font-bold hover:bg-gray-50 transition-all shadow-sm active:scale-95"
       >
-        <Share2 className="w-5 h-5" />
+        <Share2 className="w-4 h-4 sm:w-5 sm:h-5" />
         <span>Share Stats</span>
       </button>
       <AnimatePresence>
@@ -539,7 +545,7 @@ const ShareButton = ({ stats }: { stats: any }) => {
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 10 }}
-            className="absolute top-full mt-4 left-1/2 -translate-x-1/2 bg-gray-900 text-white text-xs px-4 py-2 rounded-lg whitespace-nowrap z-50 font-bold shadow-xl"
+            className="absolute top-full mt-3 left-0 sm:left-1/2 sm:-translate-x-1/2 bg-gray-900 text-white text-xs px-4 py-2 rounded-lg whitespace-nowrap z-50 font-bold shadow-xl"
           >
             Stats copied to clipboard!
           </motion.div>
@@ -551,14 +557,14 @@ const ShareButton = ({ stats }: { stats: any }) => {
 
 const FAQSection = () => {
   return (
-    <section className="py-24 bg-white">
+    <section className="py-14 sm:py-24 bg-white">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-        <h2 className="text-4xl font-black text-gray-900 mb-12 text-center">Frequently Asked Questions</h2>
-        <div className="grid grid-cols-1 gap-6">
+        <h2 className="text-3xl sm:text-4xl font-black text-gray-900 mb-8 sm:mb-12 text-center">Frequently Asked Questions</h2>
+        <div className="grid grid-cols-1 gap-4 sm:gap-6">
           {HOME_FAQS.map((faq, i) => (
-            <div key={i} className="p-8 bg-gray-50 rounded-[2rem] border border-gray-100 hover:border-indigo-100 transition-colors">
-              <h3 className="text-xl font-black text-gray-900 mb-4">{faq.question}</h3>
-              <p className="text-gray-600 font-medium leading-relaxed">{faq.answer}</p>
+            <div key={i} className="p-6 sm:p-8 bg-gray-50 rounded-[1.5rem] sm:rounded-[2rem] border border-gray-100 hover:border-indigo-100 transition-colors">
+              <h3 className="text-lg sm:text-xl font-black text-gray-900 mb-3 sm:mb-4">{faq.question}</h3>
+              <p className="text-sm sm:text-base text-gray-600 font-medium leading-relaxed">{faq.answer}</p>
             </div>
           ))}
         </div>
@@ -569,10 +575,10 @@ const FAQSection = () => {
 
 const SEOContent = () => {
   return (
-    <section className="py-24 bg-gray-50 border-t border-gray-100">
+    <section className="py-14 sm:py-24 bg-gray-50 border-t border-gray-100">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="prose prose-indigo prose-lg max-w-none text-gray-600 font-medium">
-          <h2 className="text-3xl font-black text-gray-900 mb-8">Why Track Your Life Stats &amp; Life Expectancy?</h2>
+        <div className="prose prose-indigo prose-base sm:prose-lg max-w-none text-gray-600 font-medium">
+          <h2 className="text-2xl sm:text-3xl font-black text-gray-900 mb-6 sm:mb-8">Why Track Your Life Stats &amp; Life Expectancy?</h2>
           <p className="mb-6">
             Understanding <strong>how many days you have lived</strong> turns abstract calendar years into tangible perspective. Our free{' '}
             <strong>Life Stats Calculator</strong> tracks your complete timeline in real time—counting total days alive, seconds lived, estimated heartbeats, breaths, sleep hours, and orbital revolutions around the sun.
@@ -583,11 +589,11 @@ const SEOContent = () => {
             <Link to="/blog/us-life-expectancy" className="text-indigo-600 font-bold underline">US Life Expectancy trends from the CDC</Link>, or examine the{' '}
             <Link to="/blog/average-lifespan-of-american-male" className="text-indigo-600 font-bold underline">average lifespan by age and demographics</Link>.
           </p>
-          <h3 className="text-2xl font-black text-gray-900 mb-6">Key Features of our Life Stats &amp; Expectancy Calculator:</h3>
-          <ul className="list-disc pl-6 mb-8 space-y-3">
+          <h3 className="text-xl sm:text-2xl font-black text-gray-900 mb-5 sm:mb-6">Key Features of our Life Stats &amp; Expectancy Calculator:</h3>
+          <ul className="list-disc pl-5 sm:pl-6 mb-8 space-y-3">
             <li><strong>Days Alive &amp; Age in Seconds:</strong> Live real-time counters down to the exact second since birth.</li>
             <li><strong>Biological &amp; Longevity Metrics:</strong> Estimated lifetime heartbeats, breaths, blinks, and biological age indicators.</li>
-            <li><strong>Life Expectancy Visualization:</strong> Compare lived days against an 80-year reference lifespan and track remaining weekends.</li>
+            <li><strong>Life Expectancy Visualization:</strong> Compare lived days against an 80-year reference lifespan and track remaining weeks.</li>
             <li><strong>Milestone Countdown:</strong> Measure exact days until your 10,000-day milestone and future calendar benchmarks.</li>
             <li><strong>Digital Footprint &amp; Habit Impact:</strong> Translate daily screen time, walking steps, and sleep averages into multi-decade totals.</li>
           </ul>
@@ -834,9 +840,9 @@ const GiantsComparison = ({ stats, birthDate, currentTime }: GiantsComparisonPro
         <motion.div
           initial={{ opacity: 0, y: -20 }}
           animate={{ opacity: 1, y: 0 }}
-          className="bg-white p-8 rounded-[2.5rem] border border-gray-100 shadow-xl max-w-2xl mx-auto"
+          className="bg-white p-5 sm:p-8 rounded-[1.75rem] sm:rounded-[2.5rem] border border-gray-100 shadow-xl max-w-2xl mx-auto"
         >
-          <h4 className="text-xl font-black text-gray-900 mb-6">Add a Custom Character/Figure</h4>
+          <h4 className="text-lg sm:text-xl font-black text-gray-900 mb-5 sm:mb-6">Add a Custom Character/Figure</h4>
           <form onSubmit={handleAddCustom} className="space-y-4">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div>
@@ -846,7 +852,7 @@ const GiantsComparison = ({ stats, birthDate, currentTime }: GiantsComparisonPro
                   placeholder="e.g. Nicola Tesla, Luke Skywalker"
                   value={customName}
                   onChange={(e) => setCustomName(e.target.value)}
-                  className="w-full px-4 py-3 bg-gray-50 border border-gray-100 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500 text-sm font-bold text-gray-900"
+                  className="w-full px-4 py-3 bg-gray-50 border border-gray-100 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500 text-base sm:text-sm font-bold text-gray-900"
                 />
               </div>
               <div>
@@ -856,7 +862,7 @@ const GiantsComparison = ({ stats, birthDate, currentTime }: GiantsComparisonPro
                     type="button"
                     onClick={() => setCustomIsFictional(false)}
                     className={cn(
-                      "flex-1 py-3 px-4 rounded-xl font-bold text-sm border transition-all",
+                      "flex-1 py-3 px-3 sm:px-4 rounded-xl font-bold text-xs sm:text-sm border transition-all",
                       !customIsFictional 
                         ? "bg-indigo-50 border-indigo-200 text-indigo-700" 
                         : "bg-gray-50 border-gray-100 text-gray-500 hover:bg-gray-100"
@@ -868,7 +874,7 @@ const GiantsComparison = ({ stats, birthDate, currentTime }: GiantsComparisonPro
                     type="button"
                     onClick={() => setCustomIsFictional(true)}
                     className={cn(
-                      "flex-1 py-3 px-4 rounded-xl font-bold text-sm border transition-all",
+                      "flex-1 py-3 px-3 sm:px-4 rounded-xl font-bold text-xs sm:text-sm border transition-all",
                       customIsFictional 
                         ? "bg-indigo-50 border-indigo-200 text-indigo-700" 
                         : "bg-gray-50 border-gray-100 text-gray-500 hover:bg-gray-100"
@@ -887,7 +893,7 @@ const GiantsComparison = ({ stats, birthDate, currentTime }: GiantsComparisonPro
                   type="date"
                   value={customBirth}
                   onChange={(e) => setCustomBirth(e.target.value)}
-                  className="w-full px-4 py-3 bg-gray-50 border border-gray-100 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500 text-sm font-bold text-gray-900"
+                  className="w-full min-w-0 appearance-none px-4 py-3 bg-gray-50 border border-gray-100 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500 text-base sm:text-sm font-bold text-gray-900"
                 />
               </div>
               <div>
@@ -896,7 +902,7 @@ const GiantsComparison = ({ stats, birthDate, currentTime }: GiantsComparisonPro
                   type="date"
                   value={customDeath}
                   onChange={(e) => setCustomDeath(e.target.value)}
-                  className="w-full px-4 py-3 bg-gray-50 border border-gray-100 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500 text-sm font-bold text-gray-900"
+                  className="w-full min-w-0 appearance-none px-4 py-3 bg-gray-50 border border-gray-100 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500 text-base sm:text-sm font-bold text-gray-900"
                 />
               </div>
             </div>
@@ -908,7 +914,7 @@ const GiantsComparison = ({ stats, birthDate, currentTime }: GiantsComparisonPro
                 value={customDesc}
                 onChange={(e) => setCustomDesc(e.target.value)}
                 rows={2}
-                className="w-full px-4 py-3 bg-gray-50 border border-gray-100 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500 text-sm font-bold text-gray-900"
+                className="w-full px-4 py-3 bg-gray-50 border border-gray-100 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500 text-base sm:text-sm font-bold text-gray-900"
               />
             </div>
 
@@ -930,14 +936,14 @@ const GiantsComparison = ({ stats, birthDate, currentTime }: GiantsComparisonPro
       )}
 
       {/* Main Comparison Layout Grid */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8">
         {/* Left column: List of giants */}
-        <div className="lg:col-span-4 bg-white p-6 rounded-[2.5rem] border border-gray-100 shadow-sm flex flex-col justify-between self-start">
+        <div className="lg:col-span-4 bg-white p-5 sm:p-6 rounded-[1.75rem] sm:rounded-[2.5rem] border border-gray-100 shadow-sm flex flex-col justify-between self-start w-full">
           <div>
             <h4 className="text-lg font-black text-gray-900 mb-2">Select Companion</h4>
-            <p className="text-xs text-gray-400 font-bold mb-6">Choose a famous figure or fictional character to compare side-by-side with your stats.</p>
+            <p className="text-xs text-gray-400 font-bold mb-5 sm:mb-6">Choose a famous figure or fictional character to compare side-by-side with your stats.</p>
 
-            <div className="space-y-2.5 max-h-[480px] overflow-y-auto pr-2 no-scrollbar">
+            <div className="space-y-2.5 max-h-[380px] sm:max-h-[480px] overflow-y-auto pr-1 sm:pr-2 no-scrollbar">
               {allFigures.map((fig) => {
                 const isSelected = selectedFigureId === fig.id;
                 const isCustom = fig.id.startsWith('custom_');
@@ -946,21 +952,21 @@ const GiantsComparison = ({ stats, birthDate, currentTime }: GiantsComparisonPro
                     key={fig.id}
                     onClick={() => setSelectedFigureId(fig.id)}
                     className={cn(
-                      "p-4 rounded-2xl border transition-all flex justify-between items-center cursor-pointer group",
+                      "p-3.5 sm:p-4 rounded-2xl border transition-all flex justify-between items-center cursor-pointer group",
                       isSelected
                         ? "bg-indigo-50/50 border-indigo-200 ring-2 ring-indigo-100"
                         : "bg-gray-50 border-gray-50 hover:bg-white hover:border-gray-200"
                     )}
                   >
-                    <div className="flex items-center space-x-3.5">
+                    <div className="flex items-center space-x-3 sm:space-x-3.5 min-w-0">
                       <div className={cn(
-                        "w-10 h-10 rounded-xl flex items-center justify-center transition-transform duration-300 group-hover:scale-110",
+                        "w-10 h-10 rounded-xl flex items-center justify-center shrink-0 transition-transform duration-300 group-hover:scale-110",
                         isSelected ? "bg-white text-indigo-600 shadow-md" : "bg-white border border-gray-100 text-gray-500"
                       )}>
                         {getIcon(fig.iconName)}
                       </div>
-                      <div>
-                        <p className="font-black text-gray-900 text-sm">{fig.name}</p>
+                      <div className="min-w-0">
+                        <p className="font-black text-gray-900 text-sm truncate">{fig.name}</p>
                         <div className="flex items-center gap-1.5 mt-0.5">
                           <span className={cn(
                             "text-[8px] uppercase font-black px-1.5 py-0.5 rounded",
@@ -977,7 +983,7 @@ const GiantsComparison = ({ stats, birthDate, currentTime }: GiantsComparisonPro
                     {isCustom && (
                       <button
                         onClick={(e) => handleRemoveCustom(fig.id, e)}
-                        className="p-1.5 text-gray-400 hover:text-red-500 rounded-lg hover:bg-red-50 transition-colors ml-2 opacity-0 group-hover:opacity-100"
+                        className="p-2 text-gray-400 hover:text-red-500 rounded-lg hover:bg-red-50 transition-colors ml-2 opacity-100 sm:opacity-0 sm:group-hover:opacity-100 shrink-0"
                         title="Delete Custom Companion"
                       >
                         <Trash2 className="w-3.5 h-3.5" />
@@ -992,7 +998,7 @@ const GiantsComparison = ({ stats, birthDate, currentTime }: GiantsComparisonPro
 
         {/* Right column: Comparison details */}
         <div className="lg:col-span-8 space-y-6">
-          <div className="bg-white p-8 rounded-[2.5rem] border border-gray-100 shadow-sm relative overflow-hidden">
+          <div className="bg-white p-5 sm:p-8 rounded-[1.75rem] sm:rounded-[2.5rem] border border-gray-100 shadow-sm relative overflow-hidden">
             {/* Background design elements */}
             <div className="absolute top-0 right-0 -mt-12 -mr-12 w-48 h-48 bg-indigo-50 rounded-full blur-3xl opacity-60" />
             <div className="absolute bottom-0 left-0 -mb-12 -ml-12 w-48 h-48 bg-pink-50 rounded-full blur-3xl opacity-60" />
@@ -1142,16 +1148,16 @@ const GiantsComparison = ({ stats, birthDate, currentTime }: GiantsComparisonPro
           </div>
 
           {/* Achievements Timeline mapping */}
-          <div className="bg-white p-8 rounded-[2.5rem] border border-gray-100 shadow-sm relative overflow-hidden">
-            <h4 className="text-xl font-black text-gray-900 mb-6 flex items-center gap-2">
+          <div className="bg-white p-5 sm:p-8 rounded-[1.75rem] sm:rounded-[2.5rem] border border-gray-100 shadow-sm relative overflow-hidden">
+            <h4 className="text-lg sm:text-xl font-black text-gray-900 mb-6 flex items-center gap-2">
               <Award className="text-indigo-600 w-5 h-5" />
-              Life Milestones & Achievements
+              Life Milestones &amp; Achievements
             </h4>
 
             <div className="relative pl-6 border-l border-indigo-100 space-y-8 py-2">
               {/* User Current Age marker inside the timeline */}
               <div 
-                className="absolute left-0 -translate-x-1/2 flex items-center justify-center h-4.5"
+                className="absolute left-0 -translate-x-1/2 flex items-center justify-center h-4.5 max-w-[90vw]"
                 style={{ 
                   top: `${Math.min(95, Math.max(5, (stats.years / Math.max(80, calculations.figTotalYears)) * 100))}%` 
                 }}
@@ -1693,101 +1699,97 @@ const HomePage = () => {
     <div className="min-h-screen bg-gray-50/50">
 
       {/* Hero Section */}
-      <section className="relative py-16 lg:py-24 overflow-hidden bg-white border-b border-gray-100">
-        <div className="absolute inset-0 -z-10">
-          <div className="absolute top-0 left-1/4 w-96 h-96 bg-indigo-50 rounded-full blur-3xl opacity-60" />
-          <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-violet-50 rounded-full blur-3xl opacity-60" />
+      <section className="relative py-10 sm:py-16 lg:py-24 overflow-hidden bg-white border-b border-gray-100">
+        <div className="absolute inset-0 -z-10 pointer-events-none">
+          <div className="absolute top-0 left-1/4 w-72 sm:w-96 h-72 sm:h-96 bg-indigo-50 rounded-full blur-3xl opacity-60" />
+          <div className="absolute bottom-0 right-1/4 w-72 sm:w-96 h-72 sm:h-96 bg-violet-50 rounded-full blur-3xl opacity-60" />
         </div>
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <motion.div
-            initial={{ opacity: 0, scale: 0.9 }}
-            animate={{ opacity: 1, scale: 1 }}
-            className="inline-flex items-center space-x-2 bg-indigo-50 text-indigo-700 px-4 py-2 rounded-full text-sm font-bold mb-6"
+          <div
+            className="inline-flex items-center space-x-2 bg-indigo-50 text-indigo-700 px-3.5 sm:px-4 py-1.5 sm:py-2 rounded-full text-xs sm:text-sm font-bold mb-5 sm:mb-6"
           >
-            <Sparkles className="w-4 h-4" />
+            <Sparkles className="w-4 h-4 shrink-0" />
             <span>Free Online Life Analytics</span>
-          </motion.div>
+          </div>
           
-          <motion.h1 
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="text-4xl sm:text-5xl lg:text-7xl font-black tracking-tight text-gray-900 mb-5 leading-[1.1]"
+          <h1 
+            className="text-3xl sm:text-5xl lg:text-7xl font-black tracking-tight text-gray-900 mb-4 sm:mb-5 leading-[1.12]"
           >
             Life Stats &amp; <span className="text-indigo-600">Life Expectancy</span> Calculator
-          </motion.h1>
+          </h1>
 
-          <p className="text-base sm:text-lg text-gray-600 font-medium max-w-2xl mx-auto mb-9 leading-relaxed">
+          <p className="text-sm sm:text-lg text-gray-600 font-medium max-w-2xl mx-auto mb-7 sm:mb-9 leading-relaxed">
             Enter your birth date to measure exact days alive, age in seconds, lifetime heartbeats, biological age, and your personal life expectancy timeline.
           </p>
 
           {/* Mode Switcher */}
-          <div className="flex justify-center mb-10 relative z-20">
-            <div className="bg-gray-100 p-1.5 rounded-[1.5rem] flex items-center gap-1.5 border border-gray-200/60 shadow-inner">
+          <div className="flex justify-center mb-8 sm:mb-10 relative z-20">
+            <div className="bg-gray-100 p-1 sm:p-1.5 rounded-[1.25rem] sm:rounded-[1.5rem] flex items-center gap-1 sm:gap-1.5 border border-gray-200/60 shadow-inner w-full max-w-md sm:w-auto">
               <button
+                type="button"
                 onClick={() => {
                   setIsCompareMode(false);
                   setTimeTravelDays(null);
                 }}
                 className={cn(
-                  "px-6 py-3 rounded-2xl font-black text-xs uppercase tracking-wider transition-all flex items-center space-x-2",
+                  "flex-1 sm:flex-initial justify-center px-3 sm:px-6 py-2.5 sm:py-3 rounded-xl sm:rounded-2xl font-black text-[11px] sm:text-xs uppercase tracking-wider transition-all flex items-center space-x-1.5 sm:space-x-2",
                   !isCompareMode 
                     ? "bg-white text-indigo-600 shadow-md shadow-indigo-100/50" 
                     : "text-gray-500 hover:text-gray-900"
                 )}
               >
-                <Clock className="w-4 h-4" />
-                <span>Single Life Tracker</span>
+                <Clock className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
+                <span>Single Tracker</span>
               </button>
               <button
+                type="button"
                 onClick={() => {
                   setIsCompareMode(true);
                   setTimeTravelDays(null);
                 }}
                 className={cn(
-                  "px-6 py-3 rounded-2xl font-black text-xs uppercase tracking-wider transition-all flex items-center space-x-2",
+                  "flex-1 sm:flex-initial justify-center px-3 sm:px-6 py-2.5 sm:py-3 rounded-xl sm:rounded-2xl font-black text-[11px] sm:text-xs uppercase tracking-wider transition-all flex items-center space-x-1.5 sm:space-x-2",
                   isCompareMode 
                     ? "bg-white text-indigo-600 shadow-md shadow-indigo-100/50" 
                     : "text-gray-500 hover:text-gray-900"
                 )}
               >
-                <Users className="w-4 h-4" />
-                <span>Side-by-Side Mode</span>
+                <Users className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
+                <span>Side-by-Side</span>
               </button>
             </div>
           </div>
           
-          <motion.div 
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.2 }}
+          <div 
             className={cn(
-              "mx-auto bg-white p-8 rounded-[2.5rem] shadow-2xl shadow-indigo-100 border border-gray-100 transition-all duration-300 relative z-10",
+              "mx-auto bg-white p-5 sm:p-8 rounded-[1.75rem] sm:rounded-[2.5rem] shadow-2xl shadow-indigo-100 border border-gray-100 transition-all duration-300 relative z-10",
               isCompareMode ? "max-w-4xl" : "max-w-xl"
             )}
           >
             {!isCompareMode ? (
-              <div className="flex flex-col space-y-4">
-                <div className="flex items-center justify-between">
-                  <label className="text-sm font-bold text-gray-700 uppercase tracking-wider">
+              <div className="flex flex-col space-y-3 sm:space-y-4">
+                <div className="flex items-center justify-between gap-2">
+                  <label htmlFor="single-birthdate" className="text-xs sm:text-sm font-bold text-gray-700 uppercase tracking-wider">
                     When were you born?
                   </label>
-                  {error && <span className="text-xs font-bold text-red-500 flex items-center gap-1"><AlertCircle className="w-3 h-3" /> {error}</span>}
+                  {error && <span className="text-xs font-bold text-red-500 flex items-center gap-1"><AlertCircle className="w-3 h-3 shrink-0" /> {error}</span>}
                 </div>
                 <div className="relative group">
-                  <Calendar className="absolute left-5 top-1/2 -translate-y-1/2 text-gray-400 group-focus-within:text-indigo-600 transition-colors w-6 h-6" />
+                  <Calendar className="absolute left-4 sm:left-5 top-1/2 -translate-y-1/2 text-gray-400 group-focus-within:text-indigo-600 transition-colors w-5 h-5 sm:w-6 sm:h-6 pointer-events-none" />
                   <input
+                    id="single-birthdate"
                     type="date"
                     value={birthDate}
                     onChange={handleDateChange}
                     className={cn(
-                      "w-full pl-14 pr-6 py-5 bg-gray-50 border-2 rounded-2xl focus:ring-4 transition-all outline-none text-lg font-bold text-gray-900",
+                      "w-full min-w-0 appearance-none pl-12 sm:pl-14 pr-4 sm:pr-6 py-4 sm:py-5 min-h-[56px] sm:min-h-[64px] bg-gray-50 border-2 rounded-2xl focus:ring-4 transition-all outline-none text-base sm:text-lg font-bold text-gray-900",
                       error ? "border-red-100 focus:ring-red-50" : "border-gray-100 focus:border-indigo-500 focus:ring-indigo-50"
                     )}
                   />
                 </div>
                 {!birthDate && (
-                  <div className="flex items-center justify-center space-x-2 text-gray-400 py-2">
+                  <div className="flex items-center justify-center space-x-2 text-gray-400 py-1.5">
                     <div className="w-2 h-2 bg-gray-300 rounded-full animate-bounce" />
                     <div className="w-2 h-2 bg-gray-300 rounded-full animate-bounce [animation-delay:0.2s]" />
                     <div className="w-2 h-2 bg-gray-300 rounded-full animate-bounce [animation-delay:0.4s]" />
@@ -1795,16 +1797,16 @@ const HomePage = () => {
                 )}
               </div>
             ) : (
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-8 text-left">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8 text-left">
                 {/* Person 1 Input */}
                 <div className="flex flex-col space-y-4">
                   <div className="flex flex-col">
-                    <label className="text-xs font-black text-gray-400 uppercase tracking-wider mb-2">First Person's Name</label>
+                    <label className="text-xs font-black text-gray-400 uppercase tracking-wider mb-2">First Person&apos;s Name</label>
                     <input
                       type="text"
                       value={personName1}
                       onChange={(e) => setPersonName1(e.target.value || 'Person A')}
-                      className="w-full px-5 py-3.5 bg-gray-50 border-2 border-gray-100 rounded-xl font-bold text-gray-900 outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-50 transition-all text-sm"
+                      className="w-full px-4 sm:px-5 py-3.5 bg-gray-50 border-2 border-gray-100 rounded-xl font-bold text-gray-900 outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-50 transition-all text-base sm:text-sm"
                       placeholder="e.g. John"
                     />
                   </div>
@@ -1814,13 +1816,13 @@ const HomePage = () => {
                       {error && <span className="text-xs font-bold text-red-500 flex items-center gap-1"><AlertCircle className="w-3.5 h-3.5" /> {error}</span>}
                     </div>
                     <div className="relative group">
-                      <Calendar className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 group-focus-within:text-indigo-600 transition-colors w-5 h-5" />
+                      <Calendar className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 group-focus-within:text-indigo-600 transition-colors w-5 h-5 pointer-events-none" />
                       <input
                         type="date"
                         value={birthDate}
                         onChange={handleDateChange}
                         className={cn(
-                          "w-full pl-12 pr-4 py-4 bg-gray-50 border-2 rounded-xl focus:ring-4 transition-all outline-none font-bold text-gray-900 text-sm",
+                          "w-full min-w-0 appearance-none pl-12 pr-4 py-3.5 sm:py-4 min-h-[52px] bg-gray-50 border-2 rounded-xl focus:ring-4 transition-all outline-none font-bold text-gray-900 text-base sm:text-sm",
                           error ? "border-red-100 focus:ring-red-50" : "border-gray-100 focus:border-indigo-500 focus:ring-indigo-50"
                         )}
                       />
@@ -1831,12 +1833,12 @@ const HomePage = () => {
                 {/* Person 2 Input */}
                 <div className="flex flex-col space-y-4 border-t md:border-t-0 md:border-l border-gray-100 pt-6 md:pt-0 md:pl-8">
                   <div className="flex flex-col">
-                    <label className="text-xs font-black text-gray-400 uppercase tracking-wider mb-2">Second Person's Name</label>
+                    <label className="text-xs font-black text-gray-400 uppercase tracking-wider mb-2">Second Person&apos;s Name</label>
                     <input
                       type="text"
                       value={personName2}
                       onChange={(e) => setPersonName2(e.target.value || 'Person B')}
-                      className="w-full px-5 py-3.5 bg-gray-50 border-2 border-gray-100 rounded-xl font-bold text-gray-900 outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-50 transition-all text-sm"
+                      className="w-full px-4 sm:px-5 py-3.5 bg-gray-50 border-2 border-gray-100 rounded-xl font-bold text-gray-900 outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-50 transition-all text-base sm:text-sm"
                       placeholder="e.g. Sarah"
                     />
                   </div>
@@ -1846,7 +1848,7 @@ const HomePage = () => {
                       {error2 && <span className="text-xs font-bold text-red-500 flex items-center gap-1"><AlertCircle className="w-3.5 h-3.5" /> {error2}</span>}
                     </div>
                     <div className="relative group">
-                      <Calendar className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 group-focus-within:text-indigo-600 transition-colors w-5 h-5" />
+                      <Calendar className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 group-focus-within:text-indigo-600 transition-colors w-5 h-5 pointer-events-none" />
                       <input
                         type="date"
                         value={birthDate2}
@@ -1856,7 +1858,7 @@ const HomePage = () => {
                           setError2(validateDate(val));
                         }}
                         className={cn(
-                          "w-full pl-12 pr-4 py-4 bg-gray-50 border-2 rounded-xl focus:ring-4 transition-all outline-none font-bold text-gray-900 text-sm",
+                          "w-full min-w-0 appearance-none pl-12 pr-4 py-3.5 sm:py-4 min-h-[52px] bg-gray-50 border-2 rounded-xl focus:ring-4 transition-all outline-none font-bold text-gray-900 text-base sm:text-sm",
                           error2 ? "border-red-100 focus:ring-red-50" : "border-gray-100 focus:border-indigo-500 focus:ring-indigo-50"
                         )}
                       />
@@ -1865,7 +1867,7 @@ const HomePage = () => {
                 </div>
               </div>
             )}
-          </motion.div>
+          </div>
         </div>
       </section>
 
@@ -1876,23 +1878,24 @@ const HomePage = () => {
             initial={{ opacity: 0, y: 40 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 40 }}
-            className="py-12 lg:py-20"
+            className="py-10 sm:py-12 lg:py-20"
           >
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
               {/* Header */}
-              <div className="flex flex-col lg:flex-row lg:items-center justify-between mb-12 gap-8">
+              <div className="flex flex-col lg:flex-row lg:items-center justify-between mb-8 sm:mb-12 gap-5 sm:gap-8">
                 <div>
-                  <h2 className="text-4xl font-black text-gray-900 mb-2">Life Dashboard</h2>
-                  <p className="text-gray-500 font-medium">Real-time analytics of your existence.</p>
+                  <h2 className="text-3xl sm:text-4xl font-black text-gray-900 mb-1.5 sm:mb-2">Life Dashboard</h2>
+                  <p className="text-sm sm:text-base text-gray-500 font-medium">Real-time analytics of your existence.</p>
                 </div>
-                <div className="flex flex-wrap items-center gap-4">
+                <div className="flex flex-wrap items-center gap-3 sm:gap-4">
                   <RealTimeClock />
                   <ShareButton stats={stats} />
                   <button 
+                    type="button"
                     onClick={generateAIInsight}
-                    className="flex items-center space-x-2 bg-indigo-600 text-white px-6 py-3 rounded-full font-bold hover:bg-indigo-700 transition-all shadow-lg shadow-indigo-200"
+                    className="flex items-center space-x-2 bg-indigo-600 text-white px-4 sm:px-6 py-2.5 sm:py-3 rounded-full text-sm sm:text-base font-bold hover:bg-indigo-700 transition-all shadow-lg shadow-indigo-200"
                   >
-                    <TrendingUp className="w-5 h-5" />
+                    <TrendingUp className="w-4 h-4 sm:w-5 sm:h-5" />
                     <span>Personal Life Summary</span>
                   </button>
                 </div>
@@ -1903,16 +1906,16 @@ const HomePage = () => {
                 <motion.div 
                   initial={{ opacity: 0, scale: 0.95 }}
                   animate={{ opacity: 1, scale: 1 }}
-                  className="mb-12 bg-gradient-to-r from-indigo-600 to-violet-600 p-8 rounded-[2rem] text-white shadow-xl relative overflow-hidden"
+                  className="mb-8 sm:mb-12 bg-gradient-to-r from-indigo-600 to-violet-600 p-5 sm:p-8 rounded-[1.5rem] sm:rounded-[2rem] text-white shadow-xl relative overflow-hidden"
                 >
-                  <TrendingUp className="absolute top-4 right-4 w-12 h-12 opacity-20" />
-                  <div className="flex items-start space-x-6 relative z-10">
-                    <div className="w-12 h-12 bg-white/20 rounded-2xl flex items-center justify-center shrink-0">
-                      <TrendingUp className="w-6 h-6" />
+                  <TrendingUp className="absolute top-4 right-4 w-10 h-10 sm:w-12 sm:h-12 opacity-20" />
+                  <div className="flex items-start space-x-4 sm:space-x-6 relative z-10">
+                    <div className="w-10 h-10 sm:w-12 sm:h-12 bg-white/20 rounded-xl sm:rounded-2xl flex items-center justify-center shrink-0">
+                      <TrendingUp className="w-5 h-5 sm:w-6 sm:h-6" />
                     </div>
                     <div>
-                      <h3 className="text-xl font-bold mb-2">Personal Life Summary</h3>
-                      <p className="text-indigo-50 leading-relaxed">{aiInsight}</p>
+                      <h3 className="text-lg sm:text-xl font-bold mb-2">Personal Life Summary</h3>
+                      <p className="text-sm sm:text-base text-indigo-50 leading-relaxed">{aiInsight}</p>
                     </div>
                   </div>
                 </motion.div>
@@ -1920,7 +1923,7 @@ const HomePage = () => {
 
               {/* Horizontal Timeline Slider */}
               <div className={cn(
-                "mb-12 p-8 rounded-[2rem] border transition-all duration-300 relative overflow-hidden",
+                "mb-8 sm:mb-12 p-5 sm:p-8 rounded-[1.5rem] sm:rounded-[2rem] border transition-all duration-300 relative overflow-hidden",
                 timeTravelDays !== null 
                   ? "bg-gradient-to-br from-amber-50/75 to-orange-50/30 border-amber-200/60 shadow-lg shadow-amber-100/20" 
                   : "bg-white border-gray-100 shadow-sm hover:shadow-md"
@@ -1930,18 +1933,18 @@ const HomePage = () => {
                   <div className="absolute top-0 right-0 w-32 h-32 bg-amber-200/20 rounded-full blur-2xl pointer-events-none animate-pulse" />
                 )}
 
-                <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-8 relative z-10">
-                  <div className="flex items-start space-x-4">
+                <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 sm:gap-6 mb-6 sm:mb-8 relative z-10">
+                  <div className="flex items-start space-x-3.5 sm:space-x-4">
                     <div className={cn(
-                      "w-12 h-12 rounded-2xl flex items-center justify-center transition-all shadow-sm shrink-0",
+                      "w-11 h-11 sm:w-12 sm:h-12 rounded-2xl flex items-center justify-center transition-all shadow-sm shrink-0",
                       timeTravelDays !== null 
                         ? "bg-amber-500 text-white animate-pulse" 
                         : "bg-indigo-50 text-indigo-600"
                     )}>
-                      <History className="w-6 h-6" />
+                      <History className="w-5 h-5 sm:w-6 sm:h-6" />
                     </div>
                     <div>
-                      <h3 className="font-black text-gray-900 text-xl flex flex-wrap items-center gap-2">
+                      <h3 className="font-black text-gray-900 text-lg sm:text-xl flex flex-wrap items-center gap-2">
                         <span>Journey Back in Time</span>
                         {timeTravelDays !== null ? (
                           <span className="inline-flex items-center bg-amber-100 text-amber-800 text-[10px] font-black uppercase px-2.5 py-0.5 rounded-full tracking-wider border border-amber-200/50">
@@ -1953,7 +1956,7 @@ const HomePage = () => {
                           </span>
                         )}
                       </h3>
-                      <p className="text-sm text-gray-500 font-medium mt-1">
+                      <p className="text-xs sm:text-sm text-gray-500 font-medium mt-1">
                         {timeTravelDays !== null ? (
                           <>
                             Currently viewing stats at age <span className="font-extrabold text-amber-700">{stats.years} years, {stats.months} months, and {stats.days} days</span>.
@@ -1967,11 +1970,12 @@ const HomePage = () => {
 
                   <div className="flex flex-col items-start md:items-end shrink-0">
                     {timeTravelDays !== null ? (
-                      <div className="flex items-center gap-3">
+                      <div className="flex flex-wrap items-center gap-2.5 sm:gap-3">
                         <span className="text-xs font-bold text-amber-600 bg-amber-50 border border-amber-100 px-3 py-1.5 rounded-xl">
                           {selectedTimeTravelDate?.toLocaleDateString([], { year: 'numeric', month: 'long', day: 'numeric' })}
                         </span>
                         <button
+                          type="button"
                           onClick={() => setTimeTravelDays(null)}
                           className="flex items-center space-x-1.5 bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 rounded-xl font-bold text-xs shadow-md transition-all active:scale-95"
                         >
@@ -2018,7 +2022,7 @@ const HomePage = () => {
                         <span className="text-gray-900 font-extrabold">Born</span>
                         <span>Day 0</span>
                       </div>
-                      <div className="flex flex-col items-center">
+                      <div className="hidden sm:flex flex-col items-center">
                         <span>Childhood</span>
                         <span>~5-10y</span>
                       </div>
@@ -2027,7 +2031,7 @@ const HomePage = () => {
                         <span>~13-19y</span>
                       </div>
                       {actualDaysLived > 25 * 365.25 && (
-                        <div className="flex flex-col items-center">
+                        <div className="hidden sm:flex flex-col items-center">
                           <span>Twenties</span>
                           <span>~20-29y</span>
                         </div>
@@ -2091,32 +2095,19 @@ const HomePage = () => {
               </div>
 
               {/* Top Level Visuals */}
-              <div className="grid grid-cols-1 lg:grid-cols-4 gap-8 mb-12">
-                <div className="lg:col-span-1 bg-white p-8 rounded-[2rem] border border-gray-100 shadow-sm flex flex-col items-center justify-center">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8 mb-8 sm:mb-12">
+                <div className="lg:col-span-1 bg-white p-6 sm:p-8 rounded-[1.5rem] sm:rounded-[2rem] border border-gray-100 shadow-sm flex flex-col items-center justify-center">
                   <LifeBattery percentage={stats.percentCompleted} />
                 </div>
-                <div className="lg:col-span-1 bg-white p-8 rounded-[2rem] border border-gray-100 shadow-sm flex flex-col items-center justify-center">
+                <div className="lg:col-span-1 bg-white p-6 sm:p-8 rounded-[1.5rem] sm:rounded-[2rem] border border-gray-100 shadow-sm flex flex-col items-center justify-center">
                   <LifeClock24h age={stats.years} />
                 </div>
-                <div className="lg:col-span-2 bg-white p-8 rounded-[2rem] border border-gray-100 shadow-sm">
+                <div className="sm:col-span-2 lg:col-span-2 bg-white p-6 sm:p-8 rounded-[1.5rem] sm:rounded-[2rem] border border-gray-100 shadow-sm">
                   <h3 className="text-sm font-bold text-gray-400 uppercase tracking-widest mb-6">Life Progress Chart</h3>
                   <div className="h-48">
-                    <ResponsiveContainer width="100%" height="100%">
-                      <PieChart>
-                        <Pie
-                          data={chartData}
-                          innerRadius={60}
-                          outerRadius={80}
-                          paddingAngle={5}
-                          dataKey="value"
-                        >
-                          {chartData.map((entry, index) => (
-                            <Cell key={`cell-${index}`} fill={entry.fill} />
-                          ))}
-                        </Pie>
-                        <Tooltip />
-                      </PieChart>
-                    </ResponsiveContainer>
+                    <Suspense fallback={<div className="h-full w-full bg-gray-100/70 rounded-2xl animate-pulse" />}>
+                      <LifeProgressPieChart data={chartData} />
+                    </Suspense>
                   </div>
                   <div className="flex justify-center space-x-8 mt-4">
                     <div className="flex items-center space-x-2">
@@ -2132,7 +2123,7 @@ const HomePage = () => {
               </div>
 
               {/* Tabs */}
-              <div className="flex overflow-x-auto pb-4 mb-8 space-x-4 no-scrollbar">
+              <div className="flex overflow-x-auto pb-4 mb-6 sm:mb-8 gap-2.5 sm:gap-4 no-scrollbar">
                 {[
                   { id: 'overview', label: 'Overview', icon: Globe },
                   { id: 'giants', label: 'Time Companions', icon: Users },
@@ -2143,9 +2134,10 @@ const HomePage = () => {
                 ].map((tab) => (
                   <button
                     key={tab.id}
+                    type="button"
                     onClick={() => setActiveTab(tab.id)}
                     className={cn(
-                      "flex items-center space-x-2 px-6 py-3 rounded-full font-bold transition-all whitespace-nowrap border",
+                      "flex items-center space-x-2 px-4 sm:px-6 py-2.5 sm:py-3 rounded-full text-xs sm:text-sm font-bold transition-all whitespace-nowrap border shrink-0",
                       activeTab === tab.id 
                         ? "bg-indigo-600 text-white border-indigo-600 shadow-lg shadow-indigo-100" 
                         : "bg-white text-gray-500 border-gray-100 hover:border-indigo-200"
@@ -2162,7 +2154,7 @@ const HomePage = () => {
                 key={activeTab}
                 initial={{ opacity: 0, x: 20 }}
                 animate={{ opacity: 1, x: 0 }}
-                className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6"
+                className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6"
               >
                 {activeTab === 'overview' && (
                   <>
@@ -2172,18 +2164,12 @@ const HomePage = () => {
                     <StatCard icon={Users} label="Time with Parents" value={`${Math.round(stats.timeWithParentsPercent)}%`} subValue="Cumulative lifetime total" color="bg-rose-500" />
                     <StatCard icon={Sun} label="Next Birthday" value={`${stats.nextBirthdayDays} days`} subValue="Until your next cycle" color="bg-orange-500" />
                     <StatCard icon={Moon} label="Weekends Left" value={stats.weekendsLeft.toLocaleString()} subValue="Make them count" color="bg-blue-600" />
-                    <div className="md:col-span-2 bg-white p-8 rounded-[2rem] border border-gray-100 shadow-sm">
+                    <div className="sm:col-span-2 bg-white p-6 sm:p-8 rounded-[1.5rem] sm:rounded-[2rem] border border-gray-100 shadow-sm">
                       <h3 className="text-sm font-bold text-gray-400 uppercase tracking-widest mb-6">Lifetime Time Allocation (Hours)</h3>
                       <div className="h-48">
-                        <ResponsiveContainer width="100%" height="100%">
-                          <BarChart data={timeBreakdownData}>
-                            <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#f3f4f6" />
-                            <XAxis dataKey="name" axisLine={false} tickLine={false} tick={{ fontSize: 12, fontWeight: 'bold', fill: '#9ca3af' }} />
-                            <YAxis hide />
-                            <Tooltip cursor={{ fill: 'transparent' }} contentStyle={{ borderRadius: '12px', border: 'none', boxShadow: '0 10px 15px -3px rgb(0 0 0 / 0.1)' }} />
-                            <Bar dataKey="hours" radius={[8, 8, 0, 0]} />
-                          </BarChart>
-                        </ResponsiveContainer>
+                        <Suspense fallback={<div className="h-full w-full bg-gray-100/70 rounded-2xl animate-pulse" />}>
+                          <TimeAllocationBarChart data={timeBreakdownData} />
+                        </Suspense>
                       </div>
                     </div>
                   </>
@@ -2208,13 +2194,13 @@ const HomePage = () => {
                     <StatCard icon={TrendingUp} label="Scrolled" value={`${stats.scrolledKm.toFixed(1)} km`} subValue="Distance on screen" color="bg-indigo-500" />
                     <StatCard icon={MessageSquare} label="Notifications" value={stats.notificationsReceived.toLocaleString()} color="bg-amber-500" />
                     <StatCard icon={BookOpen} label="Words Typed" value={stats.wordsTyped.toLocaleString()} color="bg-violet-600" />
-                    <div className="md:col-span-4 bg-indigo-50 p-8 rounded-[2rem] border border-indigo-100 flex items-center space-x-6">
-                      <div className="w-16 h-16 bg-white rounded-2xl flex items-center justify-center shadow-sm">
-                        <Monitor className="text-indigo-600 w-8 h-8" />
+                    <div className="sm:col-span-2 lg:col-span-4 bg-indigo-50 p-6 sm:p-8 rounded-[1.5rem] sm:rounded-[2rem] border border-indigo-100 flex flex-col sm:flex-row items-start sm:items-center gap-4 sm:gap-6">
+                      <div className="w-14 h-14 sm:w-16 sm:h-16 bg-white rounded-2xl flex items-center justify-center shadow-sm shrink-0">
+                        <Monitor className="text-indigo-600 w-7 h-7 sm:w-8 sm:h-8" />
                       </div>
                       <div>
                         <h4 className="text-lg font-bold text-indigo-900">Digital Impact</h4>
-                        <p className="text-indigo-700">You've spent approximately <span className="font-black">{(stats.phoneTimeHours / stats.totalHours * 100).toFixed(1)}%</span> of your waking life looking at a phone screen.</p>
+                        <p className="text-sm sm:text-base text-indigo-700">You&apos;ve spent approximately <span className="font-black">{(stats.phoneTimeHours / stats.totalHours * 100).toFixed(1)}%</span> of your waking life looking at a phone screen.</p>
                       </div>
                     </div>
                   </>
@@ -2241,32 +2227,34 @@ const HomePage = () => {
 
                 {activeTab === 'money' && (
                   <div className="col-span-full space-y-8 w-full">
-                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 w-full">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 w-full">
                       <StatCard icon={DollarSign} label="Money Earned" value={`$${stats.moneyEarned.toLocaleString()}`} subValue="Lifetime estimate" color="bg-green-600" />
                       <StatCard icon={Clock} label="Hourly Life Value" value={`$${stats.hourlyValue}/hr`} color="bg-indigo-600" />
                       <StatCard icon={Briefcase} label="Work Hours" value={Math.round(stats.totalHours * 0.2).toLocaleString()} color="bg-blue-700" />
                       <StatCard icon={TrendingUp} label="Earning Projection" value={`$${(stats.moneyEarned * 2.5).toLocaleString()}`} subValue="By age 65" color="bg-emerald-500" />
                     </div>
-                    <CustomEarningsCalculator />
+                    <Suspense fallback={<div className="h-96 bg-white rounded-[2.5rem] border border-gray-100 animate-pulse" />}>
+                      <CustomEarningsCalculator />
+                    </Suspense>
                   </div>
                 )}
               </motion.div>
 
               {/* Personal Milestones */}
-              <div className="mt-20 border-t border-gray-100 pt-16">
+              <div className="mt-14 sm:mt-20 border-t border-gray-100 pt-12 sm:pt-16">
                 <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-8 gap-4">
                   <div>
-                    <h3 className="text-3xl font-black text-gray-900 mb-2 flex items-center gap-3">
-                      <Award className="text-indigo-600 w-8 h-8" />
-                      Personal Milestones
+                    <h3 className="text-2xl sm:text-3xl font-black text-gray-900 mb-2 flex items-center gap-3">
+                      <Award className="text-indigo-600 w-7 h-7 sm:w-8 sm:h-8 shrink-0" />
+                      <span>Personal Milestones</span>
                     </h3>
-                    <p className="text-gray-500 font-medium">Input custom target dates and view real-time countdown progress.</p>
+                    <p className="text-sm sm:text-base text-gray-500 font-medium">Input custom target dates and view real-time countdown progress.</p>
                   </div>
                 </div>
 
-                <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 sm:gap-8">
                   {/* Left Form Column */}
-                  <div className="bg-white p-8 rounded-[2rem] border border-gray-100 shadow-sm self-start">
+                  <div className="bg-white p-6 sm:p-8 rounded-[1.75rem] sm:rounded-[2rem] border border-gray-100 shadow-sm self-start">
                     <h4 className="text-lg font-black text-gray-900 mb-4">Add Custom Milestone</h4>
                     <form onSubmit={handleAddMilestone} className="space-y-4">
                       <div>
@@ -2278,7 +2266,7 @@ const HomePage = () => {
                           placeholder="e.g. Retirement, Trip to Space"
                           value={newMilestoneName}
                           onChange={(e) => setNewMilestoneName(e.target.value)}
-                          className="w-full px-4 py-3 bg-gray-50 border border-gray-100 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500 text-sm font-bold text-gray-900"
+                          className="w-full px-4 py-3 bg-gray-50 border border-gray-100 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500 text-base sm:text-sm font-bold text-gray-900"
                         />
                       </div>
                       <div>
@@ -2289,7 +2277,7 @@ const HomePage = () => {
                           type="date"
                           value={newMilestoneDate}
                           onChange={(e) => setNewMilestoneDate(e.target.value)}
-                          className="w-full px-4 py-3 bg-gray-50 border border-gray-100 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500 text-sm font-bold text-gray-900"
+                          className="w-full min-w-0 appearance-none px-4 py-3 bg-gray-50 border border-gray-100 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500 text-base sm:text-sm font-bold text-gray-900"
                         />
                       </div>
                       {milestoneError && (
@@ -2425,9 +2413,9 @@ const HomePage = () => {
                   </div>
                 )}
 
-                <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8">
                   {/* Left column: saved snapshots list */}
-                  <div className="lg:col-span-4 bg-white p-8 rounded-[2rem] border border-gray-100 shadow-sm flex flex-col justify-between self-start">
+                  <div className="lg:col-span-4 bg-white p-6 sm:p-8 rounded-[1.75rem] sm:rounded-[2rem] border border-gray-100 shadow-sm flex flex-col justify-between self-start">
                     <div>
                       <h4 className="text-lg font-black text-gray-900 mb-2">Saved Snapshots</h4>
                       <p className="text-xs text-gray-400 font-bold mb-6">Capture stats periodically (e.g., weekly or monthly) to analyze personal growth.</p>
@@ -2435,10 +2423,10 @@ const HomePage = () => {
                       {snapshots.length === 0 ? (
                         <div className="bg-gray-50 rounded-2xl p-6 text-center border-2 border-dashed border-gray-100">
                           <History className="text-gray-300 w-10 h-10 mx-auto mb-2" />
-                          <p className="text-xs text-gray-500 font-bold">No snapshots saved yet. Click "Save Current Stats Snapshot" to record your first timeline point!</p>
+                          <p className="text-xs text-gray-500 font-bold">No snapshots saved yet. Click &quot;Save Current Stats Snapshot&quot; to record your first timeline point!</p>
                         </div>
                       ) : (
-                        <div className="space-y-3 max-h-[350px] overflow-y-auto pr-2 no-scrollbar">
+                        <div className="space-y-3 max-h-[350px] overflow-y-auto pr-1 sm:pr-2 no-scrollbar">
                           {snapshots.map((snap) => {
                             const isSelected = activeCompareId === snap.id;
                             const savedDate = new Date(snap.savedAt);
@@ -2446,22 +2434,23 @@ const HomePage = () => {
                               <div
                                 key={snap.id}
                                 className={cn(
-                                  "p-4 rounded-2xl border transition-all flex justify-between items-center",
+                                  "p-3.5 sm:p-4 rounded-2xl border transition-all flex flex-wrap justify-between items-center gap-3",
                                   isSelected 
                                     ? "bg-indigo-50/50 border-indigo-200 ring-2 ring-indigo-100" 
                                     : "bg-gray-50 border-gray-100 hover:border-gray-200"
                                 )}
                               >
-                                <div className="cursor-pointer flex-grow" onClick={() => setActiveCompareId(snap.id)}>
+                                <div className="cursor-pointer flex-grow min-w-0" onClick={() => setActiveCompareId(snap.id)}>
                                   <p className="font-black text-gray-900 text-sm">
                                     {savedDate.toLocaleDateString([], { month: 'short', day: 'numeric', year: 'numeric' })}
                                   </p>
-                                  <p className="text-[10px] text-indigo-600 font-bold">
+                                  <p className="text-[10px] text-indigo-600 font-bold truncate">
                                     {savedDate.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })} • {snap.stats.totalDays.toLocaleString()} Days Alive
                                   </p>
                                 </div>
-                                <div className="flex items-center space-x-2">
+                                <div className="flex items-center space-x-2 shrink-0">
                                   <button
+                                    type="button"
                                     onClick={() => setActiveCompareId(isSelected ? null : snap.id)}
                                     className={cn(
                                       "px-3 py-1.5 rounded-lg text-xs font-black transition-all",
@@ -2473,6 +2462,7 @@ const HomePage = () => {
                                     {isSelected ? 'Selected' : 'Compare'}
                                   </button>
                                   <button
+                                    type="button"
                                     onClick={() => handleRemoveSnapshot(snap.id)}
                                     className="p-1.5 text-gray-400 hover:text-red-500 rounded-lg hover:bg-red-50 transition-colors"
                                     title="Delete Snapshot"
@@ -2500,83 +2490,83 @@ const HomePage = () => {
                       const savedTime = new Date(snap.savedAt).toLocaleDateString([], { year: 'numeric', month: 'long', day: 'numeric' }) + " at " + new Date(snap.savedAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
 
                       return (
-                        <div className="bg-white p-8 rounded-[2rem] border border-gray-100 shadow-sm">
-                          <div className="border-b border-gray-50 pb-6 mb-6">
+                        <div className="bg-white p-5 sm:p-8 rounded-[1.75rem] sm:rounded-[2rem] border border-gray-100 shadow-sm">
+                          <div className="border-b border-gray-50 pb-5 sm:pb-6 mb-5 sm:mb-6">
                             <span className="bg-indigo-100 text-indigo-700 px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-widest mb-2 inline-block">
                               Live Comparison Active
                             </span>
-                            <h4 className="text-xl font-black text-gray-900 leading-tight">
+                            <h4 className="text-lg sm:text-xl font-black text-gray-900 leading-tight">
                               Growth Trends Since Your Snapshot
                             </h4>
                             <p className="text-xs text-gray-400 font-bold mt-1">
-                              Comparing live stats against snapshot taken on <span className="text-indigo-600">{savedTime}</span>. Watch your life's rhythms increase in real-time.
+                              Comparing live stats against snapshot taken on <span className="text-indigo-600">{savedTime}</span>. Watch your life&apos;s rhythms increase in real-time.
                             </p>
                           </div>
 
-                          <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-                            <div className="bg-gray-50 p-4 rounded-2xl relative overflow-hidden">
+                          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4">
+                            <div className="bg-gray-50 p-3.5 sm:p-4 rounded-2xl relative overflow-hidden">
                               <span className="text-xs font-black text-gray-400 uppercase tracking-widest block mb-1">Time Elapsed</span>
-                              <p className="text-lg font-black text-gray-900 tabular-nums">+{deltas.deltaDays}d {deltas.deltaHours % 24}h {deltas.deltaMinutes % 60}m</p>
+                              <p className="text-base sm:text-lg font-black text-gray-900 tabular-nums">+{deltas.deltaDays}d {deltas.deltaHours % 24}h {deltas.deltaMinutes % 60}m</p>
                               <p className="text-[10px] font-mono text-indigo-600 mt-1">+{deltas.deltaSeconds.toLocaleString()} seconds</p>
                             </div>
 
-                            <div className="bg-gray-50 p-4 rounded-2xl">
+                            <div className="bg-gray-50 p-3.5 sm:p-4 rounded-2xl">
                               <span className="text-xs font-black text-gray-400 uppercase tracking-widest block mb-1">Heartbeats</span>
-                              <p className="text-lg font-black text-red-500 tabular-nums">+{deltas.deltaHeartbeats.toLocaleString()}</p>
+                              <p className="text-base sm:text-lg font-black text-red-500 tabular-nums break-words">+{deltas.deltaHeartbeats.toLocaleString()}</p>
                               <p className="text-[10px] font-bold text-gray-400">Biological engine pumps</p>
                             </div>
 
-                            <div className="bg-gray-50 p-4 rounded-2xl">
+                            <div className="bg-gray-50 p-3.5 sm:p-4 rounded-2xl">
                               <span className="text-xs font-black text-gray-400 uppercase tracking-widest block mb-1">Breaths taken</span>
-                              <p className="text-lg font-black text-blue-500 tabular-nums">+{deltas.deltaBreaths.toLocaleString()}</p>
+                              <p className="text-base sm:text-lg font-black text-blue-500 tabular-nums break-words">+{deltas.deltaBreaths.toLocaleString()}</p>
                               <p className="text-[10px] font-bold text-gray-400">Oxygen molecules</p>
                             </div>
 
-                            <div className="bg-gray-50 p-4 rounded-2xl">
+                            <div className="bg-gray-50 p-3.5 sm:p-4 rounded-2xl">
                               <span className="text-xs font-black text-gray-400 uppercase tracking-widest block mb-1">Screen Time</span>
-                              <p className="text-lg font-black text-pink-500 tabular-nums">+{deltas.deltaPhone.toFixed(1)} hrs</p>
+                              <p className="text-base sm:text-lg font-black text-pink-500 tabular-nums">+{deltas.deltaPhone.toFixed(1)} hrs</p>
                               <p className="text-[10px] font-bold text-gray-400">~{(deltas.deltaScroll).toFixed(2)} km scrolled</p>
                             </div>
 
-                            <div className="bg-gray-50 p-4 rounded-2xl">
+                            <div className="bg-gray-50 p-3.5 sm:p-4 rounded-2xl">
                               <span className="text-xs font-black text-gray-400 uppercase tracking-widest block mb-1">Sleep Obtained</span>
-                              <p className="text-lg font-black text-indigo-900 tabular-nums">+{deltas.deltaSleep.toFixed(1)} hrs</p>
+                              <p className="text-base sm:text-lg font-black text-indigo-900 tabular-nums">+{deltas.deltaSleep.toFixed(1)} hrs</p>
                               <p className="text-[10px] font-bold text-gray-400">Cellular restoration</p>
                             </div>
 
-                            <div className="bg-gray-50 p-4 rounded-2xl">
+                            <div className="bg-gray-50 p-3.5 sm:p-4 rounded-2xl">
                               <span className="text-xs font-black text-gray-400 uppercase tracking-widest block mb-1">Hydration</span>
-                              <p className="text-lg font-black text-cyan-500 tabular-nums">+{deltas.deltaWater.toFixed(1)} L</p>
+                              <p className="text-base sm:text-lg font-black text-cyan-500 tabular-nums">+{deltas.deltaWater.toFixed(1)} L</p>
                               <p className="text-[10px] font-bold text-gray-400">Liters consumed</p>
                             </div>
 
-                            <div className="bg-gray-50 p-4 rounded-2xl">
+                            <div className="bg-gray-50 p-3.5 sm:p-4 rounded-2xl">
                               <span className="text-xs font-black text-gray-400 uppercase tracking-widest block mb-1">Meals Eaten</span>
-                              <p className="text-lg font-black text-orange-600 tabular-nums">+{deltas.deltaMeals.toLocaleString()}</p>
+                              <p className="text-base sm:text-lg font-black text-orange-600 tabular-nums">+{deltas.deltaMeals.toLocaleString()}</p>
                               <p className="text-[10px] font-bold text-gray-400">Portions of energy</p>
                             </div>
 
-                            <div className="bg-gray-50 p-4 rounded-2xl">
+                            <div className="bg-gray-50 p-3.5 sm:p-4 rounded-2xl">
                               <span className="text-xs font-black text-gray-400 uppercase tracking-widest block mb-1">Steps Walked</span>
-                              <p className="text-lg font-black text-emerald-600 tabular-nums">+{deltas.deltaSteps.toLocaleString()}</p>
+                              <p className="text-base sm:text-lg font-black text-emerald-600 tabular-nums break-words">+{deltas.deltaSteps.toLocaleString()}</p>
                               <p className="text-[10px] font-bold text-gray-400">Steps taken</p>
                             </div>
                           </div>
                         </div>
                       );
                     })() : (
-                      <div className="bg-gray-50/50 rounded-[2rem] border-2 border-dashed border-gray-200 p-12 text-center">
+                      <div className="bg-gray-50/50 rounded-[1.75rem] sm:rounded-[2rem] border-2 border-dashed border-gray-200 p-8 sm:p-12 text-center">
                         <History className="text-gray-300 w-12 h-12 mx-auto mb-4" />
                         <h4 className="font-bold text-gray-900 text-lg mb-2">Select Snapshot to Compare</h4>
                         <p className="text-gray-500 font-medium max-w-md mx-auto text-sm">
-                          Click "Compare" on any of your saved snapshots to calculate real-time growth delta and analyze specific biological, digital, and activity trends.
+                          Click &quot;Compare&quot; on any of your saved snapshots to calculate real-time growth delta and analyze specific biological, digital, and activity trends.
                         </p>
                       </div>
                     )}
 
                     {/* Historical Trend Charts */}
                     {snapshots.length >= 2 && (
-                      <div className="bg-white p-8 rounded-[2rem] border border-gray-100 shadow-sm">
+                      <div className="bg-white p-5 sm:p-8 rounded-[1.75rem] sm:rounded-[2rem] border border-gray-100 shadow-sm">
                         <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-6 gap-4">
                           <div>
                             <h4 className="text-lg font-black text-gray-900">Historical Snapshot Timeline</h4>
@@ -2586,6 +2576,7 @@ const HomePage = () => {
                             {['Days Lived', 'Heartbeats (M)', 'Screen Time (hrs)', 'Steps Walked'].map((m) => (
                               <button
                                 key={m}
+                                type="button"
                                 onClick={() => setSnapshotMetric(m)}
                                 className={cn(
                                   "px-3 py-1 rounded-full text-xs font-black border transition-all",
@@ -2601,21 +2592,9 @@ const HomePage = () => {
                         </div>
 
                         <div className="h-56">
-                          <ResponsiveContainer width="100%" height="100%">
-                            <AreaChart data={snapshotChartData}>
-                              <defs>
-                                <linearGradient id="colorMetric" x1="0" y1="0" x2="0" y2="1">
-                                  <stop offset="5%" stopColor="#4f46e5" stopOpacity={0.2}/>
-                                  <stop offset="95%" stopColor="#4f46e5" stopOpacity={0}/>
-                                </linearGradient>
-                              </defs>
-                              <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#f3f4f6" />
-                              <XAxis dataKey="date" axisLine={false} tickLine={false} tick={{ fontSize: 10, fontWeight: 'bold', fill: '#9ca3af' }} />
-                              <YAxis hide domain={['auto', 'auto']} />
-                              <Tooltip contentStyle={{ borderRadius: '12px', border: 'none', boxShadow: '0 10px 15px -3px rgb(0 0 0 / 0.1)' }} />
-                              <Area type="monotone" dataKey={snapshotMetric} stroke="#4f46e5" strokeWidth={3} fillOpacity={1} fill="url(#colorMetric)" />
-                            </AreaChart>
-                          </ResponsiveContainer>
+                          <Suspense fallback={<div className="h-full w-full bg-gray-100/70 rounded-2xl animate-pulse" />}>
+                            <SnapshotAreaChart data={snapshotChartData} dataKey={snapshotMetric} />
+                          </Suspense>
                         </div>
                       </div>
                     )}
@@ -2748,20 +2727,21 @@ const HomePage = () => {
               </div>
 
               {/* Comparative Timeline Analysis */}
-              <div className="bg-indigo-50/50 rounded-[3rem] p-10 border border-indigo-100/60 mb-12">
-                <div className="flex flex-col md:flex-row items-start md:items-center justify-between mb-8 gap-4">
+              <div className="bg-indigo-50/50 rounded-[1.75rem] sm:rounded-[3rem] p-6 sm:p-10 border border-indigo-100/60 mb-8 sm:mb-12">
+                <div className="flex flex-col md:flex-row items-start md:items-center justify-between mb-6 sm:mb-8 gap-4">
                   <div>
-                    <h3 className="text-2xl font-black text-indigo-900 flex items-center gap-2">
-                      <TrendingUp className="w-6 h-6 text-indigo-600" />
-                      Comparative Timeline Analysis
+                    <h3 className="text-xl sm:text-2xl font-black text-indigo-900 flex items-center gap-2">
+                      <TrendingUp className="w-6 h-6 text-indigo-600 shrink-0" />
+                      <span>Comparative Timeline Analysis</span>
                     </h3>
-                    <p className="text-sm text-indigo-600/80 font-bold mt-1">
+                    <p className="text-xs sm:text-sm text-indigo-600/80 font-bold mt-1">
                       Summarize how your chronological and daily-routine figures compare side-by-side.
                     </p>
                   </div>
                   <button
+                    type="button"
                     onClick={generateComparativeAIInsight}
-                    className="flex items-center space-x-2 bg-indigo-600 text-white px-6 py-3 rounded-full font-bold hover:bg-indigo-700 transition-all shadow-lg shadow-indigo-100"
+                    className="flex items-center space-x-2 bg-indigo-600 text-white px-5 sm:px-6 py-2.5 sm:py-3 rounded-full text-sm font-bold hover:bg-indigo-700 transition-all shadow-lg shadow-indigo-100 shrink-0"
                   >
                     <History className="w-4 h-4" />
                     <span>Summarize Comparison</span>
@@ -2772,9 +2752,9 @@ const HomePage = () => {
                   <motion.div
                     initial={{ opacity: 0, y: 10 }}
                     animate={{ opacity: 1, y: 0 }}
-                    className="bg-white p-8 rounded-3xl border border-indigo-100/40 shadow-sm text-gray-700 font-medium leading-relaxed"
+                    className="bg-white p-5 sm:p-8 rounded-2xl sm:rounded-3xl border border-indigo-100/40 shadow-sm text-gray-700 font-medium leading-relaxed"
                   >
-                    <p className="whitespace-pre-line text-lg">{aiCompareInsight}</p>
+                    <p className="whitespace-pre-line text-base sm:text-lg">{aiCompareInsight}</p>
                   </motion.div>
                 ) : (
                   <div className="text-center py-6 text-indigo-400 font-bold text-sm">
@@ -2784,19 +2764,19 @@ const HomePage = () => {
               </div>
 
               {/* Deep-Dive Comparative Table */}
-              <div className="bg-white rounded-[2.5rem] border border-gray-100 shadow-sm overflow-hidden mb-12">
-                <div className="px-8 py-6 bg-gray-50 border-b border-gray-100">
-                  <h3 className="text-xl font-black text-gray-900">Statistical Breakdown</h3>
+              <div className="bg-white rounded-[1.75rem] sm:rounded-[2.5rem] border border-gray-100 shadow-sm overflow-hidden mb-8 sm:mb-12">
+                <div className="px-5 sm:px-8 py-5 sm:py-6 bg-gray-50 border-b border-gray-100">
+                  <h3 className="text-lg sm:text-xl font-black text-gray-900">Statistical Breakdown</h3>
                   <p className="text-xs text-gray-400 font-bold mt-1">A direct side-by-side metric comparison.</p>
                 </div>
                 <div className="overflow-x-auto">
-                  <table className="w-full text-left border-collapse">
+                  <table className="w-full min-w-[560px] text-left border-collapse text-xs sm:text-sm">
                     <thead>
                       <tr className="border-b border-gray-100 bg-gray-50/50">
-                        <th className="p-6 text-xs font-black text-gray-400 uppercase tracking-wider">Category & Metric</th>
-                        <th className="p-6 text-xs font-black text-indigo-600 uppercase tracking-wider">{personName1}</th>
-                        <th className="p-6 text-xs font-black text-pink-600 uppercase tracking-wider">{personName2}</th>
-                        <th className="p-6 text-xs font-black text-gray-500 uppercase tracking-wider">Comparison</th>
+                        <th className="p-3.5 sm:p-6 text-xs font-black text-gray-400 uppercase tracking-wider">Category &amp; Metric</th>
+                        <th className="p-3.5 sm:p-6 text-xs font-black text-indigo-600 uppercase tracking-wider">{personName1}</th>
+                        <th className="p-3.5 sm:p-6 text-xs font-black text-pink-600 uppercase tracking-wider">{personName2}</th>
+                        <th className="p-3.5 sm:p-6 text-xs font-black text-gray-500 uppercase tracking-wider">Comparison</th>
                       </tr>
                     </thead>
                     <tbody>
@@ -2995,14 +2975,14 @@ const HomePage = () => {
               </div>
 
               {/* Side-by-Side Chart */}
-              <div className="bg-white p-8 rounded-[2rem] border border-gray-100 shadow-sm">
+              <div className="bg-white p-5 sm:p-8 rounded-[1.75rem] sm:rounded-[2rem] border border-gray-100 shadow-sm">
                 <div className="mb-6">
-                  <h4 className="text-xl font-black text-gray-900">Key Metrics Comparison</h4>
+                  <h4 className="text-lg sm:text-xl font-black text-gray-900">Key Metrics Comparison</h4>
                   <p className="text-xs text-gray-400 font-bold mt-1">Comparing total accumulated values side-by-side.</p>
                 </div>
-                <div className="h-80">
-                  <ResponsiveContainer width="100%" height="100%">
-                    <BarChart
+                <div className="h-72 sm:h-80">
+                  <Suspense fallback={<div className="h-full w-full bg-gray-100/70 rounded-2xl animate-pulse" />}>
+                    <ComparisonBarChart
                       data={[
                         {
                           name: 'Days Lived',
@@ -3025,16 +3005,10 @@ const HomePage = () => {
                           [personName2]: stats2.stepsWalked / 1000000,
                         },
                       ]}
-                      margin={{ top: 20, right: 30, left: 20, bottom: 5 }}
-                    >
-                      <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#f3f4f6" />
-                      <XAxis dataKey="name" axisLine={false} tickLine={false} tick={{ fontSize: 11, fontWeight: 'bold', fill: '#4b5563' }} />
-                      <YAxis axisLine={false} tickLine={false} tick={{ fontSize: 10, fill: '#9ca3af' }} />
-                      <Tooltip contentStyle={{ borderRadius: '16px', border: 'none', boxShadow: '0 10px 15px -3px rgb(0 0 0 / 0.1)' }} />
-                      <Bar dataKey={personName1} fill="#4f46e5" radius={[8, 8, 0, 0]} />
-                      <Bar dataKey={personName2} fill="#ec4899" radius={[8, 8, 0, 0]} />
-                    </BarChart>
-                  </ResponsiveContainer>
+                      personName1={personName1}
+                      personName2={personName2}
+                    />
+                  </Suspense>
                 </div>
               </div>
             </div>
@@ -3043,28 +3017,24 @@ const HomePage = () => {
       </AnimatePresence>
 
       {/* Blog Teaser */}
-      <section className="py-24 bg-white">
+      <section className="py-14 sm:py-24 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex justify-between items-end mb-12">
+          <div className="flex flex-col sm:flex-row sm:justify-between sm:items-end gap-4 mb-8 sm:mb-12">
             <div>
-              <h2 className="text-4xl font-black text-gray-900 mb-4">Life Insights</h2>
-              <p className="text-gray-600 font-medium">Explore the science and philosophy of time.</p>
+              <h2 className="text-3xl sm:text-4xl font-black text-gray-900 mb-2 sm:mb-4">Life Insights</h2>
+              <p className="text-sm sm:text-base text-gray-600 font-medium">Explore the science and philosophy of time.</p>
             </div>
-            <Link to="/blog" className="hidden md:flex items-center space-x-2 text-indigo-600 font-bold hover:underline">
-              <span>View all articles</span>
+            <Link to="/blog" className="inline-flex items-center space-x-2 text-indigo-600 font-bold hover:underline text-sm sm:text-base">
+              <span>View all {BLOG_POSTS.length} articles</span>
               <ChevronRight className="w-4 h-4" />
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {BLOG_POSTS.slice(0, 3).map((post, idx) => (
-              <motion.div
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
+            {BLOG_POSTS.slice(0, 3).map((post) => (
+              <div
                 key={post.slug}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: idx * 0.1 }}
-                className="bg-white rounded-[2.5rem] overflow-hidden border border-gray-100 shadow-sm hover:shadow-2xl transition-all group"
+                className="bg-white rounded-[1.75rem] sm:rounded-[2.5rem] overflow-hidden border border-gray-100 shadow-sm hover:shadow-2xl transition-all group flex flex-col"
               >
                 <div className="aspect-[16/9] bg-gray-100 relative overflow-hidden">
                   <img 
@@ -3076,88 +3046,88 @@ const HomePage = () => {
                     decoding="async"
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                   />
-                  <div className="absolute top-6 left-6">
-                    <span className="bg-white/90 backdrop-blur px-4 py-1.5 rounded-full text-xs font-black text-indigo-600 shadow-sm">
+                  <div className="absolute top-4 left-4 sm:top-6 sm:left-6">
+                    <span className="bg-white/90 backdrop-blur px-3.5 py-1 sm:px-4 sm:py-1.5 rounded-full text-xs font-black text-indigo-600 shadow-sm">
                       {post.tags[0]}
                     </span>
                   </div>
                 </div>
-                <div className="p-10">
-                  <p className="text-xs font-bold text-gray-400 mb-4 uppercase tracking-widest">{post.date}</p>
-                  <h3 className="text-2xl font-black text-gray-900 mb-4 line-clamp-2 group-hover:text-indigo-600 transition-colors leading-tight">
+                <div className="p-6 sm:p-10 flex flex-col flex-grow">
+                  <p className="text-xs font-bold text-gray-400 mb-3 sm:mb-4 uppercase tracking-widest">{post.date}</p>
+                  <h3 className="text-xl sm:text-2xl font-black text-gray-900 mb-3 sm:mb-4 line-clamp-2 group-hover:text-indigo-600 transition-colors leading-tight">
                     {post.title}
                   </h3>
-                  <p className="text-gray-500 text-sm line-clamp-3 mb-8 leading-relaxed font-medium">
+                  <p className="text-gray-500 text-sm line-clamp-3 mb-6 sm:mb-8 leading-relaxed font-medium">
                     {post.excerpt}
                   </p>
                   <Link 
                     to={`/blog/${post.slug}`}
-                    className="inline-flex items-center space-x-2 text-sm font-black text-gray-900 group-hover:text-indigo-600 transition-colors"
+                    className="inline-flex items-center space-x-2 text-sm font-black text-gray-900 group-hover:text-indigo-600 transition-colors mt-auto"
                   >
                     <span>Read Full Story</span>
                     <ChevronRight className="w-4 h-4" />
                   </Link>
                 </div>
-              </motion.div>
+              </div>
             ))}
           </div>
         </div>
       </section>
 
       {/* About Section */}
-      <section id="about" className="py-24 bg-gray-50">
+      <section id="about" className="py-14 sm:py-24 bg-gray-50">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <div className="w-20 h-20 bg-indigo-600 rounded-3xl flex items-center justify-center mx-auto mb-10 shadow-xl shadow-indigo-200 rotate-3">
-            <Info className="text-white w-10 h-10" />
+          <div className="w-16 h-16 sm:w-20 sm:h-20 bg-indigo-600 rounded-2xl sm:rounded-3xl flex items-center justify-center mx-auto mb-7 sm:mb-10 shadow-xl shadow-indigo-200 rotate-3">
+            <Info className="text-white w-8 h-8 sm:w-10 sm:h-10" />
           </div>
-          <h2 className="text-4xl font-black text-gray-900 mb-8">About LifeStats</h2>
-          <p className="text-xl text-gray-600 leading-relaxed mb-12 font-medium">
+          <h2 className="text-3xl sm:text-4xl font-black text-gray-900 mb-5 sm:mb-8">About LifeStats</h2>
+          <p className="text-base sm:text-xl text-gray-600 leading-relaxed mb-8 sm:mb-12 font-medium">
             LifeStats is a sophisticated analytical tool designed to provide a new perspective on our most precious resource: time. 
             By quantifying the biological, digital, and lifestyle rhythms of our existence, we aim to foster mindfulness and intentionality in every moment.
           </p>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            <div className="bg-white p-8 rounded-3xl shadow-sm border border-gray-100">
-              <p className="text-4xl font-black text-indigo-600 mb-2">1.2M+</p>
-              <p className="text-sm font-bold text-gray-500 uppercase tracking-widest">Calculations</p>
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-8">
+            <div className="bg-white p-6 sm:p-8 rounded-2xl sm:rounded-3xl shadow-sm border border-gray-100">
+              <p className="text-3xl sm:text-4xl font-black text-indigo-600 mb-1.5 sm:mb-2">1.2M+</p>
+              <p className="text-xs sm:text-sm font-bold text-gray-500 uppercase tracking-widest">Calculations</p>
             </div>
-            <div className="bg-white p-8 rounded-3xl shadow-sm border border-gray-100">
-              <p className="text-4xl font-black text-violet-600 mb-2">150+</p>
-              <p className="text-sm font-bold text-gray-500 uppercase tracking-widest">Countries</p>
+            <div className="bg-white p-6 sm:p-8 rounded-2xl sm:rounded-3xl shadow-sm border border-gray-100">
+              <p className="text-3xl sm:text-4xl font-black text-violet-600 mb-1.5 sm:mb-2">150+</p>
+              <p className="text-xs sm:text-sm font-bold text-gray-500 uppercase tracking-widest">Countries</p>
             </div>
-            <div className="bg-white p-8 rounded-3xl shadow-sm border border-gray-100">
-              <p className="text-4xl font-black text-pink-600 mb-2">4.9/5</p>
-              <p className="text-sm font-bold text-gray-500 uppercase tracking-widest">User Rating</p>
+            <div className="bg-white p-6 sm:p-8 rounded-2xl sm:rounded-3xl shadow-sm border border-gray-100">
+              <p className="text-3xl sm:text-4xl font-black text-pink-600 mb-1.5 sm:mb-2">4.9/5</p>
+              <p className="text-xs sm:text-sm font-bold text-gray-500 uppercase tracking-widest">User Rating</p>
             </div>
           </div>
 
-          <div className="mt-16 pt-16 border-t border-gray-200">
-            <h3 className="text-2xl font-black text-gray-900 mb-8">Get in Touch</h3>
-            <div className="flex flex-col md:flex-row items-center justify-center gap-8">
+          <div className="mt-12 sm:mt-16 pt-10 sm:pt-16 border-t border-gray-200">
+            <h3 className="text-xl sm:text-2xl font-black text-gray-900 mb-6 sm:mb-8">Get in Touch</h3>
+            <div className="flex flex-col md:flex-row items-center justify-center gap-4 sm:gap-8">
               <a 
                 href="https://www.instagram.com/devzonik/" 
                 target="_blank" 
                 rel="noopener noreferrer"
-                className="flex items-center space-x-4 bg-white px-8 py-4 rounded-2xl shadow-sm border border-gray-100 hover:border-pink-200 hover:shadow-md transition-all group w-full md:w-auto"
+                className="flex items-center space-x-4 bg-white px-6 sm:px-8 py-4 rounded-2xl shadow-sm border border-gray-100 hover:border-pink-200 hover:shadow-md transition-all group w-full md:w-auto"
               >
-                <div className="w-12 h-12 bg-pink-50 rounded-xl flex items-center justify-center text-pink-600 group-hover:scale-110 transition-transform">
-                  <Instagram className="w-6 h-6" />
+                <div className="w-11 h-11 sm:w-12 sm:h-12 bg-pink-50 rounded-xl flex items-center justify-center text-pink-600 group-hover:scale-110 transition-transform shrink-0">
+                  <Instagram className="w-5 h-5 sm:w-6 sm:h-6" />
                 </div>
                 <div className="text-left">
                   <p className="text-xs font-black text-gray-400 uppercase tracking-widest">Follow Us</p>
-                  <p className="text-lg font-bold text-gray-900">@devzonik</p>
+                  <p className="text-base sm:text-lg font-bold text-gray-900">@devzonik</p>
                 </div>
               </a>
 
               <a 
-                href="mailto:Devzonik@gmail.com" 
-                className="flex items-center space-x-4 bg-white px-8 py-4 rounded-2xl shadow-sm border border-gray-100 hover:border-indigo-200 hover:shadow-md transition-all group w-full md:w-auto"
+                href="mailto:devzonik@gmail.com" 
+                className="flex items-center space-x-4 bg-white px-6 sm:px-8 py-4 rounded-2xl shadow-sm border border-gray-100 hover:border-indigo-200 hover:shadow-md transition-all group w-full md:w-auto"
               >
-                <div className="w-12 h-12 bg-indigo-50 rounded-xl flex items-center justify-center text-indigo-600 group-hover:scale-110 transition-transform">
-                  <Mail className="w-6 h-6" />
+                <div className="w-11 h-11 sm:w-12 sm:h-12 bg-indigo-50 rounded-xl flex items-center justify-center text-indigo-600 group-hover:scale-110 transition-transform shrink-0">
+                  <Mail className="w-5 h-5 sm:w-6 sm:h-6" />
                 </div>
-                <div className="text-left">
+                <div className="text-left min-w-0">
                   <p className="text-xs font-black text-gray-400 uppercase tracking-widest">Email Us</p>
-                  <p className="text-lg font-bold text-gray-900">Devzonik@gmail.com</p>
+                  <p className="text-base sm:text-lg font-bold text-gray-900 truncate">devzonik@gmail.com</p>
                 </div>
               </a>
             </div>
@@ -3204,33 +3174,33 @@ const BlogListPage = () => {
   }, [searchQuery, selectedTag]);
 
   return (
-    <div className="py-16 sm:py-20 bg-gray-50 min-h-screen">
+    <div className="py-10 sm:py-20 bg-gray-50 min-h-screen">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <Breadcrumbs
           items={[
             { label: 'Home', to: '/' },
             { label: 'Blog' },
           ]}
-          className="mb-10"
+          className="mb-8 sm:mb-10"
         />
 
-        <div className="mb-14 text-center">
-          <h1 className="text-4xl sm:text-5xl font-black text-gray-900 mb-6">Insights &amp; Stories</h1>
-          <p className="text-lg sm:text-xl text-gray-600 max-w-2xl mx-auto font-medium">
+        <div className="mb-10 sm:mb-14 text-center">
+          <h1 className="text-3xl sm:text-5xl font-black text-gray-900 mb-4 sm:mb-6">Insights &amp; Stories</h1>
+          <p className="text-base sm:text-xl text-gray-600 max-w-2xl mx-auto font-medium">
             Deep dives into the science of longevity, CDC &amp; WHO vital statistics, and the data that defines human time.
           </p>
         </div>
 
-        <div className="mb-12 flex flex-col gap-5 items-center">
+        <div className="mb-10 sm:mb-12 flex flex-col gap-4 sm:gap-5 items-center">
           <div className="relative w-full max-w-xl">
-            <Search className="w-5 h-5 text-gray-400 absolute left-5 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true" />
+            <Search className="w-5 h-5 text-gray-400 absolute left-4 sm:left-5 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true" />
             <input
               type="search"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder={`Search ${BLOG_POSTS.length} longevity & life stats guides...`}
               aria-label="Search blog articles"
-              className="w-full pl-13 pr-5 py-4 bg-white border border-gray-200 rounded-2xl text-sm font-semibold text-gray-900 shadow-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+              className="w-full pl-12 sm:pl-13 pr-4 sm:pr-5 py-3.5 sm:py-4 bg-white border border-gray-200 rounded-2xl text-base sm:text-sm font-semibold text-gray-900 shadow-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
             />
           </div>
           <div className="flex flex-wrap justify-center gap-2">
@@ -3240,7 +3210,7 @@ const BlogListPage = () => {
                 type="button"
                 onClick={() => setSelectedTag(tag)}
                 className={cn(
-                  'px-4 py-2 rounded-full text-xs font-black uppercase tracking-wider transition-all border',
+                  'px-3.5 sm:px-4 py-1.5 sm:py-2 rounded-full text-xs font-black uppercase tracking-wider transition-all border',
                   selectedTag === tag
                     ? 'bg-indigo-600 text-white border-indigo-600 shadow-md'
                     : 'bg-white text-gray-600 border-gray-200 hover:border-indigo-300 hover:text-indigo-600'
@@ -3252,12 +3222,12 @@ const BlogListPage = () => {
           </div>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-10">
           {filteredPosts.map((post, index) => (
             <Link
               key={post.slug}
               to={`/blog/${post.slug}`}
-              className="bg-white rounded-[2.5rem] overflow-hidden border border-gray-100 shadow-sm hover:shadow-2xl transition-all group flex flex-col"
+              className="bg-white rounded-[1.75rem] sm:rounded-[2.5rem] overflow-hidden border border-gray-100 shadow-sm hover:shadow-2xl transition-all group flex flex-col"
             >
               <div className="aspect-[16/9] bg-indigo-50 relative overflow-hidden">
                 <img
@@ -3270,15 +3240,15 @@ const BlogListPage = () => {
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                 />
               </div>
-              <div className="p-8 sm:p-10 flex-grow flex flex-col">
-                <div className="flex flex-wrap gap-2 mb-5">
+              <div className="p-6 sm:p-10 flex-grow flex flex-col">
+                <div className="flex flex-wrap gap-2 mb-4 sm:mb-5">
                   {post.tags.slice(0, 3).map((tag) => (
                     <span key={tag} className="text-[10px] uppercase tracking-widest font-black text-indigo-600 bg-indigo-50 px-3 py-1 rounded-full">
                       {tag}
                     </span>
                   ))}
                 </div>
-                <h2 className="text-xl sm:text-2xl font-black text-gray-900 mb-4 group-hover:text-indigo-600 transition-colors leading-tight">
+                <h2 className="text-xl sm:text-2xl font-black text-gray-900 mb-3 sm:mb-4 group-hover:text-indigo-600 transition-colors leading-tight">
                   {post.title}
                 </h2>
                 <p className="text-gray-500 text-sm line-clamp-3 leading-relaxed font-medium mt-auto">
@@ -3290,7 +3260,7 @@ const BlogListPage = () => {
         </div>
 
         {filteredPosts.length === 0 && (
-          <div className="text-center py-16 bg-white rounded-[2.5rem] border border-gray-100">
+          <div className="text-center py-12 sm:py-16 bg-white rounded-[1.75rem] sm:rounded-[2.5rem] border border-gray-100">
             <p className="text-lg font-bold text-gray-700 mb-4">No articles matched &ldquo;{searchQuery}&rdquo;.</p>
             <button
               type="button"
@@ -3318,40 +3288,40 @@ const LEGACY_SLUG_REDIRECTS: Record<string, string> = {
 
 const NotFoundPage = () => {
   return (
-    <div className="py-20 bg-gray-50 min-h-[75vh] flex items-center">
+    <div className="py-12 sm:py-20 bg-gray-50 min-h-[75vh] flex items-center">
       <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
         <Breadcrumbs
           items={[
             { label: 'Home', to: '/' },
             { label: '404 Not Found' },
           ]}
-          className="justify-center mb-8"
+          className="justify-center mb-6 sm:mb-8"
         />
-        <div className="bg-white p-10 sm:p-14 rounded-[2.5rem] border border-gray-100 shadow-sm">
+        <div className="bg-white p-6 sm:p-14 rounded-[1.75rem] sm:rounded-[2.5rem] border border-gray-100 shadow-sm">
           <span className="inline-block text-xs font-black uppercase tracking-widest text-indigo-600 bg-indigo-50 px-4 py-1.5 rounded-full mb-5">
             404 Error
           </span>
-          <h1 className="text-4xl sm:text-5xl font-black text-gray-900 mb-4">Page Not Found</h1>
-          <p className="text-gray-600 text-base sm:text-lg leading-relaxed mb-10 max-w-xl mx-auto">
+          <h1 className="text-3xl sm:text-5xl font-black text-gray-900 mb-4">Page Not Found</h1>
+          <p className="text-gray-600 text-base sm:text-lg leading-relaxed mb-8 sm:mb-10 max-w-xl mx-auto">
             The page you requested may have moved or no longer exists. Use the links below to jump directly to the calculator or explore our longevity library.
           </p>
-          <div className="flex flex-wrap justify-center gap-4">
+          <div className="flex flex-wrap justify-center gap-3 sm:gap-4">
             <Link
               to="/"
-              className="bg-indigo-600 text-white px-8 py-4 rounded-full font-bold text-sm hover:bg-indigo-700 transition-colors shadow-lg shadow-indigo-100 inline-flex items-center space-x-2"
+              className="bg-indigo-600 text-white px-7 sm:px-8 py-3.5 sm:py-4 rounded-full font-bold text-sm hover:bg-indigo-700 transition-colors shadow-lg shadow-indigo-100 inline-flex items-center space-x-2"
             >
               <Clock className="w-4 h-4" />
               <span>Open Life Calculator</span>
             </Link>
             <Link
               to="/blog"
-              className="bg-gray-100 text-gray-900 px-8 py-4 rounded-full font-bold text-sm hover:bg-gray-200 transition-colors inline-flex items-center space-x-2"
+              className="bg-gray-100 text-gray-900 px-7 sm:px-8 py-3.5 sm:py-4 rounded-full font-bold text-sm hover:bg-gray-200 transition-colors inline-flex items-center space-x-2"
             >
               <BookOpen className="w-4 h-4" />
               <span>Browse {BLOG_POSTS.length} Articles</span>
             </Link>
           </div>
-          <div className="mt-10 pt-8 border-t border-gray-100 flex flex-wrap justify-center gap-6 text-xs font-bold text-gray-500">
+          <div className="mt-8 sm:mt-10 pt-6 sm:pt-8 border-t border-gray-100 flex flex-wrap justify-center gap-5 sm:gap-6 text-xs font-bold text-gray-500">
             <Link to="/about" className="hover:text-indigo-600 transition-colors">About Us</Link>
             <Link to="/contact" className="hover:text-indigo-600 transition-colors">Contact</Link>
             <Link to="/privacy" className="hover:text-indigo-600 transition-colors">Privacy Policy</Link>
@@ -3408,7 +3378,7 @@ const BlogPostPage = () => {
   const coverImage = getCoverImageForPost(post);
 
   return (
-    <article className="py-16 sm:py-20 bg-white min-h-screen">
+    <article className="py-10 sm:py-20 bg-white min-h-screen">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         <Breadcrumbs
           items={[
@@ -3416,24 +3386,24 @@ const BlogPostPage = () => {
             { label: 'Blog', to: '/blog' },
             { label: post.title },
           ]}
-          className="mb-8"
+          className="mb-6 sm:mb-8"
         />
 
-        <Link to="/blog" className="inline-flex items-center space-x-2 text-sm font-black text-indigo-600 mb-10 hover:-translate-x-1 transition-transform">
+        <Link to="/blog" className="inline-flex items-center space-x-2 text-sm font-black text-indigo-600 mb-6 sm:mb-10 hover:-translate-x-1 transition-transform">
           <ArrowLeft className="w-5 h-5" />
           <span>Back to all articles</span>
         </Link>
 
-        <header className="mb-12">
-          <div className="flex flex-wrap items-center gap-3 text-sm text-gray-500 mb-6 font-bold uppercase tracking-widest">
+        <header className="mb-8 sm:mb-12">
+          <div className="flex flex-wrap items-center gap-2 sm:gap-3 text-xs sm:text-sm text-gray-500 mb-4 sm:mb-6 font-bold uppercase tracking-widest">
             <span>{post.date}</span>
             <span className="w-1.5 h-1.5 bg-gray-200 rounded-full" />
             <span className="text-indigo-600">{post.tags.join(', ')}</span>
           </div>
-          <h1 className="text-4xl lg:text-6xl font-black text-gray-900 mb-8 leading-[1.15]">
+          <h1 className="text-3xl sm:text-4xl lg:text-6xl font-black text-gray-900 mb-6 sm:mb-8 leading-[1.15] break-words">
             {post.title}
           </h1>
-          <div className="flex items-center space-x-4 p-5 bg-gray-50 rounded-3xl border border-gray-100">
+          <div className="flex items-center space-x-4 p-4 sm:p-5 bg-gray-50 rounded-2xl sm:rounded-3xl border border-gray-100">
             <img
               src="/images/logo-lifestats.webp"
               alt="LifeStats Editorial Team"
@@ -3441,45 +3411,46 @@ const BlogPostPage = () => {
               height={56}
               loading="eager"
               decoding="async"
-              className="w-14 h-14 rounded-2xl shadow-md object-cover shrink-0"
+              className="w-12 h-12 sm:w-14 sm:h-14 rounded-xl sm:rounded-2xl shadow-md object-cover shrink-0"
             />
             <div>
-              <p className="text-lg font-black text-gray-900">LifeStats Editorial Team</p>
-              <p className="text-xs text-gray-500 font-bold uppercase tracking-wider">Data &amp; Longevity Research Desk</p>
+              <p className="text-base sm:text-lg font-black text-gray-900">LifeStats Editorial Team</p>
+              <p className="text-[11px] sm:text-xs text-gray-500 font-bold uppercase tracking-wider">Data &amp; Longevity Research Desk</p>
             </div>
           </div>
         </header>
 
-        <div className="aspect-[16/9] rounded-[2.5rem] sm:rounded-[3rem] overflow-hidden mb-12 shadow-2xl bg-indigo-50">
+        <div className="aspect-[16/9] rounded-[1.5rem] sm:rounded-[3rem] overflow-hidden mb-8 sm:mb-12 shadow-xl sm:shadow-2xl bg-indigo-50">
           <img
             src={coverImage}
             alt={post.title}
             width={1200}
             height={675}
             loading="eager"
+            fetchPriority="high"
             decoding="async"
             className="w-full h-full object-cover"
           />
         </div>
 
-        <div className="prose prose-indigo prose-xl max-w-none text-gray-600 leading-relaxed font-medium">
+        <div className="prose prose-indigo prose-base sm:prose-lg lg:prose-xl max-w-none text-gray-600 leading-relaxed font-medium break-words">
           <Markdown
             remarkPlugins={[remarkGfm]}
             components={{
               // Demote any embedded Markdown H1 to H2 so every article has strictly one H1
-              h1: ({ children }) => <h2 className="text-3xl font-black text-gray-900 mt-14 mb-6 leading-tight">{children}</h2>,
-              h2: ({ children }) => <h2 className="text-3xl font-black text-gray-900 mt-14 mb-6 leading-tight">{children}</h2>,
-              h3: ({ children }) => <h3 className="text-2xl font-black text-gray-900 mt-12 mb-5 leading-tight">{children}</h3>,
-              p: ({ children }) => <p className="mb-8">{children}</p>,
-              li: ({ children }) => <li className="ml-6 mb-4 list-disc marker:text-indigo-600">{children}</li>,
-              ul: ({ children }) => <ul className="mb-8 list-disc pl-6 space-y-2">{children}</ul>,
-              ol: ({ children }) => <ol className="list-decimal mb-8 pl-6 space-y-2">{children}</ol>,
+              h1: ({ children }) => <h2 className="text-2xl sm:text-3xl font-black text-gray-900 mt-10 sm:mt-14 mb-4 sm:mb-6 leading-tight">{children}</h2>,
+              h2: ({ children }) => <h2 className="text-2xl sm:text-3xl font-black text-gray-900 mt-10 sm:mt-14 mb-4 sm:mb-6 leading-tight">{children}</h2>,
+              h3: ({ children }) => <h3 className="text-xl sm:text-2xl font-black text-gray-900 mt-8 sm:mt-12 mb-3 sm:mb-5 leading-tight">{children}</h3>,
+              p: ({ children }) => <p className="mb-5 sm:mb-8">{children}</p>,
+              li: ({ children }) => <li className="ml-4 sm:ml-6 mb-2.5 sm:mb-4 list-disc marker:text-indigo-600">{children}</li>,
+              ul: ({ children }) => <ul className="mb-6 sm:mb-8 list-disc pl-4 sm:pl-6 space-y-1.5 sm:space-y-2">{children}</ul>,
+              ol: ({ children }) => <ol className="list-decimal mb-6 sm:mb-8 pl-4 sm:pl-6 space-y-1.5 sm:space-y-2">{children}</ol>,
               a: ({ href, children }) => {
                 const isInternal = href?.startsWith('/');
                 if (isInternal) {
-                  return <Link to={href!} className="text-indigo-600 hover:text-indigo-800 underline font-black">{children}</Link>;
+                  return <Link to={href!} className="text-indigo-600 hover:text-indigo-800 underline font-black break-words">{children}</Link>;
                 }
-                return <a href={href} target="_blank" rel="noopener noreferrer" className="text-indigo-600 hover:text-indigo-800 underline font-black">{children}</a>;
+                return <a href={href} target="_blank" rel="noopener noreferrer" className="text-indigo-600 hover:text-indigo-800 underline font-black break-words">{children}</a>;
               },
               img: ({ src, alt }) => (
                 <img
@@ -3489,15 +3460,15 @@ const BlogPostPage = () => {
                   height={675}
                   loading="lazy"
                   decoding="async"
-                  className="w-full h-auto aspect-[16/9] object-contain rounded-3xl my-10 shadow-lg border border-gray-100 bg-white"
+                  className="w-full h-auto aspect-[16/9] object-contain rounded-2xl sm:rounded-3xl my-6 sm:my-10 shadow-lg border border-gray-100 bg-white"
                 />
               ),
-              table: ({ children }) => <div className="overflow-x-auto my-12 border border-gray-100 rounded-3xl shadow-sm"><table className="w-full text-left border-collapse">{children}</table></div>,
+              table: ({ children }) => <div className="overflow-x-auto my-8 sm:my-12 border border-gray-100 rounded-2xl sm:rounded-3xl shadow-sm"><table className="w-full text-left border-collapse">{children}</table></div>,
               thead: ({ children }) => <thead className="bg-gray-50 border-b border-gray-100">{children}</thead>,
               tbody: ({ children }) => <tbody>{children}</tbody>,
               tr: ({ children }) => <tr className="border-b border-gray-50 last:border-b-0 hover:bg-gray-50/50 transition-colors">{children}</tr>,
-              th: ({ children }) => <th className="p-4 text-xs font-black text-gray-400 uppercase tracking-wider">{children}</th>,
-              td: ({ children }) => <td className="p-4 text-sm font-bold text-gray-700">{children}</td>,
+              th: ({ children }) => <th className="p-3 sm:p-4 text-[11px] sm:text-xs font-black text-gray-400 uppercase tracking-wider whitespace-nowrap">{children}</th>,
+              td: ({ children }) => <td className="p-3 sm:p-4 text-xs sm:text-sm font-bold text-gray-700">{children}</td>,
               strong: ({ children }) => <strong className="font-black text-gray-900">{children}</strong>,
             }}
           >
@@ -3508,20 +3479,20 @@ const BlogPostPage = () => {
         <AuthorBio date={post.date} />
 
         {/* Try your Life Stats CTA */}
-        <div className="mt-14 p-10 sm:p-12 bg-indigo-600 rounded-[3rem] text-white text-center shadow-2xl shadow-indigo-200 relative overflow-hidden group">
+        <div className="mt-10 sm:mt-14 p-7 sm:p-12 bg-indigo-600 rounded-[2rem] sm:rounded-[3rem] text-white text-center shadow-2xl shadow-indigo-200 relative overflow-hidden group">
           <div className="absolute top-0 right-0 -mt-10 -mr-10 w-40 h-40 bg-white/10 rounded-full blur-3xl group-hover:scale-150 transition-transform duration-700" />
           <div className="absolute bottom-0 left-0 -mb-10 -ml-10 w-40 h-40 bg-indigo-400/20 rounded-full blur-3xl group-hover:scale-150 transition-transform duration-700" />
 
-          <h2 className="text-3xl lg:text-4xl font-black mb-6 relative z-10">Ready to see your own numbers?</h2>
-          <p className="text-indigo-100 text-lg mb-10 max-w-xl mx-auto font-medium relative z-10">
+          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black mb-4 sm:mb-6 relative z-10">Ready to see your own numbers?</h2>
+          <p className="text-indigo-100 text-base sm:text-lg mb-7 sm:mb-10 max-w-xl mx-auto font-medium relative z-10">
             Calculate your heartbeats, breaths, and time milestones in seconds. It only takes a moment to get your full life report.
           </p>
           <Link
             to="/"
-            className="inline-flex items-center space-x-3 bg-white text-indigo-600 px-10 py-5 rounded-full font-black text-xl hover:bg-indigo-50 transition-all shadow-xl hover:scale-105 active:scale-95 relative z-10"
+            className="inline-flex items-center space-x-2.5 sm:space-x-3 bg-white text-indigo-600 px-7 sm:px-10 py-3.5 sm:py-5 rounded-full font-black text-base sm:text-xl hover:bg-indigo-50 transition-all shadow-xl hover:scale-105 active:scale-95 relative z-10"
           >
             <span>Try your Life Stats</span>
-            <ArrowRight className="w-6 h-6" />
+            <ArrowRight className="w-5 h-5 sm:w-6 sm:h-6" />
           </Link>
         </div>
 
