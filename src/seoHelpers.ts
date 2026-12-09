@@ -37,44 +37,49 @@ export const HOME_FAQS = [
 
 export const AGE_BETWEEN_DATES_FAQS = [
   {
-    question: 'How does the age calculator between two dates handle months with 28, 30, or 31 days?',
+    question: 'How do I calculate the age between two dates?',
     answer:
-      'Our age calculator uses exact Gregorian calendar subtraction rather than dividing by an average 30.44-day month. When subtracting days produces a negative number, it borrows the exact day count of the preceding calendar month (28, 29, 30, or 31 days) so the years, months, and days match official calendar rules.',
+      'Subtract the earlier date from the later one: years first, then months, then days. If the days are negative, borrow a month, and if the months are negative, borrow a year. Or enter both dates into an age calculator between two dates and it does the borrowing for you.',
   },
   {
-    question: 'Does the calculator account for February 29 leap years?',
+    question: 'How do I calculate the age between two dates in Excel?',
     answer:
-      'Yes. Every leap year divisible by 4 (and century years divisible by 400, such as 2000) is automatically included. In addition to the exact years, months, and days breakdown, the tool displays the exact count of February 29 leap days crossed inside your selected date range.',
+      'Use =DATEDIF(start,end,"Y") for years, "YM" for leftover months and "MD" for leftover days. For total days, subtract the two cells. Google Sheets uses the same functions.',
   },
   {
-    question: 'Can I calculate my age on a specific future or past date?',
+    question: 'How many days are between two dates?',
     answer:
-      'Yes. Enter your date of birth as the Start Date and choose any past or future calendar date as the End Date. You can quickly check how old you were on a historic date or how old you will be on a milestone anniversary or retirement date.',
+      'Subtract the start date from the end date. The count is exclusive by default, so 1 January to 2 January is 1 day. Add 1 if you want both end dates counted. For example, 15 March 1990 to 9 December 2026 is 13,418 days.',
   },
   {
-    question: 'How do I calculate the age difference between two people?',
+    question: 'How do I find the age difference between two people?',
     answer:
-      'Enter the first person’s birth date in Start Date and the second person’s birth date in End Date. The calculator automatically determines the exact age gap in years, months, days, weeks, and total days—even if the dates are entered in reverse order.',
+      "Enter the older person's date of birth as the start date and the younger person's as the end date. The result is a fixed gap that never changes, such as 2 years, 6 months and 12 days for 3 July 1995 and 15 January 1998.",
   },
   {
-    question: 'What does the "Include end date (+1 day)" option do?',
+    question: 'Does the calculator count the end date?',
     answer:
-      'Standard chronological age counts elapsed time from midnight of the start date to midnight of the end date. Checking "Include end date (+1 day)" adds the final calendar day into the span, which is useful for contract durations, school terms, hotel stays, or inclusive day counts.',
+      'Age calculations normally do not. A person is 0 days old on the day of birth. Inclusive counting, which adds one day, is mainly used for leave, events and project schedules.',
   },
   {
-    question: 'Does the age calculator between two dates also count weekdays and weekends?',
+    question: 'How is age calculated for someone born on 29 February?',
     answer:
-      'Yes. Alongside total calendar days, the results panel calculates exact Monday–Friday workdays and Saturday–Sunday weekend days across the entire date range in constant time.',
+      'In common years, tools treat the birthday as either 28 February or 1 March. The total number of days is the same under both rules, but the years, months and days breakdown can differ by one day or one month.',
   },
   {
-    question: 'Can I calculate hours, minutes, and seconds between two dates?',
+    question: 'Why is my age in years not equal to total days divided by 365?',
     answer:
-      'Yes. By default, dates are evaluated from midnight to midnight and converted into exact total hours, minutes, and seconds. Enable "Add time of day (HH:MM)" if you want to include specific birth times or timestamps.',
+      'Years have 365 or 366 days, and months have 28 to 31, so a day count does not convert cleanly. In 13,418 days, dividing by 365 gives 36.8 years, but the calendar age is 36 years, 8 months and 24 days.',
   },
   {
-    question: 'Are the dates I enter stored or sent to a server?',
+    question: 'Can I calculate age on a future date?',
     answer:
-      'No. All date calculations run 100% client-side inside your browser. Your dates and results are never uploaded, logged, or stored on external servers.',
+      'Yes. Enter any later date as the end date to see how old someone will be on it, for example on a school cutoff, a retirement date or a milestone birthday.',
+  },
+  {
+    question: 'How far back can an age calculator go?',
+    answer:
+      'Most tools use the modern Gregorian calendar. For example, the Almanac age calculator works for dates between 1753 and 2100. Before countries adopted the Gregorian calendar, which happened at different times, historical dates may not match a modern calculator exactly.',
   },
 ];
 
@@ -262,11 +267,11 @@ export function buildRouteMetadata(pathname: string): RouteSeoMetadata {
   }
 
   if (cleanPath === '/age-calculator-between-two-dates') {
-    const title = 'Age Calculator Between Two Dates | Exact Years, Months & Days';
+    const title = 'Age Calculator Between Two Dates: Exact Years, Months, Days';
     const description =
-      'Free age calculator between two dates. Calculate exact age or duration in years, months, weeks, days, hours, weekdays, and leap days instantly in your browser.';
+      'Free age calculator between two dates: get the exact age in years, months and days. Learn the formula, leap year rules, worked examples and FAQs.';
     const keywords =
-      'age calculator between two dates, age difference calculator, calculate age between two dates, date to date age calculator, chronological age calculator, days between two dates, exact age calculator, time between two dates, months and days between two dates, working days between two dates, leap year age calculator';
+      'age calculator between two dates, age between two dates, calculate age between two dates, date difference calculator, exact age calculator, age calculator years months days, how to calculate age from date of birth, age difference calculator, days between dates, working days calculator';
 
     return {
       title,

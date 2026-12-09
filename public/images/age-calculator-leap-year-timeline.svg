@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675" role="img" aria-labelledby="leapTitle leapDesc">
+  <title id="leapTitle">Leap Year Timeline and February 29 Birthday Rules Diagram</title>
+  <desc id="leapDesc">Timeline showing the 9 February 29 leap days between 15 March 1990 and 9 December 2026 (1992 through 2024), century leap-year exceptions, and borrow versus clamp comparison for Feb 29 birthdays.</desc>
+  <rect width="1200" height="675" fill="#F8FAFC" />
+  <rect x="40" y="40" width="1120" height="595" rx="28" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2" />
+
+  <text x="80" y="96" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="800" fill="#4F46E5" letter-spacing="1.5">LEAP YEAR TIMELINE &amp; EDGE CASES</text>
+  <text x="80" y="138" font-family="Inter, system-ui, sans-serif" font-size="30" font-weight="900" fill="#0F172A">9 Leap Days Crossed (1990–2026) &amp; Feb 29 Rules</text>
+  <text x="80" y="170" font-family="Inter, system-ui, sans-serif" font-size="16" font-weight="500" fill="#475569">Dividing 13,418 days by 365 gives 36.8 years because 9 February 29 leap days add extra days to the span.</text>
+
+  <!-- Timeline axis -->
+  <line x1="95" y1="265" x2="1105" y2="265" stroke="#CBD5E1" stroke-width="4" stroke-linecap="round" />
+
+  <!-- Nodes 1992..2024 -->
+  <circle cx="135" cy="265" r="10" fill="#4F46E5" /><text x="135" y="240" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="15" font-weight="800" fill="#0F172A">1992</text><text x="135" y="298" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#64748B">Feb 29</text>
+  <circle cx="250" cy="265" r="10" fill="#4F46E5" /><text x="250" y="240" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="15" font-weight="800" fill="#0F172A">1996</text><text x="250" y="298" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#64748B">Feb 29</text>
+  <circle cx="365" cy="265" r="13" fill="#059669" /><text x="365" y="238" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="16" font-weight="900" fill="#059669">2000 ★</text><text x="365" y="298" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#059669">÷ 400 Leap</text>
+  <circle cx="480" cy="265" r="10" fill="#4F46E5" /><text x="480" y="240" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="15" font-weight="800" fill="#0F172A">2004</text><text x="480" y="298" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#64748B">Feb 29</text>
+  <circle cx="595" cy="265" r="10" fill="#4F46E5" /><text x="595" y="240" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="15" font-weight="800" fill="#0F172A">2008</text><text x="595" y="298" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#64748B">Feb 29</text>
+  <circle cx="710" cy="265" r="10" fill="#4F46E5" /><text x="710" y="240" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="15" font-weight="800" fill="#0F172A">2012</text><text x="710" y="298" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#64748B">Feb 29</text>
+  <circle cx="825" cy="265" r="10" fill="#4F46E5" /><text x="825" y="240" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="15" font-weight="800" fill="#0F172A">2016</text><text x="825" y="298" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#64748B">Feb 29</text>
+  <circle cx="940" cy="265" r="10" fill="#4F46E5" /><text x="940" y="240" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="15" font-weight="800" fill="#0F172A">2020</text><text x="940" y="298" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#64748B">Feb 29</text>
+  <circle cx="1055" cy="265" r="10" fill="#4F46E5" /><text x="1055" y="240" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="15" font-weight="800" fill="#0F172A">2024</text><text x="1055" y="298" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#64748B">Feb 29</text>
+
+  <!-- Two comparison cards at bottom -->
+  <rect x="80" y="345" width="500" height="245" rx="20" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5" />
+  <text x="108" y="384" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="800" fill="#4F46E5">CENTURY LEAP-YEAR RULE</text>
+  <text x="108" y="422" font-family="JetBrains Mono, monospace" font-size="17" font-weight="700" fill="#059669">✓ 2000 &amp; 2400 → Leap Years (divisible by 400)</text>
+  <text x="108" y="458" font-family="JetBrains Mono, monospace" font-size="17" font-weight="700" fill="#DC2626">✕ 1900 &amp; 2100 → Common Years (365 days)</text>
+  <line x1="108" y1="484" x2="552" y2="484" stroke="#E2E8F0" stroke-width="1.5" />
+  <text x="108" y="518" font-family="Inter, system-ui, sans-serif" font-size="15" font-weight="600" fill="#334155">1 Jan 2020 → 1 Jan 2025 spans 5 calendar years</text>
+  <text x="108" y="546" font-family="JetBrains Mono, monospace" font-size="16" font-weight="800" fill="#0F172A">= 1,827 days (not 1,825) due to 2020 &amp; 2024 Feb 29</text>
+
+  <rect x="610" y="345" width="510" height="245" rx="20" fill="#0F172A" />
+  <text x="638" y="384" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="800" fill="#A5B4FC">FEB 29 BIRTHDAY IN COMMON YEARS</text>
+  <text x="638" y="422" font-family="Inter, system-ui, sans-serif" font-size="15" font-weight="700" fill="#E2E8F0">29 Feb 2000 → 28 Feb 2001 (365 total days):</text>
+  <text x="638" y="452" font-family="JetBrains Mono, monospace" font-size="15" font-weight="600" fill="#CBD5E1">Borrow: 0y 11m 30d  |  Clamp: 1y 0m 0d</text>
+  <line x1="638" y1="478" x2="1092" y2="478" stroke="#334155" stroke-width="1.5" />
+  <text x="638" y="514" font-family="Inter, system-ui, sans-serif" font-size="15" font-weight="700" fill="#E2E8F0">29 Feb 2000 → 1 Mar 2001 (366 total days):</text>
+  <text x="638" y="544" font-family="JetBrains Mono, monospace" font-size="15" font-weight="600" fill="#34D399">Borrow: 1y 0m 0d   |  Clamp: 1y 0m 1d</text>
+</svg>

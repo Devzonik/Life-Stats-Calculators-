@@ -10,6 +10,7 @@ import {
   AlertCircle,
   ArrowRight,
   ChevronDown,
+  BookOpen,
 } from 'lucide-react';
 import Breadcrumbs from './Breadcrumbs';
 import AuthorBio from './AuthorBio';
@@ -423,10 +424,65 @@ export default function AgeBetweenDatesPage() {
   };
 
   const presets = [
+    { label: '15 Mar 1990 → 9 Dec 2026', start: '1990-03-15', end: '2026-12-09' },
     { label: 'Born 2000 → Today', start: '2000-01-01', end: 'TODAY' },
-    { label: 'Born 1990 → Today', start: '1990-06-15', end: 'TODAY' },
-    { label: '21st Century Span', start: '2001-01-01', end: '2026-12-31' },
-    { label: 'Full Decade (10 yrs)', start: '2016-01-01', end: '2026-01-01' },
+    { label: '25 Nov 1995 → 10 Mar 2026', start: '1995-11-25', end: '2026-03-10' },
+    { label: 'Full Decade (2016–2026)', start: '2016-01-01', end: '2026-01-01' },
+  ];
+
+  const loadDatesIntoCalculator = (start: string, end: string) => {
+    setStartDate(start);
+    setEndDate(end === 'TODAY' ? getLocalTodayIso() : end);
+    setIncludeEndDate(false);
+    if (typeof window !== 'undefined') {
+      const toolEl = document.getElementById('age-calculator-tool-top');
+      if (toolEl) {
+        toolEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+  };
+
+  const workedExamples = [
+    {
+      startLabel: '15 March 1990',
+      endLabel: '9 December 2026',
+      startIso: '1990-03-15',
+      endIso: '2026-12-09',
+      age: '36 years, 8 months, 24 days',
+      totalDays: '13,418',
+    },
+    {
+      startLabel: '25 November 1995',
+      endLabel: '10 March 2026',
+      startIso: '1995-11-25',
+      endIso: '2026-03-10',
+      age: '30 years, 3 months, 13 days',
+      totalDays: '11,063',
+    },
+    {
+      startLabel: '20 June 1985',
+      endLabel: '9 December 2026',
+      startIso: '1985-06-20',
+      endIso: '2026-12-09',
+      age: '41 years, 5 months, 19 days',
+      totalDays: '15,147',
+    },
+    {
+      startLabel: '10 May 2018',
+      endLabel: '9 December 2026',
+      startIso: '2018-05-10',
+      endIso: '2026-12-09',
+      age: '8 years, 6 months, 29 days',
+      totalDays: '3,135',
+    },
+    {
+      startLabel: '1 January 2020',
+      endLabel: '1 January 2025',
+      startIso: '2020-01-01',
+      endIso: '2025-01-01',
+      age: '5 years, 0 months, 0 days',
+      totalDays: '1,827',
+    },
   ];
 
   const conversionBenchmarks = [
@@ -436,6 +492,17 @@ export default function AgeBetweenDatesPage() {
     { unit: 'Standard Months (Varying Lengths)', equivalence: '28/29 days (Feb) · 30 days (Apr, Jun, Sep, Nov) · 31 days (others)' },
     { unit: '1 Calendar Week', equivalence: '7 days · 5 weekdays + 2 weekend days · 168 hours' },
     { unit: '10,000 Days Milestone', equivalence: '27 years, 4 months, ~17 days (approx. 27.38 years)' },
+  ];
+
+  const domainUseCases = [
+    { field: 'School admissions', question: 'Is the child old enough on the cutoff date?', start: 'Date of birth', end: 'Admission cutoff date' },
+    { field: 'HR and payroll', question: 'How long has this person worked here or earned tenure?', start: 'Hire date', end: 'Review or payroll date' },
+    { field: 'Insurance & pensions', question: 'What was age at policy start or retirement?', start: 'Date of birth', end: 'Policy or retirement date' },
+    { field: 'Healthcare', question: 'Exact chronological age for growth checks or vaccines?', start: 'Date of birth', end: 'Appointment date' },
+    { field: 'Sports & competitions', question: 'Which youth or masters age category applies?', start: 'Date of birth', end: 'Category cutoff date' },
+    { field: 'Legal & contracts', question: 'Was the signer a legal adult when signing?', start: 'Date of birth', end: 'Signing date' },
+    { field: 'Genealogy', question: 'How old was an ancestor at marriage or passing?', start: 'Birth record date', end: 'Event record date' },
+    { field: 'Personal milestones', question: 'How long have we been together or old in weeks?', start: 'Event date', end: 'Today' },
   ];
 
   return (
@@ -473,8 +540,9 @@ export default function AgeBetweenDatesPage() {
 
         {/* Primary Calculator Surface */}
         <section
+          id="age-calculator-tool-top"
           aria-label="Age Calculator Between Two Dates Tool"
-          className="bg-white rounded-[1.75rem] sm:rounded-[2.25rem] border border-gray-200/80 shadow-sm p-5 sm:p-8 lg:p-10 mb-10 sm:mb-14"
+          className="bg-white rounded-[1.75rem] sm:rounded-[2.25rem] border border-gray-200/80 shadow-sm p-5 sm:p-8 lg:p-10 mb-10 sm:mb-14 scroll-mt-24"
         >
           {/* Presets Bar */}
           <div className="flex flex-wrap items-center gap-2 mb-6 pb-5 border-b border-gray-100">
@@ -795,62 +863,261 @@ export default function AgeBetweenDatesPage() {
                     </span>
                   )}
                 </div>
-                <Link
-                  to="/"
-                  className="inline-flex items-center gap-1.5 text-indigo-600 font-bold hover:underline shrink-0"
-                >
-                  <Clock className="w-4 h-4" />
-                  <span>Explore live biological life stats</span>
-                  <ArrowRight className="w-3.5 h-3.5" />
-                </Link>
+                <div className="flex flex-wrap items-center gap-4 shrink-0">
+                  <Link
+                    to="/blog/age-calculator-between-two-dates"
+                    className="inline-flex items-center gap-1.5 text-gray-700 font-bold hover:text-indigo-600 transition-colors"
+                  >
+                    <BookOpen className="w-4 h-4" />
+                    <span>Read formula &amp; leap-year guide</span>
+                  </Link>
+                  <Link
+                    to="/"
+                    className="inline-flex items-center gap-1.5 text-indigo-600 font-bold hover:underline"
+                  >
+                    <Clock className="w-4 h-4" />
+                    <span>Explore live biological life stats</span>
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </Link>
+                </div>
               </div>
             </div>
           ) : null}
         </section>
 
         {/* Deep SEO Educational Content */}
-        <article className="bg-white rounded-[1.75rem] sm:rounded-[2.25rem] border border-gray-200/80 shadow-sm p-6 sm:p-10 lg:p-12 space-y-10 mb-10 sm:mb-14">
+        <article className="bg-white rounded-[1.75rem] sm:rounded-[2.25rem] border border-gray-200/80 shadow-sm p-6 sm:p-10 lg:p-12 space-y-12 mb-10 sm:mb-14">
           <section className="max-w-3xl space-y-4">
             <h2 className="text-2xl sm:text-3xl font-black text-gray-900 tracking-tight">
-              How Our Age Calculator Between Two Dates Works
+              How the Age Calculation Works (Years, Months and Days)
             </h2>
             <p className="text-gray-600 leading-relaxed font-medium">
-              Calculating exact chronological age or elapsed duration between two calendar dates requires more than dividing days by 365. Calendar months alternate between 28, 29, 30, and 31 days, and leap years insert an extra February 29 roughly every four years.
+              Calculating exact chronological age or elapsed duration between two calendar dates is more involved than dividing total days by 365. Calendar years contain 365 or 366 days, and months run between 28 and 31 days—so a calculator must follow actual calendar boundaries rather than a fixed average.
             </p>
             <p className="text-gray-600 leading-relaxed font-medium">
-              This <strong>age calculator between two dates</strong> uses exact UTC-normalized Gregorian calendar arithmetic. When subtracting days causes a negative remainder, it borrows the precise day count of the preceding calendar month—including February 29 in leap years such as 2020, 2024, and 2028—while simultaneously calculating total days, weeks, working days, weekend days, hours, minutes, and seconds.
+              Our <strong>age calculator between two dates</strong> uses exact UTC-normalized Gregorian subtraction with borrowing: subtract years (<code className="px-1.5 py-0.5 rounded bg-gray-100 text-xs font-mono">Y2 - Y1</code>), months (<code className="px-1.5 py-0.5 rounded bg-gray-100 text-xs font-mono">M2 - M1</code>), and days (<code className="px-1.5 py-0.5 rounded bg-gray-100 text-xs font-mono">D2 - D1</code>). If leftover days are negative, borrow 1 month and add the exact number of days in the month directly preceding the end date. If leftover months are negative, borrow 1 year and add 12 months.
             </p>
+            <figure className="pt-2">
+              <img
+                src="/images/age-calculator-borrow-method-diagram.svg"
+                alt="Age calculator between two dates borrow-method diagram showing years, months and days from 15 March 1990 to 9 December 2026"
+                width={1200}
+                height={675}
+                loading="lazy"
+                className="w-full h-auto rounded-2xl border border-gray-200 shadow-sm"
+              />
+              <figcaption className="text-xs text-gray-500 mt-2">
+                Step-by-step Gregorian borrow rule verifying 15 March 1990 to 9 December 2026 equals 36 years, 8 months, and 24 days (13,418 total days).
+              </figcaption>
+            </figure>
+            <div className="p-4 sm:p-5 rounded-2xl bg-gray-50 border border-gray-200/80 text-sm text-gray-700 leading-relaxed space-y-2">
+              <p className="font-bold text-gray-900">Why Month-End Start Dates Need a Stated Rule (Borrow vs. Clamp)</p>
+              <p>
+                When a start date falls on the 29th, 30th, or 31st and the end month is shorter, calculators follow one of two conventions: borrow days from the preceding month (our default), or clamp to the end of the shorter month before counting remaining days. For instance, <strong>31 August 2015 to 28 February 2026</strong> is <strong>10 years, 5 months, 28 days</strong> by the borrow method and <strong>10 years, 6 months, 0 days</strong> by the clamp method—while the exact day count (<strong>3,834 days</strong>) stays identical under both rules.
+              </p>
+            </div>
           </section>
 
+          {/* Verified Worked Examples Table */}
           <section className="space-y-4">
             <h2 className="text-xl sm:text-2xl font-black text-gray-900 tracking-tight">
-              Common Ways to Use a Date-to-Date Age Calculator
+              Verified Worked Examples of Age Between Two Dates
             </h2>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-2">
-              <div className="space-y-1.5">
-                <h3 className="text-base font-black text-gray-900">1. Find Exact Age on a Specific Past or Future Date</h3>
-                <p className="text-sm text-gray-600 leading-relaxed">
-                  Enter a birth date as the Start Date and any historical or upcoming date as the End Date to verify school enrollment cutoffs, retirement eligibility, visa thresholds, or how old you will be on a milestone year.
+            <p className="text-sm text-gray-600 max-w-3xl">
+              Every date pair below has been cross-verified against exact UTC Gregorian arithmetic. Select any row to load those dates directly into the calculator above:
+            </p>
+            <div className="overflow-x-auto border border-gray-200 rounded-2xl">
+              <table className="w-full text-left border-collapse text-sm">
+                <thead className="bg-gray-50 border-b border-gray-200">
+                  <tr>
+                    <th className="p-3.5 sm:p-4 text-xs font-black uppercase tracking-wider text-gray-500">Start Date</th>
+                    <th className="p-3.5 sm:p-4 text-xs font-black uppercase tracking-wider text-gray-500">End Date</th>
+                    <th className="p-3.5 sm:p-4 text-xs font-black uppercase tracking-wider text-gray-500">Exact Age</th>
+                    <th className="p-3.5 sm:p-4 text-xs font-black uppercase tracking-wider text-gray-500">Total Days</th>
+                    <th className="p-3.5 sm:p-4 text-xs font-black uppercase tracking-wider text-gray-500 text-right">Try</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {workedExamples.map((row) => (
+                    <tr key={`${row.startIso}-${row.endIso}`} className="border-b border-gray-100 last:border-b-0 hover:bg-gray-50/70">
+                      <td className="p-3.5 sm:p-4 font-bold text-gray-900 whitespace-nowrap">{row.startLabel}</td>
+                      <td className="p-3.5 sm:p-4 font-semibold text-gray-700 whitespace-nowrap">{row.endLabel}</td>
+                      <td className="p-3.5 sm:p-4 text-gray-700 font-medium tabular-nums">{row.age}</td>
+                      <td className="p-3.5 sm:p-4 font-mono text-gray-900 font-bold tabular-nums">{row.totalDays}</td>
+                      <td className="p-3.5 sm:p-4 text-right whitespace-nowrap">
+                        <button
+                          type="button"
+                          onClick={() => loadDatesIntoCalculator(row.startIso, row.endIso)}
+                          className="text-xs font-bold text-indigo-600 hover:text-indigo-800 hover:underline"
+                        >
+                          Load dates
+                        </button>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-5 pt-2">
+              <div className="p-5 rounded-2xl bg-gray-50 border border-gray-200/70 space-y-2 text-sm text-gray-700">
+                <h3 className="font-black text-gray-900">Walkthrough: 25 Nov 1995 to 10 Mar 2026 (Borrowing Twice)</h3>
+                <p>
+                  Subtract years (<code className="font-mono text-xs">2026 - 1995 = 31</code>), months (<code className="font-mono text-xs">3 - 11 = -8</code>), and days (<code className="font-mono text-xs">10 - 25 = -15</code>). Borrow February 2026 (28 days): days become <code className="font-mono text-xs">-15 + 28 = 13</code> and months become <code className="font-mono text-xs">-9</code>. Borrow 1 year: years become <strong>30</strong> and months become <strong>3</strong> → <strong>30 years, 3 months, 13 days</strong> (11,063 days).
                 </p>
               </div>
-              <div className="space-y-1.5">
-                <h3 className="text-base font-black text-gray-900">2. Calculate Age Difference Between Two People</h3>
-                <p className="text-sm text-gray-600 leading-relaxed">
-                  Enter the older person&apos;s birthday first and the younger person&apos;s birthday second to measure the exact age gap in years, months, days, and total days. Even if you swap the order, our calculator handles both directions accurately.
+              <div className="p-5 rounded-2xl bg-gray-50 border border-gray-200/70 space-y-2 text-sm text-gray-700">
+                <h3 className="font-black text-gray-900">Why 1 Jan 2020 to 1 Jan 2025 Equals 1,827 Days</h3>
+                <p>
+                  Five common years equal <code className="font-mono text-xs">5 × 365 = 1,825</code> days, yet both <strong>29 February 2020</strong> and <strong>29 February 2024</strong> fall inside this range—adding two extra calendar days for an exact span of <strong>1,827 days exclusive</strong> (or <strong>1,828 days</strong> if inclusive).
                 </p>
               </div>
-              <div className="space-y-1.5">
-                <h3 className="text-base font-black text-gray-900">3. Measure Employment Tenure, Leases &amp; Contracts</h3>
+            </div>
+          </section>
+
+          {/* Leap Years, Feb 29 & Age Difference Section */}
+          <section className="space-y-5">
+            <h2 className="text-xl sm:text-2xl font-black text-gray-900 tracking-tight">
+              Leap Years, February 29 Birthdays &amp; Age Difference Rules
+            </h2>
+            <p className="text-sm sm:text-base text-gray-600 leading-relaxed max-w-3xl">
+              The Gregorian calendar adds February 29 when a year is divisible by 4, except century years which must be divisible by 400 (making 2000 and 2024 leap years, while 1900 and 2100 are common years). Between 15 March 1990 and 9 December 2026, nine leap days occur (1992 through 2024).
+            </p>
+            <figure>
+              <img
+                src="/images/age-calculator-leap-year-timeline.svg"
+                alt="Leap year timeline diagram showing nine February 29 leap days from 1990 to 2026 and borrow versus clamp birthday comparison"
+                width={1200}
+                height={675}
+                loading="lazy"
+                className="w-full h-auto rounded-2xl border border-gray-200 shadow-sm"
+              />
+              <figcaption className="text-xs text-gray-500 mt-2">
+                Nine leap days crossed between 1990 and 2026, Gregorian century rules, and February 29 non-leap-year conventions.
+              </figcaption>
+            </figure>
+
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 pt-2">
+              <div className="space-y-3">
+                <h3 className="text-base font-black text-gray-900">February 29 Birthdays in Non-Leap Years</h3>
+                <div className="overflow-x-auto border border-gray-200 rounded-2xl">
+                  <table className="w-full text-left border-collapse text-xs sm:text-sm">
+                    <thead className="bg-gray-50 border-b border-gray-200">
+                      <tr>
+                        <th className="p-3 font-black text-gray-500 uppercase">Span</th>
+                        <th className="p-3 font-black text-gray-500 uppercase">Days</th>
+                        <th className="p-3 font-black text-gray-500 uppercase">Borrow Rule</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr className="border-b border-gray-100">
+                        <td className="p-3 font-bold text-gray-900">29 Feb 2000 → 28 Feb 2001</td>
+                        <td className="p-3 font-mono tabular-nums">365</td>
+                        <td className="p-3 text-gray-700">0y 11m 30d (1y clamp)</td>
+                      </tr>
+                      <tr>
+                        <td className="p-3 font-bold text-gray-900">29 Feb 2000 → 1 Mar 2001</td>
+                        <td className="p-3 font-mono tabular-nums">366</td>
+                        <td className="p-3 text-gray-700">1y 0m 0d</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+
+              <div className="space-y-3">
+                <h3 className="text-base font-black text-gray-900">Age at a Date vs. Age Difference Between People</h3>
                 <p className="text-sm text-gray-600 leading-relaxed">
-                  Enable <strong>Include end date (+1 day)</strong> when calculating inclusive contract spans, project timelines, or legal notice periods where both the start day and final day count toward the total.
+                  Entering two birth dates yields a permanent gap—for example, siblings born <strong>3 July 1995</strong> and <strong>15 January 1998</strong> are always exactly <strong>2 years, 6 months, 12 days (927 days)</strong> apart regardless of today&apos;s date. Want biological stats and side-by-side life timelines? Try our <Link to="/" className="text-indigo-600 font-semibold hover:underline">Date of Birth &amp; Age Difference Calculator</Link>.
                 </p>
               </div>
-              <div className="space-y-1.5">
-                <h3 className="text-base font-black text-gray-900">4. Count Business Days &amp; Leap Days</h3>
-                <p className="text-sm text-gray-600 leading-relaxed">
-                  Review the automatic breakdown of Monday–Friday workdays versus Saturday–Sunday weekend days, plus the exact count of February 29 leap days crossed inside the date range.
-                </p>
+            </div>
+          </section>
+
+          {/* Excel, Sheets, JS & Python Reference */}
+          <section className="space-y-4">
+            <h2 className="text-xl sm:text-2xl font-black text-gray-900 tracking-tight">
+              Calculate Age Between Two Dates in Excel, Sheets, JavaScript &amp; Python
+            </h2>
+            <p className="text-sm text-gray-600 max-w-3xl">
+              Need the same arithmetic in spreadsheets or code? Use <code className="font-mono text-xs bg-gray-100 px-1.5 py-0.5 rounded">DATEDIF</code> in Excel/Google Sheets or UTC-safe date objects so daylight saving shifts cannot cause off-by-one-day bugs:
+            </p>
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
+              <div className="space-y-2 min-w-0">
+                <h3 className="text-sm font-black text-gray-900">Excel &amp; Google Sheets</h3>
+                <pre className="overflow-x-auto bg-slate-900 text-slate-100 rounded-2xl p-4 text-xs font-mono leading-relaxed">
+{`=DATEDIF(A2,B2,"Y") & "y " &
+ DATEDIF(A2,B2,"YM") & "m " &
+ DATEDIF(A2,B2,"MD") & "d"
+
+// Total exclusive days:
+=B2-A2`}
+                </pre>
               </div>
+              <div className="space-y-2 min-w-0">
+                <h3 className="text-sm font-black text-gray-900">JavaScript (UTC Safe)</h3>
+                <pre className="overflow-x-auto bg-slate-900 text-slate-100 rounded-2xl p-4 text-xs font-mono leading-relaxed">
+{`const ms = Date.UTC(2026,11,9)
+         - Date.UTC(1990,2,15);
+const totalDays = Math.floor(
+  ms / 86400000
+); // 13418`}
+                </pre>
+              </div>
+              <div className="space-y-2 min-w-0">
+                <h3 className="text-sm font-black text-gray-900">Python (dateutil)</h3>
+                <pre className="overflow-x-auto bg-slate-900 text-slate-100 rounded-2xl p-4 text-xs font-mono leading-relaxed">
+{`from datetime import date
+from dateutil.relativedelta import relativedelta
+
+s, e = date(1990,3,15), date(2026,12,9)
+r = relativedelta(e, s)
+# 36 8 24 (13418 days)`}
+                </pre>
+              </div>
+            </div>
+          </section>
+
+          {/* When Exact Age Matters & 7 Common Mistakes */}
+          <section className="space-y-6">
+            <div className="space-y-4">
+              <h2 className="text-xl sm:text-2xl font-black text-gray-900 tracking-tight">
+                When Exact Age Between Two Dates Matters
+              </h2>
+              <div className="overflow-x-auto border border-gray-200 rounded-2xl">
+                <table className="w-full text-left border-collapse text-sm">
+                  <thead className="bg-gray-50 border-b border-gray-200">
+                    <tr>
+                      <th className="p-3.5 sm:p-4 text-xs font-black uppercase tracking-wider text-gray-500">Field</th>
+                      <th className="p-3.5 sm:p-4 text-xs font-black uppercase tracking-wider text-gray-500">Typical Question</th>
+                      <th className="p-3.5 sm:p-4 text-xs font-black uppercase tracking-wider text-gray-500">Start Date</th>
+                      <th className="p-3.5 sm:p-4 text-xs font-black uppercase tracking-wider text-gray-500">End Date</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {domainUseCases.map((item) => (
+                      <tr key={item.field} className="border-b border-gray-100 last:border-b-0">
+                        <td className="p-3.5 sm:p-4 font-bold text-gray-900 whitespace-nowrap">{item.field}</td>
+                        <td className="p-3.5 sm:p-4 text-gray-600">{item.question}</td>
+                        <td className="p-3.5 sm:p-4 text-gray-700 whitespace-nowrap">{item.start}</td>
+                        <td className="p-3.5 sm:p-4 text-gray-700 whitespace-nowrap">{item.end}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div className="space-y-3 pt-2">
+              <h3 className="text-lg font-black text-gray-900">Seven Common Mistakes That Give the Wrong Answer</h3>
+              <ol className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-2.5 text-sm text-gray-600 list-decimal pl-5">
+                <li><strong className="text-gray-900">Dividing days by 365</strong> (turns 13,418 days into 36.8 instead of 36y 8m 24d).</li>
+                <li><strong className="text-gray-900">Treating every month as 30 days</strong> instead of 28, 29, 30, or 31 days.</li>
+                <li><strong className="text-gray-900">Mixing DD/MM and MM/DD formats</strong> (use ISO pickers to remove ambiguity).</li>
+                <li><strong className="text-gray-900">Forgetting leap years</strong> such as 2000, 2020, and 2024 across multi-year spans.</li>
+                <li><strong className="text-gray-900">Counting the end date accidentally</strong> when calculating exclusive age.</li>
+                <li><strong className="text-gray-900">Using local timestamps</strong> affected by 23-hour or 25-hour daylight saving shifts.</li>
+                <li><strong className="text-gray-900">Rounding up for cutoff eligibility</strong> when strict organization cutoffs apply.</li>
+              </ol>
             </div>
           </section>
 
@@ -890,23 +1157,46 @@ export default function AgeBetweenDatesPage() {
             </div>
           </section>
 
-          {/* Clean Unboxed Topic Tags */}
-          <section className="pt-4 border-t border-gray-100">
-            <h2 className="text-xs font-black uppercase tracking-wider text-gray-400 mb-2">
-              Related Keywords &amp; Topics
-            </h2>
-            <p className="text-xs sm:text-sm text-gray-500 leading-relaxed">
-              {TOPIC_TAGS.map((tag, idx) => (
-                <React.Fragment key={tag}>
-                  <span>{tag}</span>
-                  {idx < TOPIC_TAGS.length - 1 && (
-                    <span aria-hidden="true" className="mx-2 text-gray-300">
-                      ·
-                    </span>
-                  )}
-                </React.Fragment>
-              ))}
-            </p>
+          {/* Guide Callout & Sources */}
+          <section className="pt-4 border-t border-gray-100 space-y-5">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-5 rounded-2xl bg-indigo-50/70 border border-indigo-100">
+              <div className="space-y-1">
+                <p className="text-sm font-black text-gray-900">
+                  Want the full editorial guide with step-by-step spreadsheets and examples?
+                </p>
+                <p className="text-xs sm:text-sm text-gray-600">
+                  Read our companion article covering exact borrow-method walkthroughs, century leap-year rules, and international age systems.
+                </p>
+              </div>
+              <Link
+                to="/blog/age-calculator-between-two-dates"
+                className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-bold transition-colors shrink-0"
+              >
+                <span>Read Full Guide</span>
+                <ArrowRight className="w-4 h-4" />
+              </Link>
+            </div>
+
+            <div>
+              <h2 className="text-xs font-black uppercase tracking-wider text-gray-400 mb-2">
+                References &amp; Related Topics
+              </h2>
+              <p className="text-xs text-gray-500 leading-relaxed mb-2">
+                Methodology benchmarks cross-checked against standard Gregorian references (W3Schools, Microsoft DATEDIF documentation, CalculatorSoup, Pearson, Omni Calculator, and Reuters international age reporting).
+              </p>
+              <p className="text-xs sm:text-sm text-gray-500 leading-relaxed">
+                {TOPIC_TAGS.map((tag, idx) => (
+                  <React.Fragment key={tag}>
+                    <span>{tag}</span>
+                    {idx < TOPIC_TAGS.length - 1 && (
+                      <span aria-hidden="true" className="mx-2 text-gray-300">
+                        ·
+                      </span>
+                    )}
+                  </React.Fragment>
+                ))}
+              </p>
+            </div>
           </section>
         </article>
 
@@ -951,14 +1241,25 @@ export default function AgeBetweenDatesPage() {
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <Link
+              to="/blog/age-calculator-between-two-dates"
+              className="p-4 rounded-2xl bg-indigo-50/50 hover:bg-indigo-50 border border-indigo-100 transition-colors group"
+            >
+              <p className="text-sm font-black text-gray-900 group-hover:text-indigo-600 mb-1">
+                Age Calculator Between Two Dates: Complete Formula Guide
+              </p>
+              <p className="text-xs text-gray-600">
+                Step-by-step borrow method, Feb 29 leap-year edge cases, spreadsheet formulas, and worked examples.
+              </p>
+            </Link>
+            <Link
               to="/"
               className="p-4 rounded-2xl bg-gray-50 hover:bg-indigo-50/60 border border-gray-100 transition-colors group"
             >
               <p className="text-sm font-black text-gray-900 group-hover:text-indigo-600 mb-1">
-                Life Stats &amp; Life Expectancy Calculator
+                Life Stats &amp; Date of Birth Calculator
               </p>
               <p className="text-xs text-gray-500">
-                Track live seconds lived, lifetime heartbeats, breaths, sleep hours, and 10,000-day milestones.
+                Track live seconds lived, lifetime heartbeats, breaths, sleep hours, and Compare Mode age differences.
               </p>
             </Link>
             <Link
@@ -966,32 +1267,21 @@ export default function AgeBetweenDatesPage() {
               className="p-4 rounded-2xl bg-gray-50 hover:bg-indigo-50/60 border border-gray-100 transition-colors group"
             >
               <p className="text-sm font-black text-gray-900 group-hover:text-indigo-600 mb-1">
-                How Many Days Have I Lived? Complete Formula Guide
+                How Many Days Have I Lived? Days Between Dates Guide
               </p>
               <p className="text-xs text-gray-500">
                 Learn how leap years and day counts shape age milestones like 10,000 and 20,000 days alive.
               </p>
             </Link>
             <Link
-              to="/blog/age-in-seconds-minutes-hours-calculator-guide"
+              to="/blog/beyond-calendar-birthday-date-calculator-insights"
               className="p-4 rounded-2xl bg-gray-50 hover:bg-indigo-50/60 border border-gray-100 transition-colors group"
             >
               <p className="text-sm font-black text-gray-900 group-hover:text-indigo-600 mb-1">
-                Age in Seconds, Minutes &amp; Hours Explained
+                Beyond the Calendar: Birthday Countdown &amp; Milestones
               </p>
               <p className="text-xs text-gray-500">
-                See when you pass 1 billion seconds alive and how exact clock time converts across decades.
-              </p>
-            </Link>
-            <Link
-              to="/blog/life-stats-life-statistics"
-              className="p-4 rounded-2xl bg-gray-50 hover:bg-indigo-50/60 border border-gray-100 transition-colors group"
-            >
-              <p className="text-sm font-black text-gray-900 group-hover:text-indigo-600 mb-1">
-                Life Stats 2026: Life Expectancy &amp; Key Statistics
-              </p>
-              <p className="text-xs text-gray-500">
-                Compare chronological age spans with official CDC and WHO life expectancy benchmarks.
+                Explore birthday countdowns, leap-year birthday milestones, and cosmic distance traveled.
               </p>
             </Link>
           </div>

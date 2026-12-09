@@ -3476,6 +3476,14 @@ const BlogPostPage = () => {
               tr: ({ children }) => <tr className="border-b border-gray-50 last:border-b-0 hover:bg-gray-50/50 transition-colors">{children}</tr>,
               th: ({ children }) => <th className="p-3 sm:p-4 text-[11px] sm:text-xs font-black text-gray-400 uppercase tracking-wider whitespace-nowrap">{children}</th>,
               td: ({ children }) => <td className="p-3 sm:p-4 text-xs sm:text-sm font-bold text-gray-700">{children}</td>,
+              pre: ({ children }) => <pre className="overflow-x-auto my-6 sm:my-8 p-4 sm:p-6 rounded-2xl bg-slate-900 text-slate-100 text-xs sm:text-sm font-mono leading-relaxed shadow-sm">{children}</pre>,
+              code: ({ className, children }) => {
+                const isBlock = Boolean(className && className.startsWith('language-'));
+                if (isBlock) {
+                  return <code className="font-mono text-slate-100">{children}</code>;
+                }
+                return <code className="bg-gray-100 text-indigo-700 px-1.5 py-0.5 rounded font-mono text-[0.875em] font-semibold break-words">{children}</code>;
+              },
               strong: ({ children }) => <strong className="font-black text-gray-900">{children}</strong>,
             }}
           >

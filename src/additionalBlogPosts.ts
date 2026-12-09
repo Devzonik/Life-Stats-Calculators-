@@ -2421,6 +2421,335 @@ Bookmark this page, because we refresh these numbers whenever new official data 
 * Our World in Data, *Life Expectancy*
 * The Lancet, *GBD 2023 Demographics Collaborators* (2025)
 `
+  },
+  {
+    title: "Age Calculator Between Two Dates: Find Exact Age in Years, Months and Days",
+    seoTitle: "Age Calculator Between Two Dates: Formula, Examples & FAQs",
+    excerpt: "Learn how to calculate exact age between two dates in years, months and days, including the borrow rule, Feb 29 leap year edge cases, worked examples, and Excel and Google Sheets formulas.",
+    metaDescription: "Learn how to calculate exact age between two dates in years, months, and days with the borrow rule, leap year rules, worked examples, Excel, and FAQs.",
+    date: "December 9, 2026",
+    slug: "age-calculator-between-two-dates",
+    tags: ["Age Calculator", "Date Difference", "Leap Years", "Time Math"],
+    keywords: [
+      "age calculator between two dates",
+      "age between two dates",
+      "calculate age between two dates",
+      "date difference calculator",
+      "exact age calculator",
+      "age calculator years months days",
+      "how to calculate age from date of birth",
+      "age difference calculator"
+    ],
+    schemaType: "Article",
+    faqSchema: [
+      {
+        question: "How do I calculate the age between two dates?",
+        answer: "Subtract the earlier date from the later one: years first, then months, then days. If the days are negative, borrow a month, and if the months are negative, borrow a year. Or enter both dates into an age calculator between two dates and it does the borrowing for you."
+      },
+      {
+        question: "How do I calculate the age between two dates in Excel?",
+        answer: "Use =DATEDIF(start,end,\"Y\") for years, \"YM\" for leftover months and \"MD\" for leftover days. For total days, subtract the two cells. Google Sheets uses the same functions."
+      },
+      {
+        question: "How many days are between two dates?",
+        answer: "Subtract the start date from the end date. The count is exclusive by default, so 1 January to 2 January is 1 day. Add 1 if you want both end dates counted. For example, 15 March 1990 to 9 December 2026 is 13,418 days."
+      },
+      {
+        question: "How do I find the age difference between two people?",
+        answer: "Enter the older person's date of birth as the start date and the younger person's as the end date. The result is a fixed gap that never changes, such as 2 years, 6 months and 12 days for 3 July 1995 and 15 January 1998."
+      },
+      {
+        question: "Does the calculator count the end date?",
+        answer: "Age calculations normally do not. A person is 0 days old on the day of birth. Inclusive counting, which adds one day, is mainly used for leave, events and project schedules."
+      },
+      {
+        question: "How is age calculated for someone born on 29 February?",
+        answer: "In common years, tools treat the birthday as either 28 February or 1 March. The total number of days is the same under both rules, but the years, months and days breakdown can differ by one day or one month."
+      },
+      {
+        question: "Why is my age in years not equal to total days divided by 365?",
+        answer: "Years have 365 or 366 days, and months have 28 to 31, so a day count does not convert cleanly. In 13,418 days, dividing by 365 gives 36.8 years, but the calendar age is 36 years, 8 months and 24 days."
+      },
+      {
+        question: "Can I calculate age on a future date?",
+        answer: "Yes. Enter any later date as the end date to see how old someone will be on it, for example on a school cutoff, a retirement date or a milestone birthday."
+      },
+      {
+        question: "How far back can an age calculator go?",
+        answer: "Most tools use the modern Gregorian calendar. For example, the Almanac age calculator works for dates between 1753 and 2100. Before countries adopted the Gregorian calendar, which happened at different times, historical dates may not match a modern calculator exactly."
+      }
+    ],
+    content: `
+An **age calculator between two dates** tells you exactly how much time separates a start date, usually a date of birth, from an end date, which can be today or any date in the past or future. The answer comes back in years, months and days, and most tools also show the total in months, weeks, days, hours and minutes.
+
+That sounds simple until you try it by hand. Months have 28, 29, 30 or 31 days, leap years add an extra day, and a person born on 29 February technically has a birthday only once every four years. This guide shows how the calculation works, walks through verified examples, and explains the edge cases that make quick mental maths go wrong.
+
+**Quick answer:** To find the age between two dates, subtract the earlier date from the later one. Subtract years first, then months, then days. If the day or month result is negative, borrow from the next larger unit. **Example:** from 15 March 1990 to 9 December 2026 is **36 years, 8 months and 24 days**, or **13,418 days** in total.
+
+Want to run your own dates right away? Open our live [age calculator between two dates](/age-calculator-between-two-dates) or track live biological milestones with our [date of birth calculator](/).
+
+**In this guide you will learn:**
+* How to use an age calculator between two dates, step by step
+* The exact method for counting years, months and days, including the borrow rule
+* How leap years and 29 February birthdays are handled
+* Whether the end date is counted (inclusive vs exclusive)
+* How to do the same calculation in Excel and Google Sheets
+* Where exact age matters: HR, legal, school admissions, insurance, medicine and genealogy
+
+---
+
+## What Is an Age Calculator Between Two Dates?
+
+An [age calculator between two dates](/age-calculator-between-two-dates) measures the elapsed calendar time from one date to another. A standard age calculator fixes the end date at today. A "between two dates" [date difference calculator](/age-calculator-between-two-dates) lets you choose both dates, so you can answer questions such as:
+
+* How old was someone on a specific day, for example on the first day of school or on a policy start date?
+* How old will a child be on a future cutoff date?
+* How long did an employee, a contract or a project last, measured in years, months and days?
+* How many [days between dates](/blog/how-many-days-have-i-lived-complete-guide-life-stats) separate two events, such as a wedding and a first anniversary?
+
+The result is not found by dividing total days by 365. As W3Schools notes, counting the difference in calendar years, months and days is more involved than dividing the total number of days. A year is 365 or 366 days and a month ranges from 28 to 31, so a calculator has to follow the calendar rather than use one fixed average.
+
+### The Same Two Dates in Different Units
+
+Using a start date of **15 March 1990** and an end date of **9 December 2026**:
+
+| Unit | Result |
+| :--- | :--- |
+| **Years, months, days** | 36 years, 8 months, 24 days |
+| **Total months** | 440 months (plus 24 days) |
+| **Total weeks** | 1,916 weeks and 6 days |
+| **Total days** | 13,418 days |
+| **Total hours** | 322,032 hours |
+| **Total minutes** | 19,321,920 minutes |
+
+Notice that "36 years" is not simply 13,418 divided by 365 (which gives about 36.8). Years and months are calendar units, so the only dependable single-unit total is the day count. You can explore more time-unit conversions in our [age in seconds, minutes and hours guide](/blog/age-in-seconds-minutes-hours-calculator-guide).
+
+---
+
+## How to Use an Age Calculator Between Two Dates
+
+Using our interactive [age calculator between two dates showing years, months and days](/age-calculator-between-two-dates) takes under ten seconds:
+
+1. **Enter the start date.** This is usually the date of birth, but it can be any starting point such as a hire date or contract start.
+2. **Enter the end date.** Choose today for current age, or pick any past or future date to find age on that day.
+3. **Check the order.** The earlier date goes first. If you reverse them, a good tool swaps them or shows the same gap.
+4. **Choose inclusive or exclusive counting if offered.** Most age results use the exclusive method, where the end date is not counted. The "Inclusive vs Exclusive" section below explains the difference.
+5. **Read your result.** Review the main readout in years, months and days, then use the total days, weeks and hours if you need a single number.
+
+**Tip:** Use the full four-digit year and a consistent date format. Entering \`03/04/2020\` means 3 April in the UK, Australia and most of the world, but 4 March in the USA. A date picker removes the ambiguity.
+
+---
+
+## How the Age Calculation Works (Years, Months and Days)
+
+The method is the same long subtraction you learned at school, with one twist: the "borrowed" amount depends on the calendar. Take a start date (**D1/M1/Y1**) and an end date (**D2/M2/Y2**), with the end date later.
+
+1. **Subtract the years:** \`Y2 - Y1\`
+2. **Subtract the months:** \`M2 - M1\`
+3. **Subtract the days:** \`D2 - D1\`
+4. **If the days are negative, borrow one month.** Subtract 1 from the months and add the number of days in the month before the end date's month.
+5. **If the months are negative, borrow one year.** Subtract 1 from the years and add 12 to the months.
+
+\`Age = (Y2 - Y1) years + (M2 - M1) months + (D2 - D1) days, with borrowing\`
+
+![Borrow-method diagram showing Gregorian subtraction from 15 March 1990 to 9 December 2026](/images/age-calculator-borrow-method-diagram.svg)
+
+### Why the "Days in the Previous Month" Rule Matters
+
+When you borrow a month, you are borrowing the month that has just finished. For an end date in March, you add the days in February (28 or 29). For an end date in December, you add 30 for November. This keeps the result consistent: adding the answer back to the start date lands exactly on the end date.
+
+Some calculators use a simplified average month of 30.4167 days (365 divided by 12), as CalculatorSoup describes. That is fine for rough planning, but legal, school and medical uses should rely on true calendar months.
+
+Month-end start dates need a stated rule. When the start date is the 29th, 30th or 31st, the target month may be too short. Tools then follow one of two conventions: borrow days from the month before the end date (the method above), or add whole months to the start date and clamp to the last day of a shorter month before counting leftover days. The two agree for almost every date pair but can differ by a month or a few days at month ends. For example, **31 August 2015 to 28 February 2026** is **10 years, 5 months, 28 days** by the borrow method and **10 years, 6 months, 0 days** by the clamp method. The total day count (**3,834 days**) is identical either way, which is why it is the safest figure for contracts and records.
+
+---
+
+## Worked Examples of Age Between Two Dates
+
+Every result below was checked with a script, so you can use them to test any calculator, including your own:
+
+| Start date | End date | Age between the dates | Total days |
+| :--- | :--- | :--- | :--- |
+| **15 March 1990** | **9 December 2026** | 36 years, 8 months, 24 days | 13,418 |
+| **25 November 1995** | **10 March 2026** | 30 years, 3 months, 13 days | 11,063 |
+| **20 June 1985** | **9 December 2026** | 41 years, 5 months, 19 days | 15,147 |
+| **10 May 2018** | **9 December 2026** | 8 years, 6 months, 29 days | 3,135 |
+| **1 January 2020** | **1 January 2025** | 5 years, 0 months, 0 days | 1,827 |
+
+The last row has **1,827 days** rather than 1,825 because **29 February 2020** and **29 February 2024** both fall inside the range.
+
+### Example 1: 15 March 1990 to 9 December 2026
+1. **Years:** \`2026 - 1990 = 36\`
+2. **Months:** \`12 - 3 = 9\`
+3. **Days:** \`9 - 15 = -6\`. This is negative, so borrow a month.
+4. **Adjust:** Months become \`8\`. Add the **30 days of November** (the month before December) to get \`24 days\`.
+
+**Result:** **36 years, 8 months, 24 days**.
+
+### Example 2: 25 November 1995 to 10 March 2026 (Borrowing Twice)
+1. **Years:** \`2026 - 1995 = 31\`
+2. **Months:** \`3 - 11 = -8\`
+3. **Days:** \`10 - 25 = -15\`. Borrow a month: months become \`-9\`, and days become \`-15 + 28\` (February 2026) \`= 13\`.
+4. **Months are still negative**, so borrow a year: years become \`30\` and months become \`-9 + 12 = 3\`.
+
+**Result:** **30 years, 3 months, 13 days**. This is the case people most often get wrong by hand, because two borrows are needed.
+
+---
+
+## Leap Years, 29 February Birthdays and Inclusive vs Exclusive Counting
+
+### How Leap Years Affect the Result
+
+The Gregorian calendar adds 29 February to a year when the year is divisible by 4, except century years, which must be divisible by 400. That makes **2000** and **2024** leap years, and **1900** and **2100** common years. Between 15 March 1990 and 9 December 2026, nine leap days fall inside the range (1992, 1996, 2000, 2004, 2008, 2012, 2016, 2020 and 2024), which is why dividing days by 365 gives the wrong number of years.
+
+![Leap year timeline showing nine leap days between 1990 and 2026 and Feb 29 birthday comparison](/images/age-calculator-leap-year-timeline.svg)
+
+### Someone Born on 29 February
+
+In a common year there is no 29 February, so tools must choose a rule. Some count the birthday on 28 February, others on 1 March. Pearson's age calculator, for instance, lets the user choose and defaults to 1 March. The month-and-day result changes with the rule, but the total days do not:
+
+| Start | End | Total days | Borrow method | Clamp method |
+| :--- | :--- | :--- | :--- | :--- |
+| **29 Feb 2000** | **28 Feb 2001** | 365 | 0 years, 11 months, 30 days | 1 year, 0 months, 0 days |
+| **29 Feb 2000** | **1 Mar 2001** | 366 | 1 year, 0 months, 0 days | 1 year, 0 months, 1 day |
+
+For legal or official purposes, the rule that applies depends on the country and the document, so check the relevant regulation rather than relying on a general-purpose tool. For milestone tracking around birthdays, explore our [birthday countdown and milestone guide](/blog/beyond-calendar-birthday-date-calculator-insights).
+
+### Inclusive vs Exclusive End Date
+
+An **exclusive count** leaves out the end date, so 1 January to 2 January is 1 day. An **inclusive count** includes both ends, so the same pair is 2 days. Age is almost always exclusive: a baby is 0 days old on the day of birth and 1 day old the next day. Omni Calculator also states that its years-between-dates tool does not count the end date by default.
+
+Inclusive counting suits leave requests, event schedules and project timelines, where both the first and last day are worked or attended. For example, 1 January 2020 to 1 January 2025 is **1,827 days exclusive** and **1,828 days inclusive**.
+
+---
+
+## Age Between Two Dates vs Age Difference Between Two People
+
+The two searches use the same maths but answer different questions. If you want to compare two timelines side by side, check our [age difference calculator](/) in Compare Mode.
+
+| Feature | Age at a date | Age difference between two people |
+| :--- | :--- | :--- |
+| **Start date** | Date of birth | Older person's date of birth |
+| **End date** | Any chosen date (today, a cutoff, an event) | Younger person's date of birth |
+| **Answers** | How old was or will someone be on that date? | How much older is one person than the other? |
+| **Changes over time?** | Yes, grows each day | No, it is fixed from the day the younger person is born |
+
+A useful consequence is that the gap between two fixed dates never changes, as Coddy's age difference tool points out. Only the gap measured in whole years appears to move, because it depends on whether each person's birthday has passed in the current year.
+
+**Example:** one sibling was born on **3 July 1995** and the other on **15 January 1998**. Enter 3 July 1995 as the start date and 15 January 1998 as the end date. The age gap is **2 years, 6 months and 12 days (927 days)**, no matter what today's date is.
+
+---
+
+## How to Calculate Age Between Two Dates in Excel and Google Sheets
+
+An online [age calculator between two dates](/age-calculator-between-two-dates) is the fastest route, but the same result is easy to reproduce in spreadsheets you already use. The formula below returns **1 year, 1 month and 1 day** for 20 January 2023 to 21 February 2024 (397 days), the same example used in Microsoft's Excel community answers.
+
+### Excel and Google Sheets
+
+Put the start date in \`A2\` and the end date in \`B2\`. Both programs support the \`DATEDIF\` function:
+
+\`\`\`excel
+=DATEDIF(A2,B2,"Y") & " years, " & DATEDIF(A2,B2,"YM") & " months, " & DATEDIF(A2,B2,"MD") & " days"
+\`\`\`
+
+* \`"Y"\` returns complete years, \`"YM"\` returns the leftover months, and \`"MD"\` returns the leftover days.
+* For the total number of days, use \`=B2-A2\` or \`=DAYS(B2,A2)\`.
+* Microsoft documents that the \`"MD"\` unit can give inaccurate results in some month-end cases, so cross-check those with the day count.
+
+---
+
+## When Exact Age Between Two Dates Matters
+
+Rounding to "about 36" is fine in conversation, but many decisions depend on the exact number of years, months and days.
+
+| Field | Typical question | Start date | End date |
+| :--- | :--- | :--- | :--- |
+| **School admissions** | Is the child old enough on the cutoff date? | Date of birth | Admission cutoff date |
+| **HR and payroll** | How long has this person worked here? Are they eligible for a benefit? | Hire date | Review or payroll date |
+| **Insurance and pensions** | What was the age at the policy start or will it be at retirement? | Date of birth | Policy or retirement date |
+| **Healthcare** | What is the child's chronological age for a growth check or vaccine schedule? | Date of birth | Appointment date |
+| **Sports and competitions** | Which age category applies? | Date of birth | Category cutoff date |
+| **Legal and contracts** | Was the person an adult when a document was signed? | Date of birth | Signing date |
+| **Genealogy** | How old was an ancestor at marriage or death? | Birth record date | Event record date |
+| **Personal milestones** | How long have we been together? How old is the baby in weeks? | Event date | Today |
+
+Cutoff dates, age definitions and rounding rules are set by each school district, insurer, sports body or country. Use a calculator to get the exact figure, then apply the rule published by the organisation that will make the decision.
+
+---
+
+## Common Mistakes and Different Ways of Counting Age
+
+### Seven Mistakes That Give the Wrong Answer
+
+1. **Dividing days by 365.** It ignores leap days and gives decimals such as 36.8 years instead of 36 years, 8 months.
+2. **Treating every month as 30 days.** Real months run from 28 to 31 days, so errors build up across a long range.
+3. **Mixing date formats.** \`05/06/2024\` is 5 June in most of the world and 6 May in the USA.
+4. **Forgetting leap days.** A range such as 1 January 2020 to 1 January 2025 holds two extra days.
+5. **Counting the end date by accident.** Decide in advance whether the count is inclusive or exclusive.
+6. **Using timestamps in code.** Local times with daylight saving can create a 23 or 25 hour day. Compare calendar dates in UTC or use a date-only type.
+7. **Rounding down for eligibility.** "Almost 18" is not 18. Use the exact figure and the organisation's own rule.
+
+### Age Is Not Counted the Same Way Everywhere
+
+The standard, or international, method starts at zero at birth and adds a year on each birthday. Calculator.net notes that age can be counted differently in different cultures, and its tool uses the most common system.
+
+The best-known alternative was the traditional Korean method, where a baby was one year old at birth and everyone gained a year on 1 January. Reuters reported that South Korea required the international method in official use from 28 June 2023, making people a year or two younger on paper. Any calculator described in this guide uses the international method.
+
+---
+
+## Frequently Asked Questions About Age Calculators Between Two Dates
+
+### How do I calculate the age between two dates?
+Subtract the earlier date from the later one: years first, then months, then days. If the days are negative, borrow a month, and if the months are negative, borrow a year. Or enter both dates into an [age calculator between two dates](/age-calculator-between-two-dates) and it does the borrowing for you.
+
+### How do I calculate the age between two dates in Excel?
+Use \`=DATEDIF(start,end,"Y")\` for years, \`"YM"\` for leftover months and \`"MD"\` for leftover days. For total days, subtract the two cells. Google Sheets uses the same functions.
+
+### How many days are between two dates?
+Subtract the start date from the end date. The count is exclusive by default, so 1 January to 2 January is 1 day. Add 1 if you want both end dates counted. For example, 15 March 1990 to 9 December 2026 is 13,418 days.
+
+### How do I find the age difference between two people?
+Enter the older person's date of birth as the start date and the younger person's as the end date. The result is a fixed gap that never changes, such as 2 years, 6 months and 12 days for 3 July 1995 and 15 January 1998.
+
+### Does the calculator count the end date?
+Age calculations normally do not. A person is 0 days old on the day of birth. Inclusive counting, which adds one day, is mainly used for leave, events and project schedules.
+
+### How is age calculated for someone born on 29 February?
+In common years, tools treat the birthday as either 28 February or 1 March. The total number of days is the same under both rules, but the years, months and days breakdown can differ by one day or one month.
+
+### Why is my age in years not equal to total days divided by 365?
+Years have 365 or 366 days, and months have 28 to 31, so a day count does not convert cleanly. In 13,418 days, dividing by 365 gives 36.8 years, but the calendar age is 36 years, 8 months and 24 days.
+
+### Can I calculate age on a future date?
+Yes. Enter any later date as the end date to see how old someone will be on it, for example on a school cutoff, a retirement date or a milestone birthday.
+
+### How far back can an age calculator go?
+Most tools use the modern Gregorian calendar. For example, the Almanac age calculator works for dates between 1753 and 2100. Before countries adopted the Gregorian calendar, which happened at different times, historical dates may not match a modern calculator exactly.
+
+---
+
+## Conclusion: Get an Exact Age in Seconds
+
+An **age calculator between two dates** gives you the exact gap in years, months and days, plus the total days, weeks and hours, without borrowing months or counting leap years by hand. Remember the three rules that prevent most errors: put the earlier date first, decide whether the end date is counted, and use the total day count when two tools disagree at a month end.
+
+Ready to try it? Enter your two dates in our free [age calculator between two dates](/age-calculator-between-two-dates), then bookmark it for school cutoffs, contracts, anniversaries and family milestones.
+
+---
+
+## Sources
+
+* W3Schools: Date difference, date math and age tool
+* CalculatorSoup: Age calculator
+* Pearson: Age calculator
+* Omni Calculator: Years between two dates
+* Coddy: Age difference calculator
+* Microsoft Q&A: Years, months and days between two dates
+* Calculator.net: Age calculator
+* Reuters via VnExpress: South Korea scraps traditional age counting
+* Almanac: Age calculator
+
+*All worked examples and spreadsheet formulas were verified on 9 December 2026.*
+`
   }
 ];
 
