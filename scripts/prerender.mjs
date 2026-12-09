@@ -133,6 +133,7 @@ async function run() {
 
   const staticRoutes = [
     { path: '/', changefreq: 'daily', priority: '1.0', lastmod: TODAY_ISO },
+    { path: '/age-calculator-between-two-dates', changefreq: 'weekly', priority: '0.9', lastmod: TODAY_ISO },
     { path: '/blog', changefreq: 'daily', priority: '0.9', lastmod: TODAY_ISO },
     { path: '/about', changefreq: 'monthly', priority: '0.8', lastmod: TODAY_ISO },
     { path: '/brands-and-mentions', changefreq: 'monthly', priority: '0.7', lastmod: TODAY_ISO },

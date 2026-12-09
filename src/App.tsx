@@ -73,6 +73,7 @@ import AboutPage from './components/AboutPage';
 import ContactPage from './components/ContactPage';
 import DisclaimerPage from './components/DisclaimerPage';
 import BrandsMentionsPage from './components/BrandsMentionsPage';
+import AgeBetweenDatesPage from './components/AgeBetweenDatesPage';
 import CookieConsentBanner, { openCookieSettingsModal } from './components/CookieConsentBanner';
 import Breadcrumbs from './components/Breadcrumbs';
 import AuthorBio from './components/AuthorBio';
@@ -302,17 +303,20 @@ const Navbar = () => {
             </span>
           </Link>
 
-          <div className="hidden md:flex items-center space-x-8">
-            <Link to="/" className={cn("text-sm font-medium transition-colors", location.pathname === '/' ? 'text-indigo-600' : 'text-gray-600 hover:text-indigo-600')}>
+          <div className="hidden md:flex items-center space-x-7">
+            <Link to="/" className={cn("text-sm font-medium transition-colors whitespace-nowrap shrink-0", location.pathname === '/' ? 'text-indigo-600' : 'text-gray-600 hover:text-indigo-600')}>
               Calculator
             </Link>
-            <Link to="/blog" className={cn("text-sm font-medium transition-colors", location.pathname.startsWith('/blog') ? 'text-indigo-600' : 'text-gray-600 hover:text-indigo-600')}>
+            <Link to="/age-calculator-between-two-dates" className={cn("text-sm font-medium transition-colors whitespace-nowrap shrink-0", location.pathname === '/age-calculator-between-two-dates' ? 'text-indigo-600' : 'text-gray-600 hover:text-indigo-600')}>
+              Age Between Dates
+            </Link>
+            <Link to="/blog" className={cn("text-sm font-medium transition-colors whitespace-nowrap shrink-0", location.pathname.startsWith('/blog') ? 'text-indigo-600' : 'text-gray-600 hover:text-indigo-600')}>
               Blog
             </Link>
-            <Link to="/about" className={cn("text-sm font-medium transition-colors", location.pathname === '/about' ? 'text-indigo-600' : 'text-gray-600 hover:text-indigo-600')}>
+            <Link to="/about" className={cn("text-sm font-medium transition-colors whitespace-nowrap shrink-0", location.pathname === '/about' ? 'text-indigo-600' : 'text-gray-600 hover:text-indigo-600')}>
               About
             </Link>
-            <Link to="/contact" className={cn("text-sm font-medium transition-colors", location.pathname === '/contact' ? 'text-indigo-600' : 'text-gray-600 hover:text-indigo-600')}>
+            <Link to="/contact" className={cn("text-sm font-medium transition-colors whitespace-nowrap shrink-0", location.pathname === '/contact' ? 'text-indigo-600' : 'text-gray-600 hover:text-indigo-600')}>
               Contact
             </Link>
           </div>
@@ -341,6 +345,7 @@ const Navbar = () => {
           >
             <div className="px-4 pt-2 pb-5 space-y-1">
               <Link to="/" onClick={() => setIsOpen(false)} className={cn("block px-4 py-3 rounded-xl text-base font-semibold transition-colors", location.pathname === '/' ? 'bg-indigo-50 text-indigo-700' : 'text-gray-700 hover:bg-gray-50')}>Calculator</Link>
+              <Link to="/age-calculator-between-two-dates" onClick={() => setIsOpen(false)} className={cn("block px-4 py-3 rounded-xl text-base font-semibold transition-colors", location.pathname === '/age-calculator-between-two-dates' ? 'bg-indigo-50 text-indigo-700' : 'text-gray-700 hover:bg-gray-50')}>Age Between Dates</Link>
               <Link to="/blog" onClick={() => setIsOpen(false)} className={cn("block px-4 py-3 rounded-xl text-base font-semibold transition-colors", location.pathname.startsWith('/blog') ? 'bg-indigo-50 text-indigo-700' : 'text-gray-700 hover:bg-gray-50')}>Blog</Link>
               <Link to="/about" onClick={() => setIsOpen(false)} className={cn("block px-4 py-3 rounded-xl text-base font-semibold transition-colors", location.pathname === '/about' ? 'bg-indigo-50 text-indigo-700' : 'text-gray-700 hover:bg-gray-50')}>About</Link>
               <Link to="/contact" onClick={() => setIsOpen(false)} className={cn("block px-4 py-3 rounded-xl text-base font-semibold transition-colors", location.pathname === '/contact' ? 'bg-indigo-50 text-indigo-700' : 'text-gray-700 hover:bg-gray-50')}>Contact</Link>
@@ -373,6 +378,7 @@ const Footer = () => (
           <h4 className="font-semibold text-gray-900 mb-6">Explore</h4>
           <ul className="space-y-3 text-gray-600 text-sm">
             <li><Link to="/" className="hover:text-indigo-600 transition-colors font-medium">Life Stats Calculator</Link></li>
+            <li><Link to="/age-calculator-between-two-dates" className="hover:text-indigo-600 transition-colors font-medium">Age Calculator Between Two Dates</Link></li>
             <li><Link to="/blog" className="hover:text-indigo-600 transition-colors font-medium">All Guides &amp; Articles ({BLOG_POSTS.length})</Link></li>
             <li><Link to="/about" className="hover:text-indigo-600 transition-colors font-medium">About Us &amp; Methodology</Link></li>
             <li><Link to="/brands-and-mentions" className="hover:text-indigo-600 transition-colors font-medium">Brands &amp; Mentions</Link></li>
@@ -598,7 +604,8 @@ const SEOContent = () => {
             <li><strong>Digital Footprint &amp; Habit Impact:</strong> Translate daily screen time, walking steps, and sleep averages into multi-decade totals.</li>
           </ul>
           <p>
-            Explore all{' '}
+            Need to check exact years, months, and days between any two dates? Try our dedicated{' '}
+            <Link to="/age-calculator-between-two-dates" className="text-indigo-600 font-bold underline">age calculator between two dates</Link>, explore all{' '}
             <Link to="/blog/life-stats-life-statistics" className="text-indigo-600 font-bold underline">key life statistics</Link>, browse our{' '}
             <Link to="/blog" className="text-indigo-600 font-bold underline">full research library</Link>, or read about our{' '}
             <Link to="/about" className="text-indigo-600 font-bold underline">data methodology</Link>.
@@ -3637,6 +3644,7 @@ export default function App() {
       <main className="flex-grow">
         <Routes>
           <Route path="/" element={<HomePage />} />
+          <Route path="/age-calculator-between-two-dates" element={<AgeBetweenDatesPage />} />
           <Route path="/index.html" element={<Navigate to="/" replace />} />
           <Route path="/blog" element={<BlogListPage />} />
           <Route path="/blog/:slug" element={<BlogPostPage />} />

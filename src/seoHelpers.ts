@@ -35,6 +35,49 @@ export const HOME_FAQS = [
   },
 ];
 
+export const AGE_BETWEEN_DATES_FAQS = [
+  {
+    question: 'How does the age calculator between two dates handle months with 28, 30, or 31 days?',
+    answer:
+      'Our age calculator uses exact Gregorian calendar subtraction rather than dividing by an average 30.44-day month. When subtracting days produces a negative number, it borrows the exact day count of the preceding calendar month (28, 29, 30, or 31 days) so the years, months, and days match official calendar rules.',
+  },
+  {
+    question: 'Does the calculator account for February 29 leap years?',
+    answer:
+      'Yes. Every leap year divisible by 4 (and century years divisible by 400, such as 2000) is automatically included. In addition to the exact years, months, and days breakdown, the tool displays the exact count of February 29 leap days crossed inside your selected date range.',
+  },
+  {
+    question: 'Can I calculate my age on a specific future or past date?',
+    answer:
+      'Yes. Enter your date of birth as the Start Date and choose any past or future calendar date as the End Date. You can quickly check how old you were on a historic date or how old you will be on a milestone anniversary or retirement date.',
+  },
+  {
+    question: 'How do I calculate the age difference between two people?',
+    answer:
+      'Enter the first person’s birth date in Start Date and the second person’s birth date in End Date. The calculator automatically determines the exact age gap in years, months, days, weeks, and total days—even if the dates are entered in reverse order.',
+  },
+  {
+    question: 'What does the "Include end date (+1 day)" option do?',
+    answer:
+      'Standard chronological age counts elapsed time from midnight of the start date to midnight of the end date. Checking "Include end date (+1 day)" adds the final calendar day into the span, which is useful for contract durations, school terms, hotel stays, or inclusive day counts.',
+  },
+  {
+    question: 'Does the age calculator between two dates also count weekdays and weekends?',
+    answer:
+      'Yes. Alongside total calendar days, the results panel calculates exact Monday–Friday workdays and Saturday–Sunday weekend days across the entire date range in constant time.',
+  },
+  {
+    question: 'Can I calculate hours, minutes, and seconds between two dates?',
+    answer:
+      'Yes. By default, dates are evaluated from midnight to midnight and converted into exact total hours, minutes, and seconds. Enable "Add time of day (HH:MM)" if you want to include specific birth times or timestamps.',
+  },
+  {
+    question: 'Are the dates I enter stored or sent to a server?',
+    answer:
+      'No. All date calculations run 100% client-side inside your browser. Your dates and results are never uploaded, logged, or stored on external servers.',
+  },
+];
+
 export const AUTHOR_PROFILE = {
   name: 'LifeStats Editorial Team',
   role: 'Data & Longevity Research Desk',
@@ -208,6 +251,114 @@ export function buildRouteMetadata(pathname: string): RouteSeoMetadata {
             '@id': `${SITE_URL}/#faq`,
             inLanguage: 'en-US',
             mainEntity: HOME_FAQS.map((item) => ({
+              '@type': 'Question',
+              name: item.question,
+              acceptedAnswer: { '@type': 'Answer', text: item.answer },
+            })),
+          },
+        ],
+      },
+    };
+  }
+
+  if (cleanPath === '/age-calculator-between-two-dates') {
+    const title = 'Age Calculator Between Two Dates | Exact Years, Months & Days';
+    const description =
+      'Free age calculator between two dates. Calculate exact age or duration in years, months, weeks, days, hours, weekdays, and leap days instantly in your browser.';
+    const keywords =
+      'age calculator between two dates, age difference calculator, calculate age between two dates, date to date age calculator, chronological age calculator, days between two dates, exact age calculator, time between two dates, months and days between two dates, working days between two dates, leap year age calculator';
+
+    return {
+      title,
+      description,
+      keywords,
+      canonicalUrl: fullUrl,
+      ogImage: DEFAULT_OG_IMAGE,
+      ogType: 'website',
+      robots: 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1',
+      jsonLd: {
+        '@context': 'https://schema.org',
+        '@graph': [
+          {
+            '@type': 'WebPage',
+            '@id': `${fullUrl}#webpage`,
+            inLanguage: 'en-US',
+            url: fullUrl,
+            name: title,
+            description,
+            datePublished: '2026-12-09T00:00:00.000Z',
+            dateModified: '2026-12-09T00:00:00.000Z',
+            isPartOf: { '@type': 'WebSite', '@id': `${SITE_URL}/#website` },
+            author: {
+              '@type': 'Organization',
+              name: AUTHOR_PROFILE.name,
+              url: AUTHOR_PROFILE.url,
+            },
+          },
+          {
+            '@type': 'SoftwareApplication',
+            '@id': `${fullUrl}#calculator`,
+            inLanguage: 'en-US',
+            name: 'Age Calculator Between Two Dates',
+            url: fullUrl,
+            operatingSystem: 'Any',
+            applicationCategory: 'UtilityApplication',
+            description,
+            featureList: [
+              'Exact Gregorian years, months, and days calculation',
+              'Total months, weeks, days, hours, minutes, and seconds conversion',
+              'Monday-Friday weekdays and weekend days breakdown',
+              'Leap year (February 29) counter and optional inclusive end-date toggle',
+              'Optional time-of-day precision and shareable result links',
+            ],
+            offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+          },
+          {
+            '@type': 'HowTo',
+            '@id': `${fullUrl}#howto`,
+            inLanguage: 'en-US',
+            name: 'How to Calculate Age Between Two Dates',
+            description:
+              'Step-by-step instructions to find exact chronological age or time duration between any two calendar dates.',
+            step: [
+              {
+                '@type': 'HowToStep',
+                position: 1,
+                name: 'Enter the Start Date',
+                text: 'Choose the date of birth or starting calendar date in the Start Date field.',
+              },
+              {
+                '@type': 'HowToStep',
+                position: 2,
+                name: 'Select the End Date',
+                text: 'Pick any past, present, or future target date in the End Date field, and optionally enable inclusive day counting or time of day.',
+              },
+              {
+                '@type': 'HowToStep',
+                position: 3,
+                name: 'Read Your Exact Age Breakdown',
+                text: 'Review the exact years, months, and days alongside total weeks, total days, weekdays, weekend days, hours, seconds, and leap days.',
+              },
+            ],
+          },
+          {
+            '@type': 'BreadcrumbList',
+            '@id': `${fullUrl}#breadcrumb`,
+            itemListElement: [
+              { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/` },
+              {
+                '@type': 'ListItem',
+                position: 2,
+                name: 'Age Calculator Between Two Dates',
+                item: fullUrl,
+              },
+            ],
+          },
+          {
+            '@type': 'FAQPage',
+            '@id': `${fullUrl}#faq`,
+            inLanguage: 'en-US',
+            mainEntity: AGE_BETWEEN_DATES_FAQS.map((item) => ({
               '@type': 'Question',
               name: item.question,
               acceptedAnswer: { '@type': 'Answer', text: item.answer },
