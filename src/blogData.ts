@@ -3313,8 +3313,19 @@ Take control of your personal timeline. Map your milestones, compound your asset
   }
 ];
 
+const CONSOLIDATED_DUPLICATE_SLUGS = new Set([
+  'heartbeats-lifetime-life-stat',
+  'how-old-am-i-in-seconds-life-stats-calculator',
+  'minutes-alive-life-stats-calculator',
+  'how-many-days-have-i-been-alive-formula-life-stat',
+  'how-many-days-have-i-lived-my-life-stats',
+  'days-since-birth-life-stats-calculator',
+  'biological-vs-chronological-age-life-calculator',
+  'biological-vs-chronological-age-life-stats-guide',
+]);
+
 export const BLOG_POSTS: BlogPost[] = [
   ...ADDITIONAL_BLOG_POSTS.filter(p => p.slug === 'age-calculator-between-two-dates' || p.slug === 'life-stats-life-statistics' || p.slug === 'average-lifespan-of-american-male' || p.slug === 'life-stats' || p.slug === 'us-life-expectancy').reverse(),
   ...BASE_BLOG_POSTS,
   ...ADDITIONAL_BLOG_POSTS.filter(p => p.slug !== 'age-calculator-between-two-dates' && p.slug !== 'life-stats-life-statistics' && p.slug !== 'average-lifespan-of-american-male' && p.slug !== 'life-stats' && p.slug !== 'us-life-expectancy')
-];
+].filter(p => !CONSOLIDATED_DUPLICATE_SLUGS.has(p.slug));

@@ -15,10 +15,6 @@
           "value": "en-US"
         },
         {
-          "key": "X-Robots-Tag",
-          "value": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
-        },
-        {
           "key": "X-Content-Type-Options",
           "value": "nosniff"
         },
@@ -133,6 +129,46 @@
     {
       "source": "/blog/calcular-edad-en-segundos-minutos-horas-tiempo-vida",
       "destination": "/blog/age-in-seconds-minutes-hours-calculator-guide",
+      "permanent": true
+    },
+    {
+      "source": "/blog/heartbeats-lifetime-life-stat",
+      "destination": "/blog/how-many-heartbeats-in-a-human-lifetime-numbers",
+      "permanent": true
+    },
+    {
+      "source": "/blog/how-old-am-i-in-seconds-life-stats-calculator",
+      "destination": "/blog/age-in-seconds-minutes-hours-calculator-guide",
+      "permanent": true
+    },
+    {
+      "source": "/blog/minutes-alive-life-stats-calculator",
+      "destination": "/blog/age-in-seconds-minutes-hours-calculator-guide",
+      "permanent": true
+    },
+    {
+      "source": "/blog/how-many-days-have-i-been-alive-formula-life-stat",
+      "destination": "/blog/how-many-days-have-i-lived-complete-guide-life-stats",
+      "permanent": true
+    },
+    {
+      "source": "/blog/how-many-days-have-i-lived-my-life-stats",
+      "destination": "/blog/how-many-days-have-i-lived-complete-guide-life-stats",
+      "permanent": true
+    },
+    {
+      "source": "/blog/days-since-birth-life-stats-calculator",
+      "destination": "/blog/how-many-days-have-i-lived-complete-guide-life-stats",
+      "permanent": true
+    },
+    {
+      "source": "/blog/biological-vs-chronological-age-life-calculator",
+      "destination": "/blog/biological-age-vs-chronological-age-how-to-calculate-longevity",
+      "permanent": true
+    },
+    {
+      "source": "/blog/biological-vs-chronological-age-life-stats-guide",
+      "destination": "/blog/biological-age-vs-chronological-age-how-to-calculate-longevity",
       "permanent": true
     }
   ]

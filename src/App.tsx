@@ -410,7 +410,7 @@ const Footer = () => (
             <li><Link to="/blog/average-lifespan-of-american-male" className="hover:text-indigo-600 transition-colors">Average American Male Lifespan</Link></li>
             <li><Link to="/blog/life-stats" className="hover:text-indigo-600 transition-colors">Life Stats &amp; Expectancy (2026)</Link></li>
             <li><Link to="/blog/us-life-expectancy" className="hover:text-indigo-600 transition-colors">US Life Expectancy (CDC Data)</Link></li>
-            <li><Link to="/blog/how-many-days-have-i-lived-life-stats-calculator" className="hover:text-indigo-600 transition-colors">Days Lived Calculator</Link></li>
+            <li><Link to="/blog/how-many-days-have-i-lived-complete-guide-life-stats" className="hover:text-indigo-600 transition-colors">Days Lived Guide &amp; Formula</Link></li>
           </ul>
         </div>
         <div>
@@ -3290,7 +3290,15 @@ const LEGACY_SLUG_REDIRECTS: Record<string, string> = {
   'cuantos-dias-he-vivido-calculadora-estadisticas-vida': 'how-many-days-have-i-lived-complete-guide-life-stats',
   'edad-biologica-vs-cronologica-como-calcularla-salud': 'biological-age-vs-chronological-age-how-to-calculate-longevity',
   'cuantos-latidos-da-el-corazon-en-una-vida-humana': 'how-many-heartbeats-in-a-human-lifetime-numbers',
-  'calcular-edad-en-segundos-minutos-horas-tiempo-vida': 'age-in-seconds-minutes-hours-calculator-guide'
+  'calcular-edad-en-segundos-minutos-horas-tiempo-vida': 'age-in-seconds-minutes-hours-calculator-guide',
+  'heartbeats-lifetime-life-stat': 'how-many-heartbeats-in-a-human-lifetime-numbers',
+  'how-old-am-i-in-seconds-life-stats-calculator': 'age-in-seconds-minutes-hours-calculator-guide',
+  'minutes-alive-life-stats-calculator': 'age-in-seconds-minutes-hours-calculator-guide',
+  'how-many-days-have-i-been-alive-formula-life-stat': 'how-many-days-have-i-lived-complete-guide-life-stats',
+  'how-many-days-have-i-lived-my-life-stats': 'how-many-days-have-i-lived-complete-guide-life-stats',
+  'days-since-birth-life-stats-calculator': 'how-many-days-have-i-lived-complete-guide-life-stats',
+  'biological-vs-chronological-age-life-calculator': 'biological-age-vs-chronological-age-how-to-calculate-longevity',
+  'biological-vs-chronological-age-life-stats-guide': 'biological-age-vs-chronological-age-how-to-calculate-longevity'
 };
 
 const NotFoundPage = () => {

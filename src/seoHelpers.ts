@@ -198,6 +198,22 @@ function safeIsoDate(dateStr: string): string {
   return isNaN(parsed.getTime()) ? '2026-11-27T00:00:00.000Z' : parsed.toISOString();
 }
 
+function truncateAtWord(text: string, maxLen: number): string {
+  const clean = text.replace(/\s+/g, ' ').trim();
+  if (clean.length <= maxLen) return clean;
+  const sliced = clean.slice(0, maxLen - 1);
+  const lastSpace = sliced.lastIndexOf(' ');
+  const trimmed = lastSpace > Math.floor(maxLen * 0.6) ? sliced.slice(0, lastSpace) : sliced;
+  return `${trimmed.replace(/[,:;.\-–—|]+$/, '').trim()}`;
+}
+
+function formatSeoTitle(rawTitle: string): string {
+  const clean = rawTitle.replace(/\s+/g, ' ').trim();
+  if (clean.length <= 46) return `${clean} | LifeStats`;
+  if (clean.length <= 60) return clean;
+  return truncateAtWord(clean, 60);
+}
+
 export interface RouteSeoMetadata {
   title: string;
   description: string;
@@ -228,6 +244,20 @@ export function buildRouteMetadata(pathname: string): RouteSeoMetadata {
         '@context': 'https://schema.org',
         '@graph': [
           {
+            '@type': 'Organization',
+            '@id': `${SITE_URL}/#organization`,
+            name: 'LifeStats',
+            url: `${SITE_URL}/`,
+            email: 'devzonik@gmail.com',
+            logo: {
+              '@type': 'ImageObject',
+              url: PUBLISHER_LOGO,
+              width: 512,
+              height: 512,
+            },
+            sameAs: ['https://www.instagram.com/devzonik/'],
+          },
+          {
             '@type': 'WebSite',
             '@id': `${SITE_URL}/#website`,
             inLanguage: 'en-US',
@@ -235,19 +265,16 @@ export function buildRouteMetadata(pathname: string): RouteSeoMetadata {
             name: 'Life Stats & Life Expectancy Calculator',
             description:
               'Free online life stats and life expectancy calculator to measure days alive, seconds lived, heartbeats, biological age, and lifespan milestones.',
-            publisher: {
-              '@type': 'Organization',
-              name: 'LifeStats',
-              url: `${SITE_URL}/`,
-              logo: { '@type': 'ImageObject', url: PUBLISHER_LOGO },
-            },
+            publisher: { '@id': `${SITE_URL}/#organization` },
           },
           {
-            '@type': 'SoftwareApplication',
+            '@type': ['WebApplication', 'SoftwareApplication'],
+            '@id': `${SITE_URL}/#calculator`,
             inLanguage: 'en-US',
             name: 'Life Stats & Life Expectancy Calculator',
             url: `${SITE_URL}/`,
             operatingSystem: 'Any',
+            browserRequirements: 'Requires JavaScript',
             applicationCategory: 'UtilityApplication',
             offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
           },
@@ -301,12 +328,13 @@ export function buildRouteMetadata(pathname: string): RouteSeoMetadata {
             },
           },
           {
-            '@type': 'SoftwareApplication',
+            '@type': ['WebApplication', 'SoftwareApplication'],
             '@id': `${fullUrl}#calculator`,
             inLanguage: 'en-US',
             name: 'Age Calculator Between Two Dates',
             url: fullUrl,
             operatingSystem: 'Any',
+            browserRequirements: 'Requires JavaScript',
             applicationCategory: 'UtilityApplication',
             description,
             featureList: [
@@ -412,17 +440,15 @@ export function buildRouteMetadata(pathname: string): RouteSeoMetadata {
     const slug = cleanPath.slice('/blog/'.length);
     const post = BLOG_POSTS.find((p) => p.slug === slug);
     if (post) {
-      const resolvedTitle =
-        post.seoTitle ||
-        (post.title.length > 52 ? `${post.title} | LifeStats` : `${post.title} | Life Stats Calculator`);
-      const resolvedDescription = (post.metaDescription || post.excerpt).slice(0, 160);
+      const resolvedTitle = post.seoTitle ? truncateAtWord(post.seoTitle, 60) : formatSeoTitle(post.title);
+      const resolvedDescription = truncateAtWord(post.metaDescription || post.excerpt, 158);
       const coverPath = getCoverImageForPost(post);
       const coverUrl = `${SITE_URL}${coverPath}`;
       const faqs = getPostFaqs(post);
 
       const graphNodes: Record<string, unknown>[] = [
         {
-          '@type': post.schemaType || 'Article',
+          '@type': post.schemaType || 'BlogPosting',
           '@id': `${fullUrl}#article`,
           inLanguage: 'en-US',
           isPartOf: { '@type': 'WebPage', '@id': fullUrl },
@@ -439,7 +465,8 @@ export function buildRouteMetadata(pathname: string): RouteSeoMetadata {
           },
           publisher: {
             '@type': 'Organization',
-            name: 'Life Stats Calculator',
+            '@id': `${SITE_URL}/#organization`,
+            name: 'LifeStats',
             url: `${SITE_URL}/`,
             logo: { '@type': 'ImageObject', url: PUBLISHER_LOGO },
           },
@@ -485,45 +512,45 @@ export function buildRouteMetadata(pathname: string): RouteSeoMetadata {
 
   const staticPages: Record<string, { title: string; description: string; breadcrumbName: string }> = {
     '/about': {
-      title: 'About Us - LifeStats Calculator & Editorial Methodology',
+      title: 'About Us - LifeStats Calculator & Methodology',
       description:
-        'Learn about LifeStats (lifestats.online), our chronological and biological life-statistics engine, public CDC and UN data methodology, and privacy-first architecture.',
+        'Learn how LifeStats (lifestats.online) calculates life stats using public CDC, WHO, SSA, and UN data with a privacy-first browser architecture.',
       breadcrumbName: 'About Us',
     },
     '/brands-and-mentions': {
-      title: 'Brands & Mentions - LifeStats Calculator (lifestats.online)',
+      title: 'Brands & Mentions - LifeStats Calculator',
       description:
         'Explore official publications, software directories, browser extensions, design showcases, and community mentions featuring LifeStats Calculator.',
       breadcrumbName: 'Brands & Mentions',
     },
     '/contact': {
-      title: 'Contact Us - LifeStats Calculator (lifestats.online)',
+      title: 'Contact Us - LifeStats Calculator',
       description:
         'Contact the LifeStats team at lifestats.online for feedback, data corrections, GDPR/CCPA privacy requests, or advertising inquiries.',
       breadcrumbName: 'Contact Us',
     },
     '/privacy': {
-      title: 'Privacy Policy - LifeStats Calculator (lifestats.online)',
+      title: 'Privacy Policy - LifeStats Calculator',
       description:
-        'Read the Privacy Policy for LifeStats Calculator (lifestats.online). Learn about client-side processing, Google AdSense cookies, and your GDPR and CCPA rights.',
+        'Read the Privacy Policy for LifeStats (lifestats.online). Learn about client-side processing, Google AdSense cookies, and GDPR/CCPA user rights.',
       breadcrumbName: 'Privacy Policy',
     },
     '/cookies': {
-      title: 'Cookie Policy - LifeStats Calculator (lifestats.online)',
+      title: 'Cookie Policy - LifeStats Calculator',
       description:
-        'Read the LifeStats Cookie Policy. Learn how lifestats.online uses essential storage, analytics, and Google AdSense cookies, and manage your consent preferences.',
+        'Read the LifeStats Cookie Policy. Learn how lifestats.online uses essential storage, analytics, and Google AdSense cookies and manage consent.',
       breadcrumbName: 'Cookie Policy',
     },
     '/disclaimer': {
-      title: 'Disclaimer - LifeStats Calculator (lifestats.online)',
+      title: 'Disclaimer - LifeStats Calculator',
       description:
-        'Read the official Medical, Statistical, and Advertising Disclaimer for LifeStats Calculator (lifestats.online). Understand our data limitations and editorial disclosures.',
+        'Read the Medical, Statistical, and Advertising Disclaimer for LifeStats (lifestats.online). Understand estimate limits and editorial disclosures.',
       breadcrumbName: 'Disclaimer',
     },
     '/terms': {
-      title: 'Terms of Service - LifeStats Calculator (lifestats.online)',
+      title: 'Terms of Service - LifeStats Calculator',
       description:
-        'Read the Terms of Service for LifeStats Calculator (lifestats.online). Understand data usage, cookies, third-party Google AdSense ads, and user rights.',
+        'Read the Terms of Service for LifeStats Calculator (lifestats.online), covering data usage, cookies, third-party Google AdSense ads, and user rights.',
       breadcrumbName: 'Terms of Service',
     },
   };

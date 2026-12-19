@@ -132,16 +132,16 @@ async function run() {
   const { render, BLOG_POSTS } = await import(pathToFileURL(serverEntryPath).href);
 
   const staticRoutes = [
-    { path: '/', changefreq: 'daily', priority: '1.0', lastmod: TODAY_ISO },
-    { path: '/age-calculator-between-two-dates', changefreq: 'weekly', priority: '0.9', lastmod: TODAY_ISO },
-    { path: '/blog', changefreq: 'daily', priority: '0.9', lastmod: TODAY_ISO },
-    { path: '/about', changefreq: 'monthly', priority: '0.8', lastmod: TODAY_ISO },
-    { path: '/brands-and-mentions', changefreq: 'monthly', priority: '0.7', lastmod: TODAY_ISO },
-    { path: '/contact', changefreq: 'monthly', priority: '0.7', lastmod: TODAY_ISO },
-    { path: '/privacy', changefreq: 'yearly', priority: '0.6', lastmod: TODAY_ISO },
-    { path: '/cookies', changefreq: 'yearly', priority: '0.6', lastmod: TODAY_ISO },
-    { path: '/disclaimer', changefreq: 'yearly', priority: '0.6', lastmod: TODAY_ISO },
-    { path: '/terms', changefreq: 'yearly', priority: '0.6', lastmod: TODAY_ISO },
+    { path: '/', changefreq: 'weekly', priority: '1.0', lastmod: '2026-12-19' },
+    { path: '/age-calculator-between-two-dates', changefreq: 'weekly', priority: '0.9', lastmod: '2026-12-09' },
+    { path: '/blog', changefreq: 'weekly', priority: '0.9', lastmod: '2026-12-19' },
+    { path: '/about', changefreq: 'monthly', priority: '0.8', lastmod: '2026-12-19' },
+    { path: '/brands-and-mentions', changefreq: 'monthly', priority: '0.6', lastmod: '2026-11-28' },
+    { path: '/contact', changefreq: 'monthly', priority: '0.7', lastmod: '2026-12-19' },
+    { path: '/privacy', changefreq: 'yearly', priority: '0.5', lastmod: '2026-11-22' },
+    { path: '/cookies', changefreq: 'yearly', priority: '0.5', lastmod: '2026-11-22' },
+    { path: '/disclaimer', changefreq: 'yearly', priority: '0.5', lastmod: '2026-11-22' },
+    { path: '/terms', changefreq: 'yearly', priority: '0.5', lastmod: '2026-11-22' },
   ];
 
   const blogRoutes = BLOG_POSTS.map((post) => ({

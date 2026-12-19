@@ -7,24 +7,6 @@ import Breadcrumbs from './Breadcrumbs';
 export default function AboutPage() {
   useEffect(() => {
     window.scrollTo(0, 0);
-    const prevTitle = document.title;
-    const metaDesc = document.querySelector('meta[name="description"]');
-    const prevDesc = metaDesc?.getAttribute('content') || '';
-
-    document.title = "About Us - LifeStats Calculator & Editorial Methodology";
-    if (metaDesc) {
-      metaDesc.setAttribute(
-        'content',
-        "Learn about LifeStats (lifestats.online), our chronological and biological life-statistics engine, public CDC and UN data methodology, and privacy-first architecture."
-      );
-    }
-
-    return () => {
-      document.title = prevTitle;
-      if (metaDesc && prevDesc) {
-        metaDesc.setAttribute('content', prevDesc);
-      }
-    };
   }, []);
 
   const pillars = [
@@ -99,21 +81,24 @@ export default function AboutPage() {
             </p>
             <ul className="list-disc pl-6 space-y-2 text-sm md:text-base">
               <li>
-                <strong>Chronological Breakdown:</strong> Computes exact years, months, days, weeks, hours, minutes, and seconds elapsed since birth, along with countdowns to major milestones such as 10,000 days alive.
+                <strong>Chronological Breakdown:</strong> Uses UTC-normalized Gregorian calendar arithmetic (accounting for leap years divisible by 4, excluding century years not divisible by 400, and borrowing the exact length of the preceding month) to compute years, months, days, weeks, hours, minutes, and seconds—including countdowns to 10,000-day and 1-billion-second milestones.
               </li>
               <li>
-                <strong>Physiological Estimates:</strong> Models cumulative heartbeats (~72 BPM resting average), breaths (~14 per minute), eye blinks (~15 per minute), and lifetime sleep hours (~7.5 hours/day).
+                <strong>Physiological Estimates:</strong> Models cumulative heartbeats (~72 BPM resting adult average), breaths (~14 per minute), eye blinks (~15 per minute), and lifetime sleep (~7.5 hours/day). Individual rates vary by age, cardiovascular fitness, altitude, and sleep habits.
               </li>
               <li>
-                <strong>Comparison &amp; Historical Context:</strong> Allows side-by-side timeline comparisons with friends, family, or historical figures to put personal milestones in broader perspective.
+                <strong>Demographic Life Expectancy Benchmarks:</strong> Reference guides cite primary public tables from the CDC National Center for Health Statistics (NCHS), Social Security Administration (SSA) Period Life Tables, World Health Organization (WHO) Global Health Estimates, Our World in Data, the UN World Population Prospects, and the U.S. Bureau of Labor Statistics (American Time Use Survey).
+              </li>
+              <li>
+                <strong>Limitations &amp; Non-Medical Scope:</strong> Period life expectancy reflects population averages rather than individual medical outcomes. All biological counters on LifeStats are informational estimates—not clinical diagnostics, financial advice, or legal age determinations.
               </li>
             </ul>
             <p className="text-sm text-gray-500">
-              Note: All biological and lifespan figures in the interactive calculator are statistical estimates for informational reflection. Please review our{' '}
+              For full disclosures, please review our{' '}
               <Link to="/disclaimer" className="text-indigo-600 font-bold underline">
                 Medical &amp; Statistical Disclaimer
-              </Link>{' '}
-              for full details.
+              </Link>
+              . <span className="font-semibold text-gray-600">Last updated: December 19, 2026.</span>
             </p>
           </section>
 
@@ -123,7 +108,7 @@ export default function AboutPage() {
               <span>Who Operates LifeStats</span>
             </h2>
             <p>
-              LifeStats is built and maintained by an independent digital product and data-editorial team (<strong className="text-gray-900">LifeStats Editorial — Data &amp; Science Desk</strong>). We independently write, verify, and update our tools and educational articles whenever major national and global demographic reports are published.
+              LifeStats (<strong className="text-gray-900">lifestats.online</strong>) is an independent web utility maintained by the Devzonik team (<strong className="text-gray-900">LifeStats Editorial — Data &amp; Science Desk</strong>). We built the site so anyone can inspect their exact calendar age and everyday life statistics privately in the browser without creating an account or uploading birth dates. Guides are reviewed and updated when primary agencies release new mortality or demographic tables.
             </p>
             <div className="bg-gray-50 rounded-2xl p-4 sm:p-5 border border-gray-100 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div className="flex items-center space-x-3 min-w-0">

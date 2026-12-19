@@ -13,24 +13,6 @@ export default function ContactPage() {
 
   useEffect(() => {
     window.scrollTo(0, 0);
-    const prevTitle = document.title;
-    const metaDesc = document.querySelector('meta[name="description"]');
-    const prevDesc = metaDesc?.getAttribute('content') || '';
-
-    document.title = "Contact Us - LifeStats Calculator (lifestats.online)";
-    if (metaDesc) {
-      metaDesc.setAttribute(
-        'content',
-        "Contact the LifeStats team at lifestats.online for feedback, data corrections, GDPR/CCPA privacy requests, or advertising inquiries."
-      );
-    }
-
-    return () => {
-      document.title = prevTitle;
-      if (metaDesc && prevDesc) {
-        metaDesc.setAttribute('content', prevDesc);
-      }
-    };
   }, []);
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -278,6 +260,35 @@ export default function ContactPage() {
                 </form>
               )}
             </div>
+
+            <section className="mt-6 bg-white rounded-[1.75rem] sm:rounded-[2rem] p-5 sm:p-8 border border-gray-100 shadow-sm space-y-4">
+              <h2 className="text-lg sm:text-xl font-black text-gray-900">
+                What to Include in Your Message
+              </h2>
+              <p className="text-sm text-gray-600 leading-relaxed">
+                To help our editorial and engineering desk resolve your inquiry quickly, please share the details relevant to your request below. Every message prepared through this form opens directly in your email client so we never store personal contact submissions on third-party form databases.
+              </p>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm text-gray-600">
+                <div className="p-4 rounded-2xl bg-gray-50 border border-gray-100 space-y-1">
+                  <h3 className="font-black text-gray-900">Data &amp; Formula Corrections</h3>
+                  <p className="leading-relaxed">
+                    Include the article or calculator URL, the specific statistic or date pair you checked, and a link to the primary reference (such as CDC/NCHS, SSA, WHO, or UN data) so we can verify and update the page accurately.
+                  </p>
+                </div>
+                <div className="p-4 rounded-2xl bg-gray-50 border border-gray-100 space-y-1">
+                  <h3 className="font-black text-gray-900">Privacy &amp; Ad Inquiries</h3>
+                  <p className="leading-relaxed">
+                    For GDPR, UK GDPR, or CCPA requests, note your country or state and whether the request relates to browser cookies or Google AdSense preferences. You can also update consent directly via our{' '}
+                    <Link to="/cookies" className="text-indigo-600 font-bold underline">Cookie Policy</Link>.
+                  </p>
+                </div>
+              </div>
+              <p className="text-xs text-gray-500">
+                Direct email fallback:{' '}
+                <a href="mailto:devzonik@gmail.com" className="text-indigo-600 font-bold underline">devzonik@gmail.com</a>
+                {' · '}Last updated: December 19, 2026.
+              </p>
+            </section>
           </div>
         </div>
       </div>

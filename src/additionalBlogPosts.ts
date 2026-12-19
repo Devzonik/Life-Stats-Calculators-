@@ -1584,7 +1584,7 @@ Population averages describe the country, but personal choices still matter. Evi
 7. **Stay socially connected.** Loneliness is associated with higher mortality risk.
 8. **Get recommended vaccines and cancer screenings** for your age.
 
-To see how daily habits influence cellular aging beyond your birth year, read our [Biological vs. Chronological Age longevity guide](/blog/biological-vs-chronological-age-life-calculator).
+To see how daily habits influence cellular aging beyond your birth year, read our [Biological vs. Chronological Age longevity guide](/blog/biological-age-vs-chronological-age-how-to-calculate-longevity).
 
 *This article is for general information only and is not medical advice. Talk to a doctor about the steps that are right for you.*
 

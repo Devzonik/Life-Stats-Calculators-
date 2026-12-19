@@ -65,6 +65,20 @@
       "@context": "https://schema.org",
       "@graph": [
         {
+          "@type": "Organization",
+          "@id": "https://lifestats.online/#organization",
+          "name": "LifeStats",
+          "url": "https://lifestats.online/",
+          "email": "devzonik@gmail.com",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://lifestats.online/images/logo-lifestats.webp",
+            "width": 512,
+            "height": 512
+          },
+          "sameAs": ["https://www.instagram.com/devzonik/"]
+        },
+        {
           "@type": "WebSite",
           "@id": "https://lifestats.online/#website",
           "inLanguage": "en-US",
@@ -72,21 +86,17 @@
           "name": "Life Stats & Life Expectancy Calculator",
           "description": "Free online life stats and life expectancy calculator to measure days alive, seconds lived, heartbeats, biological age, and lifespan milestones.",
           "publisher": {
-            "@type": "Organization",
-            "name": "LifeStats",
-            "url": "https://lifestats.online/",
-            "logo": {
-              "@type": "ImageObject",
-              "url": "https://lifestats.online/images/logo-lifestats.webp"
-            }
+            "@id": "https://lifestats.online/#organization"
           }
         },
         {
-          "@type": "SoftwareApplication",
+          "@type": ["WebApplication", "SoftwareApplication"],
+          "@id": "https://lifestats.online/#calculator",
           "inLanguage": "en-US",
           "name": "Life Stats & Life Expectancy Calculator",
           "url": "https://lifestats.online/",
           "operatingSystem": "Any",
+          "browserRequirements": "Requires JavaScript",
           "applicationCategory": "UtilityApplication",
           "offers": {
             "@type": "Offer",
